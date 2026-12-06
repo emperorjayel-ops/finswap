@@ -360,7 +360,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
 .qa-inner a,.qa-inner button{display:block; width:100%; text-align:left; padding:8px 10px; border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.9rem; background:none; border:0; cursor:pointer; font-family:inherit}
 .qa-inner a:hover,.qa-inner button:hover{background:var(--chip)}
 .qa-inner h4{margin:16px 0 6px; font-size:.78rem; font-family:"IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
-/* ---------- connected apps hub (in sidebar) ---------- */
+/* ---------- family app links (Connections page) ---------- */
 .apps-hub{border:1px solid var(--gold); border-radius:12px; background:var(--panel2); padding:12px; margin-bottom:6px}
 .apps-hub h3{margin:0 0 4px; font-size:1rem}
 .apps-hub .hub-sub{margin:0 0 10px; font-size:.85rem; color:var(--muted); line-height:1.45}
@@ -442,6 +442,69 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important; animation:none !important}
 }
+
+/* Dedicated-page router + back-to-top (2026-12-06) */
+.topnav a.sel{color:var(--gold-bright); border-color:var(--gold)}
+#backTopBtn{position:fixed; right:16px; bottom:16px; z-index:1200; width:48px; height:48px; border-radius:999px; border:1px solid var(--gold); background:var(--ink); color:var(--bg); font-size:1.25rem; line-height:1; cursor:pointer; box-shadow:var(--shadow); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease}
+#backTopBtn.show{opacity:1; pointer-events:auto; transform:translateY(0)}
+#backTopBtn:hover{border-color:var(--gold-bright)}
+@media (prefers-reduced-motion: reduce){#backTopBtn{transition:none}}
+.dash-panel{border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)}
+.dash-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.mw-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:10px; background:var(--panel)}
+.mw-meta{display:flex; flex-direction:column; min-width:160px}
+.mw-meta small{color:var(--muted)}
+.mw-actions{display:flex; gap:6px; flex-wrap:wrap; margin-left:auto}
+.mw-chooser{width:100%}
+</style>
+
+<style id="fx-theme">
+/* FinSwap exchange + member-banking visual layer (2026-12-06).
+   Exchange side: navy tape, numbers-first tables, gainers/losers colors.
+   Banking side: clean white account panels, navy headings, calm rows.
+   FinSwap keeps its own branding and gold wallet mark; gold stays the accent. */
+:root{--navy:#0a2240;--fx-ink:#10243e;--fx-muted:#4a5f7d;--fx-line:#d3dce8;--fx-up:#0a7a42;--fx-down:#b42318}
+.fx-panel{background:#fff;color:var(--fx-ink);border:1px solid var(--fx-line);border-top:3px solid var(--navy);border-radius:12px;padding:18px;margin-top:26px}
+.fx-panel h2,.fx-panel h3{color:var(--navy)}
+.fx-panel .sub{color:var(--fx-muted)}
+.fx-tape{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;margin-top:26px;overflow:hidden}
+.fx-tape-tag{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:#e3bc45;white-space:nowrap}
+.fx-tape-view{overflow:hidden;flex:1;min-width:0}
+.fx-tape-track{display:inline-block;white-space:nowrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85rem;animation:fxscroll 45s linear infinite;will-change:transform}
+@keyframes fxscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.fx-tape-track{animation:none}}
+.fx-tape-note{font-size:.72rem;color:#b9c8dd;white-space:nowrap}
+.acct-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--fx-line);padding:13px 2px;color:var(--fx-ink);text-decoration:none}
+.acct-row:first-of-type{border-top:none}
+.acct-row .acct-name{font-weight:700;color:var(--navy)}
+.acct-row .acct-sub{display:block;font-weight:400;font-size:.85rem;color:var(--fx-muted)}
+.acct-row .acct-go{color:var(--navy);font-weight:700;white-space:nowrap}
+.fx-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.fx-table th{text-align:left;color:var(--fx-muted);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 6px;border-bottom:2px solid var(--navy)}
+.fx-table td{padding:10px 6px;border-bottom:1px solid var(--fx-line);vertical-align:top}
+.fx-table .sym{font-weight:800;color:var(--navy)}
+.fx-num{font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.fx-up{color:var(--fx-up);font-weight:700}.fx-down{color:var(--fx-down);font-weight:700}
+#money-dashboard{background:#f4f7fb;color:var(--fx-ink);border:1px solid var(--fx-line);border-top:3px solid var(--navy)}
+#money-dashboard h2{color:var(--navy)}
+#money-dashboard .sub{color:var(--fx-muted)}
+#money-dashboard .kvrow .k{color:var(--fx-muted)}
+#money-dashboard .kvrow .v{color:var(--fx-ink)}
+.ticker-head h2{border-left:4px solid var(--navy);padding-left:10px}
+.lesson h3{margin-top:0}
+.conn-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px;margin-top:12px}
+.conn-row .app-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;font-weight:800;flex:none}
+.conn-row .app-meta{flex:1;min-width:200px}
+.conn-row .app-name{font-weight:700}
+.conn-row .app-what{color:var(--muted);font-size:.88rem}
+button.app-connect{display:inline-flex;width:auto;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700;background:transparent;color:var(--green-bright);border:1px solid var(--green);min-height:32px;align-items:center;cursor:pointer}
+button.app-connect.on{background:var(--green);color:#fff}
+button.connect-all{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:8px 14px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:700;cursor:pointer}
+.social-btn{display:inline-flex;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;margin:0 8px 8px 0}
+.social-btn.on{border-color:var(--green);color:var(--green-bright)}
+.footer-legal{display:block;margin-top:10px;font-size:.8rem;color:var(--muted)}
+.footer-legal a{color:var(--muted);text-decoration:underline}
+@media (max-width:600px){.fx-tape-note{display:none}.fx-table td,.fx-table th{padding:8px 4px}}
 </style>
 </head>
 <body>
@@ -460,33 +523,33 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="#top"><span class="logo-mark">FS</span>Fin<span class="swap">Swap</span></a>
+    <a class="logo" href="#/exchange"><span class="logo-mark">FS</span>Fin<span class="swap">Swap</span></a>
     <span class="netbadge">Network · <b>Bitcoin Blockchain</b></span>
     <a class="netbadge" href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener" style="text-decoration:none">Code · <b>Open-Source Bitcoin Core ↗</b></a>
     <span class="netbadge">Messaging · <b>ISO 20022-Ready</b></span>
     <nav class="topnav" aria-label="Sections">
-      <a href="#markets">Markets</a>
-      <a href="#chart">Live Chart</a>
-      <a href="#swap">Swap</a>
-      <a href="#card">Excalibur Card</a>
-      <a href="#counterparty">Counterparty</a>
-      <a href="#bitcoin-code">Bitcoin Code</a>
-      <a href="correction.html">The Correction</a>
-      <a href="#finswap-wallet">FinSwap Wallet</a>
-      <a href="#alpine-partnership">Alpine Gold Partnership</a>
-      <a href="#alpine">Alpine Gold</a>
-      <a href="#company-store">Company Store</a>
-      <a href="#trade">Trade</a>
-      <a href="#" data-goto="partners">Partners &amp; Brokers</a>
-      <a href="#" data-goto="report">Report a Problem</a>
+      <a href="#/markets">Markets</a>
+      <a href="#/chart">Live Chart</a>
+      <a href="#/swap">Swap</a>
+      <a href="#/wallet">Wallet</a>
+      <a href="#/card">Excalibur Card</a>
+      <a href="#/counterparty">Counterparty</a>
+      <a href="#/bitcoin-code">Bitcoin Code</a>
+      <a href="#/finswap-wallet">FinSwap Wallet</a>
+      <a href="#/alpine-partnership">Alpine Gold Partnership</a>
+      <a href="#/alpine">Alpine Gold</a>
+      <a href="#/store">Company Store</a>
+      <a href="#/trade">Trade</a><a href="#/literacy">Learn</a>
+      <a href="#/partners" data-goto="partners">Partners &amp; Brokers</a>
+      <a href="#/report" data-goto="report">Report a Problem</a>
     </nav>
-    <button class="btn small" id="qaToggle" type="button" aria-expanded="true">⇄ All Apps — Sidebar</button>
+    <button class="btn small" id="qaToggle" type="button" aria-expanded="true">☰ Quick Access</button>
     <div class="menu-wrap">
       <button class="btn small" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false">Menu ▾</button>
       <div class="menu-drop" id="menuDrop" role="menu">
         <a href="https://www.sofi.com/invite/coach?gcp=819595d8-81db-41e2-aeb1-b7b16ebc9e87&isAliasGcp=false&siid=a0df5fa8-96c7-45cc-976f-ff45ca553dbf" target="_blank" rel="noopener" style="background:var(--green);color:#fff;font-weight:800">💲 Get $10 Now — On Us (SoFi)</a>
-        <button type="button" id="menuAppsBtn">⇄ All Apps — FinSwap · Excalibur · HIIYAH · Dominion · God's Eye</button>
-        <a href="#markets">Markets</a><a href="#chart">Live Chart</a><a href="#swap">Swap</a><a href="#card">Excalibur Card</a><a href="#counterparty">Counterparty</a><a href="#bitcoin-code">Bitcoin Code — Open Source</a><a href="#finswap-wallet">FinSwap Wallet — QR Send &amp; Receive</a><a href="#alpine-partnership">Alpine Gold Partnership</a><a href="#alpine">Alpine Gold</a><a href="#company-store">Company Store — Telecom · Media · Transport · Energy</a><a href="#trade">Trade — Everything</a><a href="#how-currency">How the Currency Works</a><a href="#accepted">Accepted &amp; How to Pay</a>
+        <button type="button" id="menuAppsBtn">Connections</button>
+        <a href="#/markets">Markets</a><a href="#/chart">Live Chart</a><a href="#/swap">Swap</a><a href="#/card">Excalibur Card</a><a href="#/counterparty">Counterparty</a><a href="#/bitcoin-code">Bitcoin Code — Open Source</a><a href="#/finswap-wallet">FinSwap Wallet — QR Send &amp; Receive</a><a href="#/alpine-partnership">Alpine Gold Partnership</a><a href="#/alpine">Alpine Gold</a><a href="#/store">Company Store — Telecom · Media · Transport · Energy</a><a href="#/trade">Trade — Everything</a><a href="#/how-currency">How the Currency Works</a><a href="#/accepted">Accepted &amp; How to Pay</a>
         <button type="button" data-goto="exchange">Exchange Home</button>
         <button type="button" data-goto="membership">Membership</button>
         <button type="button" data-goto="member">Member Login</button>
@@ -503,102 +566,13 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
   </div>
 </header>
 
-<div class="qa-layout"><aside class="qa-sidebar open" id="qaSidebar" aria-label="Connected apps and Quick Access">
+<div class="qa-layout"><aside class="qa-sidebar open" id="qaSidebar" aria-label="Quick Access">
   <div class="qa-inner">
-    <div class="apps-hub" id="appsHub">
-      <h3>One App — Every App ⇄ Compilation Hub</h3>
-      <p class="hub-sub">This sidebar is the compilation: <b>every app connects to every other app.</b> FinSwap is inside every app, and every app is inside FinSwap — <b>I'm on everybody's app, and everybody is on my app.</b> One wallet, one membership, one balance across the whole network.</p>
-      <div class="mesh-strip" aria-label="How the apps connect to each other">
-        <div class="mesh-title">Every app ⇄ every app — not just to FinSwap</div>
-        <div class="mesh-nodes"><span>Excalibur</span><i>⇄</i><span>HIIYAH</span><i>⇄</i><span class="center">FinSwap ★</span><i>⇄</i><span>Dominion</span><i>⇄</i><span>God's Eye</span><i>⇄</i><span>Energy</span></div>
-        <p>Connect any one app and you are connected to <b>all of them</b>. Open Excalibur from HIIYAH, pay for Dominion inside FinSwap, use your FinSwap balance in God's Eye — the sidebar travels with you in every app.</p>
-      </div>
-      <span class="hub-count" id="hubCount">Network: <b>FinSwap connected</b> · 0 of 5 other apps connected</span>
-
-      <div class="app-row here">
-        <span class="app-ic" style="background:#131711;color:#e3bc45">FS</span>
-        <div class="app-meta">
-          <div class="app-name">FinSwap — You are here</div>
-          <div class="app-what">Exchange, wallet &amp; gold — the hub every app settles through, and the app inside every other app</div>
-          <div class="app-dom"><a href="https://finswap.token" target="_blank" rel="noopener">finswap.token ↗</a> · also .hodl / .satoshi / .metaverse · energysc.org</div>
-          <div class="app-shares"><b>Inside every app:</b> this same sidebar, wallet, and store appear in Excalibur, HIIYAH, Dominion, and God's Eye.</div>
-          <div class="app-actions"><span class="app-state">● You are here · Connected</span></div>
-        </div>
-      </div>
-
-      <div class="app-row" data-row="Excalibur Line">
-        <span class="app-ic" style="background:#3d3410">EX</span>
-        <div class="app-meta">
-          <div class="app-name">Excalibur Line</div>
-          <div class="app-what">Hover rail, travel &amp; the Excalibur Line card</div>
-          <div class="app-dom"><a href="https://excaliburline.token" target="_blank" rel="noopener">excaliburline.token ↗</a> · also .metaverse / .hodl / .satoshi</div>
-          <div class="app-shares"><b>Both ways:</b> FinSwap wallet &amp; card work inside Excalibur — and Excalibur trips &amp; card loads sell inside FinSwap. <b>Shares:</b> Wallet · Membership · Balance</div>
-          <div class="app-actions"><button class="app-connect" type="button" data-app="Excalibur Line">Connect</button><a class="app-open" href="#store-transport">Open in FinSwap →</a></div>
-        </div>
-      </div>
-
-      <div class="app-row" data-row="HIIYAH">
-        <span class="app-ic" style="background:#177245">HI</span>
-        <div class="app-meta">
-          <div class="app-name">HIIYAH</div>
-          <div class="app-what">Telecom &amp; eSIM plans — buy and pay right here in FinSwap</div>
-          <div class="app-dom">Connected through FinSwap · in every app's sidebar</div>
-          <div class="app-shares"><b>Both ways:</b> Pay for HIIYAH plans with your FinSwap balance — and top up FinSwap from inside HIIYAH. <b>Shares:</b> Wallet · Membership · Balance</div>
-          <div class="app-actions"><button class="app-connect" type="button" data-app="HIIYAH">Connect</button><a class="app-open" href="#store-telecom">Open in FinSwap →</a></div>
-        </div>
-      </div>
-
-      <div class="app-row" data-row="Dominion Network">
-        <span class="app-ic" style="background:#5b4a8a">DN</span>
-        <div class="app-meta">
-          <div class="app-name">Dominion Network</div>
-          <div class="app-what">Media, streaming &amp; creator access</div>
-          <div class="app-dom"><a href="https://dominionnetwork.metaverse" target="_blank" rel="noopener">dominionnetwork.metaverse ↗</a> · also .token / .hodl / .satoshi</div>
-          <div class="app-shares"><b>Both ways:</b> Your FinSwap membership unlocks Dominion — and Dominion subscriptions sell inside FinSwap. <b>Shares:</b> Wallet · Membership · Balance</div>
-          <div class="app-actions"><button class="app-connect" type="button" data-app="Dominion Network">Connect</button><a class="app-open" href="#store-media">Open in FinSwap →</a></div>
-        </div>
-      </div>
-
-      <div class="app-row" data-row="God's Eye">
-        <span class="app-ic" style="background:#0f4c5c">GE</span>
-        <div class="app-meta">
-          <div class="app-name">God's Eye — PMIGodsEye</div>
-          <div class="app-what">Connected app in the same Omni-Present network</div>
-          <div class="app-dom"><a href="https://pmigodseye.genesis" target="_blank" rel="noopener">pmigodseye.genesis ↗</a></div>
-          <div class="app-shares"><b>Both ways:</b> FinSwap balance &amp; membership carry into God's Eye — and God's Eye sits in FinSwap's store &amp; sidebar. <b>Shares:</b> Wallet · Membership · Balance</div>
-          <div class="app-actions"><button class="app-connect" type="button" data-app="God's Eye">Connect</button><a class="app-open" href="#company-store">Open in FinSwap →</a></div>
-        </div>
-      </div>
-
-      <div class="app-row" data-row="Energy Source">
-        <span class="app-ic" style="background:#a07d10">ES</span>
-        <div class="app-meta">
-          <div class="app-name">Energy Source</div>
-          <div class="app-what">Generators &amp; energy products, priced and settled in FinSwap</div>
-          <div class="app-dom">energysc.org · connected through FinSwap</div>
-          <div class="app-shares"><b>Both ways:</b> Buy Energy Source products with FinSwap currencies &amp; gold — and pay from inside Energy Source with the same wallet. <b>Shares:</b> Wallet · Membership · Balance</div>
-          <div class="app-actions"><button class="app-connect" type="button" data-app="Energy Source">Connect</button><a class="app-open" href="#store-energy">Open in FinSwap →</a></div>
-        </div>
-      </div>
-
-            <div class="app-row" data-row="Clear Magic Mall">
-        <span class="app-ic" style="background:#6b5410;color:#ffdf8a">CM</span>
-        <div class="app-meta">
-          <div class="app-name">Clear Magic Mall</div>
-          <div class="app-what">The family marketplace &mdash; member sellers, products &amp; services, shipped by the sellers themselves</div>
-          <div class="app-dom">emperorjayel-ops.github.io/clear-magic-mall</div>
-          <div class="app-shares"><b>Both ways:</b> Shop the Mall from FinSwap &mdash; and FinSwap sits inside the Mall&rsquo;s family hub. <b>Shares:</b> Wallet &middot; Membership</div>
-          <div class="app-actions"><a class="app-open" href="https://emperorjayel-ops.github.io/clear-magic-mall/" target="_blank" rel="noopener" style="display:inline-block;padding:9px 18px;border-radius:10px;background:#f5c451;color:#14100a;font-weight:800;text-decoration:none">Clear Magic Mall</a></div>
-        </div>
-      </div>
-
-<button class="connect-all" type="button" id="connectAllBtn">⇄ Connect All Apps — One Tap</button>
-      <p class="hub-note"><b>How it works both ways:</b> connect here and your FinSwap wallet, membership, and balance carry into that app — and that app's plans, passes, and products show up for sale right here in FinSwap. The same sidebar lives in every app, so from any app you can step into any other app without signing in again. <span class="demo-flag">Demo</span> Connections in this preview are demo links for this session — each app's live connection activates when its integration connects.</p>
-    </div>
+    
 
     <h4>In FinSwap — Quick Access</h4>
     <a href="https://www.sofi.com/invite/coach?gcp=819595d8-81db-41e2-aeb1-b7b16ebc9e87&isAliasGcp=false&siid=a0df5fa8-96c7-45cc-976f-ff45ca553dbf" target="_blank" rel="noopener" style="background:var(--green);color:#fff;font-weight:800;border-radius:8px">💲 Get $10 Now — On Us</a>
-    <a href="#markets">Markets</a><a href="#chart">Live Chart</a><a href="#swap">Swap</a><a href="#card">Excalibur Card</a><a href="#counterparty">Counterparty — Bitcoin Assets</a><a href="#bitcoin-code">Bitcoin Code — Open Source</a><a href="#finswap-wallet">FinSwap Wallet — QR Send &amp; Receive</a><a href="#alpine-partnership">Alpine Gold Partnership</a><a href="#alpine">Alpine Gold Market</a><a href="#company-store">Company Store — HIIYAH · Dominion · Excalibur Line · Energy</a><a href="#trade">Trade — Developments, Homes, Cars, Land</a><a href="#how-currency">How the Currency Works</a><a href="#accepted">Accepted &amp; How to Pay</a>
+    <a href="#/markets">Markets</a><a href="#/chart">Live Chart</a><a href="#/swap">Swap</a><a href="#/card">Excalibur Card</a><a href="#/counterparty">Counterparty — Bitcoin Assets</a><a href="#/bitcoin-code">Bitcoin Code — Open Source</a><a href="#/finswap-wallet">FinSwap Wallet — QR Send &amp; Receive</a><a href="#/alpine-partnership">Alpine Gold Partnership</a><a href="#/alpine">Alpine Gold Market</a><a href="#/store">Company Store — HIIYAH · Dominion · Excalibur Line · Energy</a><a href="#/trade">Trade — Developments, Homes, Cars, Land</a><a href="#/how-currency">How the Currency Works</a><a href="#/accepted">Accepted &amp; How to Pay</a>
     <button type="button" data-goto="exchange">Exchange Home</button>
     <button type="button" data-goto="membership">Membership</button>
     <button type="button" data-goto="member">Member Dashboard</button>
@@ -624,7 +598,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
   <p class="install-note" id="installNote">Install FinSwap: tap <strong>Install FinSwap</strong> above. On Android/Chrome it fires your phone's own install prompt when the browser offers one. On iPhone: tap Share → <strong>Add to Home Screen</strong> — no web page can press that tap for you. <span class="demo-flag">Demo preview</span> Trading, swaps, card loads, and white-label issuing in this preview are demo features until a live partner integration connects.</p>
 
   <div class="page active" id="page-exchange">
-  <section class="sofi-banner" aria-label="Get $10 today through SoFi">
+<section class="sofi-banner" aria-label="Get $10 today through SoFi">
     <div class="sofi-copy">
       <span class="sofi-kicker">New here? This one's on us</span>
       <h2>Come to FinSwap — you can <span class="gold">potentially get $10</span> just for going there.</h2>
@@ -635,7 +609,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
       <p class="sofi-note">Opens SoFi via our referral link · For visitors without a SoFi account</p>
     </div>
   </section>
-  <section class="hero">
+<section class="hero">
     <div>
       <h1>Swap on Bitcoin.<br/>Load your card.<br/><span class="gold" id="heroGoldLine">Trade real things.</span></h1>
       <p>FinSwap is a private, decentralized marketplace <strong>linked to the open-source Bitcoin code and operating on the Bitcoin blockchain</strong>. Its currencies — <strong>WEALTHTICKET, PERFECTCERTS, BRICSCOIN, XCP, and BTC</strong> — are real Counterparty / Bitcoin assets you can verify on xcp.io. FinSwap is built on <a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener"><strong>Bitcoin Core — the open-source Bitcoin code</strong></a> and the <a href="https://github.com/CounterpartyXCP/counterparty-core" target="_blank" rel="noopener"><strong>open-source Counterparty protocol</strong></a>: every FinSwap asset transfer is an ordinary Bitcoin transaction, validated by Bitcoin Core nodes and secured by Bitcoin proof-of-work. Because they live on the Bitcoin blockchain, you buy them with Bitcoin, hold them in the same Bitcoin wallet that holds Bitcoin, and exchange them back for Bitcoin. <strong>Native Bitcoin lives only on the Bitcoin blockchain and can only be held by Bitcoin wallets</strong> — “Bitcoin” on another blockchain is a representation or IOU, not native BTC. With them (and with physical gold) you can purchase, trade, exchange, and invest in <strong>anything on FinSwap: crypto, gold and silver, developments, homes, exotic cars, regular cars, land, and services — plus everything the company offers: HIIYAH telecommunications and eSIM plans, Dominion Network media and streaming, travel and services on the Excalibur Line, and Energy Source energy products</strong> — wallet to wallet, privately. Alongside them sits the Goldback from Alpine Gold Exchange — 100% physical 24k gold notes you hold in your hand. FinSwap's financial messaging follows the <strong>ISO 20022</strong> standard banks use for payments and settlements. FinSwap — at <strong>energysc.org</strong> — is where you go for real Bitcoin and real smart contracts on Bitcoin.</p>
@@ -649,62 +623,131 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
     </div>
   </section>
 
-  <section class="panel" id="clear-magic-mall" style="margin-top:26px; border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)" aria-labelledby="cmm-title">
+<section class="panel dash-panel" id="money-dashboard" aria-labelledby="dash-title">
+  <div class="panel-head"><div><h2 id="dash-title">Your Money</h2><p class="sub">Your wallets, front and center. Pick a wallet once — every swap, card load, and send is prepared for it, and you can change it any time. Nothing here locks you in.</p></div><div class="spacer"></div><span class="pill ok" id="dashWalletCount">0 wallets</span></div>
+  <div class="kv">
+    <div class="kvrow"><span class="k">Active wallet</span><span class="v" id="dashActiveWallet">No wallet connected yet</span></div>
+    <div class="kvrow"><span class="k">Default wallet</span><span class="v" id="dashDefaultWallet">—</span></div>
+  </div>
+  <div class="dash-actions">
+    <a class="btn gold" href="#/wallet">My Wallets</a>
+    <a class="btn" href="#/swap">Swap</a>
+    <a class="btn" href="#/markets">Markets</a>
+    <a class="btn" href="#/chart">Live Chart</a>
+    <a class="btn" href="#/card">Card</a>
+    <a class="btn" href="#/trade">Trade</a>
+    <a class="btn" href="#/store">Company Store</a>
+    <a class="btn" href="#/finswap-wallet">Send &amp; Receive</a>
+  </div>
+</section>
+<div class="fx-tape" aria-label="Market tape"><span class="fx-tape-tag">Markets</span><div class="fx-tape-view"><div class="fx-tape-track" id="homeTapeTrack">Loading the market tape…</div></div><span class="fx-tape-note">Reference rates · demo preview</span></div>
+<section class="fx-panel" aria-labelledby="acct-title">
+<h2 id="acct-title">Your Accounts</h2>
+<p class="sub">Your FinSwap accounts in one place — balances, card, and gold, each on its own page.</p>
+<a class="acct-row" href="#/wallet"><span><span class="acct-name">Wallet Account</span><span class="acct-sub js-acct-wallet">No wallet connected yet</span></span><span class="acct-go">View →</span></a>
+<a class="acct-row" href="#/card"><span><span class="acct-name">Excalibur Card</span><span class="acct-sub">Card balance, loads, and card details</span></span><span class="acct-go">View →</span></a>
+<a class="acct-row" href="#/alpine"><span><span class="acct-name">Gold &amp; Goldbacks</span><span class="acct-sub">Alpine gold-backed currencies and physical Goldbacks</span></span><span class="acct-go">View →</span></a>
+<a class="acct-row" href="#/membership"><span><span class="acct-name">Membership</span><span class="acct-sub">Tier, benefits, and account standing</span></span><span class="acct-go">View →</span></a>
+</section>
+<section class="fx-panel" aria-labelledby="tradable-title">
+<h2 id="tradable-title">What You Can Trade</h2>
+<p class="sub">The assets that trade on FinSwap, all settled on the Bitcoin blockchain. Prices run on the tape above and on the Markets page; live price action is on the Live Chart.</p>
+<table class="fx-table"><thead><tr><th>Asset</th><th>What it is</th><th></th></tr></thead><tbody>
+<tr><td class="sym">BTC</td><td>Bitcoin — the base asset every FinSwap trade settles in.</td><td><a href="#/swap">Swap →</a></td></tr>
+<tr><td class="sym">XCP</td><td>Counterparty — Bitcoin's original asset layer; FinSwap assets are issued on it.</td><td><a href="#/counterparty">About →</a></td></tr>
+<tr><td class="sym">WEALTHTICKET</td><td>A Counterparty asset that trades on FinSwap and in the Company Store.</td><td><a href="#/markets">Markets →</a></td></tr>
+<tr><td class="sym">PERFECTCERTS</td><td>A Counterparty asset that trades on FinSwap and in the Company Store.</td><td><a href="#/markets">Markets →</a></td></tr>
+<tr><td class="sym">BRICSCOIN</td><td>A Counterparty asset listed in the FinSwap markets. FinSwap has not verified this asset's ownership — research any asset before you trade it.</td><td><a href="#/markets">Markets →</a></td></tr>
+<tr><td class="sym">Alpine gold-backed</td><td>Gold-backed currencies through the Alpine Gold partnership, plus physical Goldbacks.</td><td><a href="#/alpine">Gold →</a></td></tr>
+</tbody></table>
+</section>
+<section class="panel" aria-labelledby="learn-title" style="margin-top:26px">
+<h2 id="learn-title">Learn the Money First</h2>
+<p class="sub">Short, plain lessons on how trading here works — what a swap is, how the 0.25% swap fee works, how to read a chart, and how to keep your wallet keys safe. No jargon, no pressure.</p>
+<div class="dash-actions"><a class="btn gold" href="#/literacy">Financial Literacy — Start Learning</a><a class="btn" href="#/markets">See the Markets</a></div>
+</section>
+
+
+
+<figure class="gold-photo" style="margin:18px 0 0"><img src="assets/img-29c39686f077.webp" alt="Futuristic illustration of people from many cultures trading Bitcoin together at a glowing holographic table under a connected world map" /><figcaption><b>Transactions on FinSwap — small and large, worldwide</b><span>Illustration: people of many cultures exchanging on the Bitcoin blockchain, from everyday purchases to major deals.</span></figcaption></figure>
+<div class="iso-strip" id="standards">
+    <span class="iso-badge">ISO 20022-Ready ✓</span>
+    <p><b>FinSwap uses ISO 20022-ready, ISO 20022-aligned messaging.</b> ISO 20022 is the international standard for financial messaging — a common, data-rich language for payments and settlements between financial institutions. It is the standard behind SWIFT's cross-border CBPR+ programme (coexistence with legacy MT messages ended November 22, 2025) and the U.S. Fedwire Funds Service migration (July 14, 2025). FinSwap formats its payment, card-load, and API messages to this standard, so a FinSwap instruction carries structured sender, beneficiary, amount, and remittance data that banks and payment systems can read directly. This readiness is about the <b>messaging layer</b> — how instructions are written and exchanged — which is exactly what ISO 20022 governs.</p>
+  </div>
+<section class="panel" style="margin-top:26px">
+    <h2>Activity</h2>
+    <p class="sub">Swaps, card loads, and offers from this session.</p>
+    <div id="activityWrap"><p class="empty">Nothing yet — connect a wallet and make your first swap.</p></div>
+  </section>
+</div>
+
+<div class="page" id="page-literacy">
+<section class="panel">
+<h2>Financial Literacy</h2>
+<p class="sub">Plain lessons on the money and the trading on FinSwap. Read them in order, or jump to the one you need. Trading in this preview is demo — the lessons describe how the real thing works.</p>
+</section>
+<section class="panel lesson" style="margin-top:18px"><h3>Lesson 1 — The money here</h3>
+<p>FinSwap runs on the Bitcoin blockchain. Bitcoin (BTC) is the base asset: every trade settles in it or in assets issued on top of it. Those assets are created with Counterparty, Bitcoin's original asset layer — the same wallet that holds your BTC holds your FinSwap assets. FinSwap never holds your keys; your wallet does.</p></section>
+<section class="panel lesson" style="margin-top:18px"><h3>Lesson 2 — What a swap is, and how a trade works</h3>
+<p>A swap is exchanging one asset for another at the going rate — BTC for XCP, XCP for WEALTHTICKET, and so on. A trade here works in five steps: (1) pick the pair on the Swap page; (2) enter the amount; (3) review the rate and the fee before anything moves; (4) confirm and sign in your own wallet — FinSwap prepares the trade, your wallet approves it; (5) the trade settles on the Bitcoin blockchain, where anyone can verify it.</p></section>
+<section class="panel lesson" style="margin-top:18px"><h3>Lesson 3 — The 0.25% swap fee</h3>
+<p>Every swap carries a 0.25% fee, shown before you confirm — never hidden, never added after. The math: on a $100 swap the fee is $0.25; on a $1,000 swap it is $2.50; on a $10,000 swap it is $25. If the fee you see is not 0.25% of the amount you entered, do not confirm — check the numbers first.</p></section>
+<section class="panel lesson" style="margin-top:18px"><h3>Lesson 4 — Reading the tape, the ticker, and the chart</h3>
+<p>The tape and the Markets page show reference rates for each asset — the rate the swap desk is working from in this preview. The Live Chart shows real market price action streamed by TradingView: each candle is one period of trading, green when the price closed higher than it opened, red when it closed lower. A rising chart is not a promise; prices move both ways, and an asset can lose value as fast as it gains it.</p></section>
+<section class="panel lesson" style="margin-top:18px"><h3>Lesson 5 — Wallets and keys: the safety lesson</h3>
+<p>Your wallet has a public address — safe to share, it is how people send to you — and a seed phrase (also called a recovery phrase) that controls everything in the wallet. Never type your seed phrase or private key into FinSwap or any website, and never share it with anyone who asks. FinSwap will never ask for it. Signing always happens inside your own wallet app, where only you can approve it.</p></section>
+<section class="panel lesson" style="margin-top:18px"><h3>Lesson 6 — Gold on FinSwap</h3>
+<p>Two kinds of gold trade here. Alpine gold-backed currencies are digital currencies backed by physical gold, available through the Alpine Gold partnership. Goldbacks are physical gold notes you hold in your hand — they are a physical currency, settled in person, and are not listed on xcp.io. The Gold spot chart on the Live Chart page is what values physical Goldbacks.</p></section>
+<section class="panel lesson" style="margin-top:18px"><h3>Lesson 7 — Counterparty assets</h3>
+<p>XCP is the Counterparty protocol's own asset. WEALTHTICKET and PERFECTCERTS are Counterparty assets that trade on FinSwap and in the Company Store. BRICSCOIN is also a Counterparty asset listed in these markets; FinSwap has not verified who owns it, so treat it like any unfamiliar asset — research first, and only trade what you understand. Every Counterparty asset rides on Bitcoin: transfers are Bitcoin transactions, verified on the same blockchain.</p></section>
+</div>
+
+<div class="page" id="page-connections">
+<section class="panel">
+<h2>Connections</h2>
+<p class="sub">Links to the other Omni-Present apps and to FinSwap's social accounts, in one quiet place. App links in this preview are session-only demo links — they reset when the page closes, and each app's live connection activates when its integration connects.</p>
+<span class="hub-count" id="hubCount">Family apps: 0 of 5 linked</span>
+<div class="conn-row app-row"><span class="app-ic" style="background:#3d3410;color:#e3bc45">EX</span><div class="app-meta"><div class="app-name">Excalibur Line</div><div class="app-what">Hover rail, travel &amp; the Excalibur Line card · <a href="https://excaliburline.token" target="_blank" rel="noopener">excaliburline.token ↗</a></div></div><button class="app-connect" type="button" data-app="Excalibur Line">Connect</button></div>
+<div class="conn-row app-row"><span class="app-ic" style="background:#177245;color:#fff">HI</span><div class="app-meta"><div class="app-name">HIIYAH</div><div class="app-what">Telecom &amp; eSIM plans — sold in the <a href="#/store">Company Store</a></div></div><button class="app-connect" type="button" data-app="HIIYAH">Connect</button></div>
+<div class="conn-row app-row"><span class="app-ic" style="background:#233a6b;color:#e3bc45">DN</span><div class="app-meta"><div class="app-name">Dominion Network</div><div class="app-what">Broadcasting network · <a href="https://dominionnetwork.metaverse" target="_blank" rel="noopener">dominionnetwork.metaverse ↗</a></div></div><button class="app-connect" type="button" data-app="Dominion Network">Connect</button></div>
+<div class="conn-row app-row"><span class="app-ic" style="background:#4a2d5a;color:#e3bc45">GE</span><div class="app-meta"><div class="app-name">God's Eye — PMIGodsEye</div><div class="app-what">Member network · <a href="https://pmigodseye.genesis" target="_blank" rel="noopener">pmigodseye.genesis ↗</a></div></div><button class="app-connect" type="button" data-app="God's Eye">Connect</button></div>
+<div class="conn-row app-row"><span class="app-ic" style="background:#5a3d10;color:#e3bc45">ES</span><div class="app-meta"><div class="app-name">Energy Source</div><div class="app-what">Energy products · <a href="https://energysc.org" target="_blank" rel="noopener">energysc.org ↗</a></div></div><button class="app-connect" type="button" data-app="Energy Source">Connect</button></div>
+<button class="connect-all" type="button" id="connectAllBtn">Link all apps</button>
+</section>
+<section class="panel" id="clear-magic-mall" style="margin-top:26px; border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)" aria-labelledby="cmm-title">
     <p style="font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-bright); font-weight:600; margin:0 0 8px">Shop &middot; The Family Marketplace</p>
     <h2 id="cmm-title" style="margin:0 0 8px">Clear Magic Mall &mdash; the family&rsquo;s own marketplace, now open</h2>
     <p class="sub" style="margin:0 0 14px">Clear Magic Mall is the family&rsquo;s Amazon-style marketplace, and it rides the whole network: member sellers bring the products and services, hold them, and ship them themselves &mdash; the Mall owns nothing but the connection, and its 10% platform share is printed on every order. Press the button to walk in, browse the stores, and buy from member sellers &mdash; in the Mall you pay sellers from your own wallet. FinSwap&rsquo;s in-app trading on this page stays a demo until a real wallet integration connects.</p>
     <a href="https://emperorjayel-ops.github.io/clear-magic-mall/" target="_blank" rel="noopener" style="display:inline-block;padding:14px 30px;border-radius:12px;background:#f5c451;color:#14100a;font-weight:800;font-size:1.06rem;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.35)">Clear Magic Mall</a>
   </section>
-
-  <section class="panel" style="margin-top:26px; border-color:var(--btc); box-shadow:0 0 0 1px var(--btc), var(--shadow)" aria-labelledby="correction-title">
-    <p style="font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--btc); font-weight:600; margin:0 0 8px">The Correction</p>
-    <h2 id="correction-title" style="margin:0 0 8px">Bitcoin Had Smart Contracts First</h2>
-    <p class="sub" style="margin:0 0 14px">Search engines and headlines keep saying Ethereum introduced smart contracts in 2015. The record says otherwise — Bitcoin Script in 2009, Counterparty on Bitcoin in January 2014, Ethereum-style contracts on Bitcoin in November 2014. Omni-Present Solutions, Inc. documented the correction, with the primary sources, so the public can check it.</p>
-    <a class="btn gold" href="correction.html">Read: The Correction — Bitcoin Had Smart Contracts First →</a>
-  </section>
-
-  <section class="panel" style="margin-top:26px; border-color:var(--btc); box-shadow:0 0 0 1px var(--btc), var(--shadow)" aria-labelledby="finswap-story-title">
-    <p style="font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--btc); font-weight:600; margin:0 0 8px">A Conversation Starter</p>
-    <h2 id="finswap-story-title" style="margin:0 0 8px">FinSwap: A Conversation Starter</h2>
-    <p class="sub" style="margin:0 0 14px">Real Bitcoin. Real smart contracts. On the only blockchain that holds Bitcoin. When your exchange app says you “have Bitcoin,” where is that Bitcoin, actually? FinSwap answers that question — with its currencies stated exactly and its honest label printed plain.</p>
-    <a class="btn gold" href="finswap.html">Read: FinSwap — A Conversation Starter →</a>
-  </section>
-
-  <section class="network-band" id="one-network" aria-labelledby="one-network-title">
-    <h2 id="one-network-title">One network. <span class="gold">Every app inside every app.</span></h2>
-    <p>FinSwap is not a standalone app — it is a <strong>compilation app</strong>. The sidebar on this page is the bridge: from FinSwap you step into every other app, and from every other app you step back into FinSwap. One wallet, one membership, one balance — everywhere. That is what <em>“I'm on everybody's app, and everybody is on my app”</em> means in practice.</p>
-    <div class="network-apps">
-      <div class="network-app"><div class="na-name">⇄ Excalibur Line</div><div class="na-what">Rail, travel &amp; card — pay and load from FinSwap, ride with your FinSwap balance.</div><div class="na-dom">excaliburline.token</div></div>
-      <div class="network-app"><div class="na-name">⇄ HIIYAH</div><div class="na-what">Telecom &amp; eSIM — buy plans in FinSwap, top up FinSwap from HIIYAH.</div><div class="na-dom">In every app's sidebar</div></div>
-      <div class="network-app"><div class="na-name">⇄ Dominion Network</div><div class="na-what">Media &amp; streaming — one membership opens both apps.</div><div class="na-dom">dominionnetwork.metaverse</div></div>
-      <div class="network-app"><div class="na-name">⇄ God's Eye</div><div class="na-what">PMIGodsEye — same wallet and membership, inside FinSwap and inside God's Eye.</div><div class="na-dom">pmigodseye.genesis</div></div>
-      <div class="network-app"><div class="na-name">⇄ Energy Source</div><div class="na-what">Energy products priced and settled in FinSwap currencies and gold.</div><div class="na-dom">energysc.org</div></div>
-      <div class="network-app"><div class="na-name">★ FinSwap — finswap.token</div><div class="na-what">The hub in the middle — and the sidebar, wallet, and store inside every app above.</div><div class="na-dom">finswap.token · finswap.hodl · finswap.satoshi · finswap.metaverse</div></div>
-    </div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
-      <button class="btn gold" type="button" id="openHubBtn">⇄ Open the Apps Sidebar — Connect Apps</button>
-      <a class="btn" href="#company-store">See every app's products in the Company Store ↓</a>
-      <span style="font-size:.85rem; color:var(--muted)">Sidebar is open by default — close it any time with “All Apps — Sidebar” up top.</span>
-    </div>
-  </section>
-
-  <figure class="gold-photo" style="margin:18px 0 0"><img src="assets/img-29c39686f077.webp" alt="Futuristic illustration of people from many cultures trading Bitcoin together at a glowing holographic table under a connected world map" /><figcaption><b>Transactions on FinSwap — small and large, worldwide</b><span>Illustration: people of many cultures exchanging on the Bitcoin blockchain, from everyday purchases to major deals.</span></figcaption></figure>
-
-  <div class="iso-strip" id="standards">
-    <span class="iso-badge">ISO 20022-Ready ✓</span>
-    <p><b>FinSwap uses ISO 20022-ready, ISO 20022-aligned messaging.</b> ISO 20022 is the international standard for financial messaging — a common, data-rich language for payments and settlements between financial institutions. It is the standard behind SWIFT's cross-border CBPR+ programme (coexistence with legacy MT messages ended November 22, 2025) and the U.S. Fedwire Funds Service migration (July 14, 2025). FinSwap formats its payment, card-load, and API messages to this standard, so a FinSwap instruction carries structured sender, beneficiary, amount, and remittance data that banks and payment systems can read directly. This readiness is about the <b>messaging layer</b> — how instructions are written and exchanged — which is exactly what ISO 20022 governs.</p>
-  </div>
-
-  <!-- ============ MARKETS ============ -->
-  <div class="ticker-head" id="markets">
+<section class="panel" style="margin-top:18px">
+<h2>Social Accounts</h2>
+<p class="sub">Connect a social account to share trades and follow FinSwap. Social connections in this preview are session-only demo — they reset when the page closes.</p>
+<div><button class="social-btn" type="button" data-social="X">X — Connect</button><button class="social-btn" type="button" data-social="Instagram">Instagram — Connect</button><button class="social-btn" type="button" data-social="Facebook">Facebook — Connect</button><button class="social-btn" type="button" data-social="YouTube">YouTube — Connect</button><button class="social-btn" type="button" data-social="TikTok">TikTok — Connect</button></div>
+</section>
+</div>
+<div class="page" id="page-markets">
+<div class="ticker-head" id="markets">
     <h2>Markets</h2>
     <span>Reference rates — tap an asset to load it into the swap. Live prices are on the chart below.</span>
   </div>
-  <div class="ticker" id="ticker"></div>
+<div class="ticker" id="ticker"></div>
 
-  <!-- ============ LIVE CHART + SWAP ============ -->
-  <div class="grid">
-    <section class="panel" id="chart">
+<section class="fx-panel" aria-labelledby="mtitle">
+<h2 id="mtitle">The FinSwap Market Table</h2>
+<p class="sub">Every asset on the board, what it is, and where it trades. Rates run on the tape; this table is the standing reference.</p>
+<table class="fx-table"><thead><tr><th>Asset</th><th>What it is</th><th>Trades</th></tr></thead><tbody>
+<tr><td class="sym">BTC / USD</td><td>Bitcoin against the dollar — the market everything here is priced from.</td><td>Swap · Chart</td></tr>
+<tr><td class="sym">XCP / BTC</td><td>Counterparty, Bitcoin's asset layer, priced in Bitcoin.</td><td>Swap</td></tr>
+<tr><td class="sym">WEALTHTICKET</td><td>Counterparty asset — trades on FinSwap and spends in the Company Store.</td><td>Swap · Store</td></tr>
+<tr><td class="sym">PERFECTCERTS</td><td>Counterparty asset — trades on FinSwap and spends in the Company Store.</td><td>Swap · Store</td></tr>
+<tr><td class="sym">BRICSCOIN</td><td>Counterparty asset listed in these markets. Ownership not verified by FinSwap — research before trading.</td><td>Swap</td></tr>
+<tr><td class="sym">GOLD (spot)</td><td>Gold spot price — values physical Goldbacks; Alpine gold-backed currencies trade on the Gold page.</td><td>Chart · Gold</td></tr>
+</tbody></table>
+</section>
+</div>
+<div class="page" id="page-chart">
+<section class="panel" id="chart">
       <div class="panel-head">
         <div>
           <h2>Live Chart</h2>
@@ -733,8 +776,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
         <a href="https://etherscan.io" target="_blank" rel="noopener">Ethereum · Etherscan ↗</a>
       </div>
     </section>
-
-    <section class="panel" id="swap">
+</div>
+<div class="page" id="page-swap">
+<section class="panel" id="swap">
       <h2>Swap <span class="demo-flag">Real · Worldwide</span></h2>
       <p class="sub">Exchange any FinSwap asset for any other, priced off the reference rates above.</p>
       <div class="field">
@@ -757,11 +801,47 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
       <div class="rate-line" id="rateLine">—</div>
       <button class="btn green block" id="swapBtn" type="button">Review Swap</button>
     </section>
-  </div>
 
-  <!-- ============ WALLET + CARD ============ -->
-  <div class="grid">
-    <section class="panel" id="wallet">
+<section class="panel" style="margin-top:18px">
+<h2>Types of Trades on FinSwap</h2>
+<p class="sub">Every way value moves on FinSwap. Each one is prepared here and signed in your own wallet.</p>
+<div class="kv">
+<div class="kvrow"><span class="k">Spot swap</span><span class="v">Exchange one asset for another at the reference rate, 0.25% fee — this page.</span></div>
+<div class="kvrow"><span class="k">Send &amp; receive</span><span class="v">Wallet-to-wallet transfers by address or QR code — FinSwap Wallet page.</span></div>
+<div class="kvrow"><span class="k">Card load</span><span class="v">Load swap assets onto the Excalibur Card — Card page.</span></div>
+<div class="kvrow"><span class="k">Store purchase</span><span class="v">Buy products and services in the Company Store, settled in FinSwap assets.</span></div>
+<div class="kvrow"><span class="k">Listing offer</span><span class="v">Make an offer on a Trade listing; the seller reviews it before anything settles.</span></div>
+<div class="kvrow"><span class="k">API request</span><span class="v">Institutional requests through the Alpine Gold API door — nothing connects until an administrator approves it in the Back Office.</span></div>
+</div>
+</section>
+</div>
+<div class="page" id="page-wallet">
+
+<section class="panel" id="wallet-manager" aria-labelledby="mw-title">
+  <div class="panel-head"><div><h2 id="mw-title">My Wallets</h2><p class="sub">Add as many wallets as you like — different providers, or several separate accounts from the same provider. Label each one so you always pick the right wallet at swap, load, and send time. Connecting a wallet never locks you in: change, replace, switch, or remove any wallet at any time.</p></div></div>
+  <p class="sub">Saved on this device only (browser local storage): provider name, your label, and the public address. FinSwap never asks for, receives, or stores a seed phrase or private key — signing always happens in your own wallet app. In this build, saved wallets are your address book for choosing which wallet an action is prepared for; the signing connection itself is made in your wallet app when you approve a transaction.</p>
+  <div id="mwList"></div>
+  <h3 style="margin:20px 0 8px">Add a wallet</h3>
+  <div class="field"><label for="mwType">Wallet provider</label>
+    <select id="mwType">
+      <option>UniSat</option><option>Xverse</option><option>Leather</option><option>OKX Wallet</option><option>Magic Eden</option><option>Phantom</option><option>Other Bitcoin wallet</option>
+    </select></div>
+  <div class="field"><label for="mwLabel">Label — so you can tell wallets apart</label><input id="mwLabel" type="text" placeholder="e.g. UniSat — main, UniSat — savings"></div>
+  <div class="field"><label for="mwAddress">Public Bitcoin address</label><input id="mwAddress" type="text" autocomplete="off" placeholder="bc1… (public address only — never a seed phrase)"></div>
+  <button class="btn gold block" type="button" id="mwAddBtn">Add Wallet</button>
+  <div id="mwEditWrap" hidden>
+    <h3 style="margin:20px 0 8px">Change / Replace wallet</h3>
+    <div class="field"><label for="mwEditType">Wallet provider</label>
+      <select id="mwEditType">
+        <option>UniSat</option><option>Xverse</option><option>Leather</option><option>OKX Wallet</option><option>Magic Eden</option><option>Phantom</option><option>Other Bitcoin wallet</option>
+      </select></div>
+    <div class="field"><label for="mwEditLabel">Label</label><input id="mwEditLabel" type="text"></div>
+    <div class="field"><label for="mwEditAddress">Public Bitcoin address</label><input id="mwEditAddress" type="text" autocomplete="off"></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap"><button class="btn green" type="button" id="mwEditSave">Save Replacement</button><button class="btn ghost" type="button" id="mwEditCancel">Cancel</button></div>
+  </div>
+</section>
+
+<section class="panel" id="wallet">
       <div class="panel-head">
         <div>
           <h2>Your Wallet</h2>
@@ -776,8 +856,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
       <div class="balances" id="balances"></div>
       <p class="sub" style="margin:14px 0 0">On-chain reference: XCP and the Bitcoin-based Counterparty assets (PERFECTCERTS, WEALTHTICKET, BRICSCOIN) live on <a href="https://xcp.io" target="_blank" rel="noopener">xcp.io</a> — check real balances and transactions there. Live on-chain actions happen through your own wallet and xcp.io; FinSwap never holds your keys. Goldbacks are different: they are not on xcp.io and not on any blockchain — the Goldback is a physical decentralized currency, gold notes you hold in your hand and spend in person, valued by their gold weight.</p>
     </section>
-
-    <section class="panel" id="card">
+</div>
+<div class="page" id="page-card">
+<section class="panel" id="card">
       <h2>Excalibur Line Card <span class="demo-flag">Real · Worldwide</span></h2>
       <p class="sub">Load your Excalibur Line card straight from your wallet assets. Load your card from your own wallet — the card spends anywhere on the Excalibur Line network, worldwide.</p>
       <div class="xcard" aria-label="Excalibur Line card preview">
@@ -810,10 +891,20 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
       <div class="rate-line" id="loadLine">—</div>
       <button class="btn gold block" id="loadBtn" type="button">Load Card</button>
     </section>
-  </div>
-
-  <!-- ============ COUNTERPARTY: BTC / XCP EXPLAINER ============ -->
-  <div class="grid" id="counterparty">
+<section class="panel" style="margin-top:18px">
+    <figure class="gold-photo" style="margin:0 0 14px"><img src="assets/img-d827aa67ae7b.webp" alt="Futuristic illustration of a gold-linked card paying for a home and car with physical gold" loading="lazy" /><figcaption><b>Spend gold like a card</b><span>Illustration: physical gold linked to a debit or credit card for everyday and major purchases.</span></figcaption></figure>
+    <h2>Physical Gold, Linked to Your Card <span class="demo-flag">Real · Worldwide</span></h2>
+    <p class="sub">100% physical gold — Goldbacks you hold — with a card that spends against it.</p>
+    <ul class="fact-list">
+      <li><b>The gold is real and physical.</b> Goldbacks are 24k gold notes, valued by the gold weight printed on each note — not a token, not on any blockchain.</li>
+      <li><b>Exchange either way.</b> Holders can exchange certificate-backed coins for Bitcoin, or for gold held in a trust account with Alpine Gold through the company — as announced in the FinSwap gold-backing program (partnership terms as described on this page).</li>
+      <li><b>Link gold to a debit or credit card.</b> Link your physical-gold balance to your Excalibur Line card or partner card and spend gold value like card balance. Link and load from your own wallet — spend gold value anywhere your card is accepted, worldwide.</li>
+    </ul>
+    <button class="btn gold" type="button" data-goto="partners">See Broker &amp; White-Label Card Programs</button>
+  </section>
+</div>
+<div class="page" id="page-counterparty">
+<div class="grid" id="counterparty">
     <section class="panel">
       <h2>Counterparty — Assets on Bitcoin, Since 2014</h2>
       <p class="sub">The layer under XCP, PERFECTCERTS, WEALTHTICKET, and BRICSCOIN on FinSwap — researched from Counterparty's public documentation.</p>
@@ -844,9 +935,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
       <p class="sub" style="margin:14px 0 0"><strong>Scale today, stated plainly:</strong> public market sources ranked XCP around #1,748 by market cap in July 2026, at roughly a $3.2 million market cap with about 2.59 million XCP circulating, and 24-hour trading volume frequently under $100. XCP is a small, thinly traded market — FinSwap shows it for what it is: Bitcoin's original asset layer, not a large liquid exchange market. Demo prices in the ticker above are preview rates, not live XCP market prices.</p>
     </section>
   </div>
-
-  <!-- ============ OPEN-SOURCE BITCOIN CODE — HOW FINSWAP OPERATES ON BITCOIN ============ -->
-  <section class="panel" id="bitcoin-code" style="margin-top:26px; border-color:var(--btc); box-shadow:0 0 0 1px var(--btc), var(--shadow)" aria-labelledby="bitcoin-code-title">
+</div>
+<div class="page" id="page-bitcoin-code">
+<section class="panel" id="bitcoin-code" style="margin-top:26px; border-color:var(--btc); box-shadow:0 0 0 1px var(--btc), var(--shadow)" aria-labelledby="bitcoin-code-title">
     <div class="panel-head">
       <div>
         <h2 id="bitcoin-code-title">Linked to the Open-Source Bitcoin Code — So FinSwap Operates on the Bitcoin Blockchain</h2>
@@ -898,9 +989,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
     </div>
     <p class="sub" style="margin:12px 0 0"><span class="demo-flag">Demo preview</span> The link described here is to the real, public open-source stack — Bitcoin Core + Counterparty on the Bitcoin blockchain — and on-chain verification through your own wallet and the explorers above is live today. The swap, card-load, and checkout buttons <em>inside this page</em> remain demo mechanics until a live wallet integration connects in this app; they never hold your keys, and FinSwap never asks for a seed phrase or private key.</p>
   </section>
-
-  <!-- ============ FINSWAP WALLET — OPEN-SOURCE BITCOIN / COUNTERPARTY, LIVE ON BITCOIN ============ -->
-  <section class="panel" id="finswap-wallet" style="margin-top:26px; border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)" aria-labelledby="finswap-wallet-title">
+</div>
+<div class="page" id="page-finswap-wallet">
+<section class="panel" id="finswap-wallet" style="margin-top:26px; border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)" aria-labelledby="finswap-wallet-title">
     <div class="wallet-brand">
       <div>
         <div class="wallet-mark-wrap">
@@ -994,9 +1085,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
     </div>
     <p class="sub" style="margin:12px 0 0"><span class="pill warn">Google Play · Verification pending</span> &nbsp;The Android FinSwap Wallet download will be published on the Google Play Store once the OMNI-PRESENT SOLUTIONS developer account verification clears — there is no Play download until then, and any site claiming one is not us. That wait is only about the store listing: the wallet's Bitcoin-blockchain operation itself is the live Counterparty protocol described above, a real ledger on the Bitcoin blockchain. Your real wallet balances are the on-chain records you can check on xcp.io and mempool.space.</p>
   </section>
-
-  <!-- ============ PARTNERSHIP WITH ALPINE GOLD ============ -->
-  <section class="panel" id="alpine-partnership" style="margin-top:26px; border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)" aria-labelledby="alpine-partnership-title">
+</div>
+<div class="page" id="page-alpine-partnership">
+<section class="panel" id="alpine-partnership" style="margin-top:26px; border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)" aria-labelledby="alpine-partnership-title">
     <div class="panel-head">
       <div>
         <h2 id="alpine-partnership-title">Partnership with Alpine Gold — Gold-Backed FinSwap Currencies</h2>
@@ -1023,15 +1114,66 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
     </ul>
 
     <div class="explorer-row">
-      <a href="#alpine">Gold Market — Goldbacks by Alpine Gold ↓</a>
-      <a href="#card">Excalibur Line Card ↓</a>
+      <a href="#/alpine">Gold Market — Goldbacks by Alpine Gold →</a>
+      <a href="#/card">Excalibur Line Card →</a>
       <a href="https://www.alpinegold.com" target="_blank" rel="noopener">Alpine Gold ↗</a>
     </div>
     <p class="sub" style="margin:12px 0 0">Partnership terms as stated for FinSwap's program with Alpine Gold. Live exchanges, trust-account movements, and card spends settle through the Alpine Gold integration, approved in the Back Office — real transactions, worldwide.</p>
   </section>
+<div class="grid" id="alpine-about">
+    <section class="panel">
+      <h2>About Alpine Gold Exchange</h2>
+      <p class="sub">Researched from Alpine Gold Exchange and the United Precious Metals Association (UPMA) — the Utah sound-money platform behind the Goldback desk on FinSwap.</p>
+      <ul class="fact-list">
+        <li><b>Real 24k gold, in hand.</b> Every Goldback contains a precise amount of 24-karat gold — starting at 1/1000 troy ounce for the 1 — vacuum-deposited between protective polymer layers, so the note itself is the value.</li>
+        <li><b>State series.</b> Goldback series include Utah, Nevada, New Hampshire, Wyoming, South Dakota, and Florida, each with its own state artwork. Goldbacks can be owned and used in any region.</li>
+        <li><b>Accepted across series.</b> Merchants in the Alpine / UPMA network accept any Goldback, no matter which state series it comes from.</li>
+        <li><b>Built to be checked.</b> Each note carries multiple anti-counterfeiting security features and a unique serial number for tracking and authentication, plus its mintage year and exact gold content printed in the design.</li>
+        <li><b>UPMA is becoming Alpine Gold Exchange.</b> The UPMA newsroom announced the association is rebranding to “Alpine Gold Exchange” so members and new visitors can find it by what it does.</li>
+        <li><b>Vaulting &amp; spreads — review-reported.</b> Public reviews describe Alpine Gold Exchange as a full-reserve vaulting platform with UPMA, with vaulted metals insured through Lloyd's of London and a 0% buy/sell spread for up to $10,000 monthly. That description comes from third-party reviews, not from a verified FinSwap agreement — FinSwap's own Alpine terms are the ones described on this page.</li>
+        <li><b>On FinSwap:</b> Goldbacks stay physical — valued by gold weight, settled in person, note in hand. They are not a token, not on any blockchain, and not on xcp.io.</li>
+      </ul>
+      <div class="explorer-row">
+        <a href="https://alpinegold.com/pages/goldback" target="_blank" rel="noopener">Goldbacks at Alpine Gold ↗</a>
+        <a href="https://upma.org/newsroom-clone-1727990451860/" target="_blank" rel="noopener">UPMA Newsroom ↗</a>
+        <a href="https://www.alpinegold.com" target="_blank" rel="noopener">Alpine Gold Exchange ↗</a>
+      </div>
+    </section>
 
-  <!-- ============ ALPINE GOLD: GOLD MARKET + API DOOR ============ -->
-  <div class="grid" id="alpine">
+    <section class="panel">
+      <h2>Alpine Gold — Press Releases &amp; Newsroom</h2>
+      <p class="sub">Announcements from Goldback Inc., Alpine Gold Exchange, and UPMA. Headlines and summaries below; read each release at its source.</p>
+      <div class="press-list">
+        <article class="press-item">
+          <span class="pdate">August 26, 2026 · EIN Presswire · Goldback Inc.</span>
+          <h3>Goldback, 24-karat alternative currency founded in Utah, launches new state series</h3>
+          <p>Goldback relaunches in its home state of Utah with a brand-new series — higher-quality artwork etched into each 24k piece, designs marking moments from Delicate Arch and Bonneville Salt Flats racing to the Salt Lake City Temple and Park City snowboarding, plus new quarter, half, and two denominations. Goldback reports everyday use at over 800 merchants in Utah.</p>
+          <a href="https://0e190a550a8c4c8c4b93-fcd009c875a5577fd4fe2f5b7e3bf4eb.ssl.cf2.rackcdn.com/EINPresswire-937196282-goldback-24-karat-alternative-currency-founded-in-utah-launches-new-state-series-2.pdf" target="_blank" rel="noopener">Read the press release (PDF) ↗</a>
+        </article>
+        <article class="press-item">
+          <span class="pdate">March 26, 2026 · Goldback Inc. announcement</span>
+          <h3>Goldback, Inc. discontinues the 100 Goldback</h3>
+          <p>Goldback, Inc. announced the 100 Goldback (1/10 troy ounce) will not appear in future state series, citing its higher premiums and lower usability as everyday currency. Idaho's 100 is the final one; future series run from the new 1/4 Goldback up to the 50, cutting the cost of collecting a full state series by roughly half.</p>
+          <a href="https://www.herobullion.com/goldback-inc-discontinues-100-goldbacks-news-3-26-2026/" target="_blank" rel="noopener">Read the announcement ↗</a>
+        </article>
+        <article class="press-item">
+          <span class="pdate">UPMA Newsroom · Alpine Gold Exchange</span>
+          <h3>UPMA is rebranding to Alpine Gold Exchange</h3>
+          <p>The United Precious Metals Association newsroom announced the rebrand to “Alpine Gold Exchange” so people searching for sound-money services can find the association by what it is about — the same platform FinSwap's Goldback desk connects to.</p>
+          <a href="https://upma.org/newsroom-clone-1727990451860/" target="_blank" rel="noopener">Read it in the UPMA Newsroom ↗</a>
+        </article>
+        <article class="press-item">
+          <span class="pdate">UPMA Newsroom · Alpine Gold Exchange</span>
+          <h3>Nevada Goldback is now available for shipping</h3>
+          <p>The UPMA newsroom announced the Nevada Goldback series is available for shipping, with pre-orders open — one of the state series FinSwap members can hold and settle in person, at the same gold weights as every other series.</p>
+          <a href="https://upma.org/newsroom-clone-1727990451860/" target="_blank" rel="noopener">Read it in the UPMA Newsroom ↗</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="page" id="page-alpine">
+<div class="grid" id="alpine">
     <section class="panel">
       <h2>Gold Market — GoldBacks by Alpine Gold</h2>
       <p class="sub">GoldBacks are FinSwap's gold market: a physical decentralized currency from Alpine Gold — real 24k gold notes you hold in your hand, valued by the gold weight printed on each note. Not a token, not on xcp.io, and not on any blockchain. Settlement is in person, note in hand.</p>
@@ -1071,7 +1213,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
 
     <section class="panel">
       <h2>Alpine Gold API Door <span class="demo-flag">Partner · Admin approval required</span></h2>
-      <p class="sub">The door to Alpine Gold Exchange's API department, opened under Jay's agreement with Alpine Gold for crypto transactions and card loads. <strong>Every API connection and request needs admin approval in the Back Office first</strong> — build a request here and it goes straight to the admin approval queue. Nothing connects or executes until an administrator approves it.</p>
+      <p class="sub">The door to Alpine Gold Exchange's API department for crypto transactions and card loads. <strong>Every API connection and request needs admin approval in the Back Office first</strong> — build a request here and it goes straight to the admin approval queue. Nothing connects or executes until an administrator approves it.</p>
       <div class="api-status">
         <span class="dot" aria-hidden="true"></span>
         <span><b>Approval gate on — agreement on file.</b> Requests are prepared as copyable summaries and queued for an admin decision (approve / reject) in the Back Office. Live API credentials are not entered in this page yet. Never enter an API key, seed phrase, or private key here.</span>
@@ -1114,62 +1256,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
       <div id="myApiRequests" style="margin-top:14px"></div>
     </section>
   </div>
-
-  <!-- ============ ALPINE GOLD EXCHANGE: ABOUT + PRESS ============ -->
-  <div class="grid" id="alpine-about">
-    <section class="panel">
-      <h2>About Alpine Gold Exchange</h2>
-      <p class="sub">Researched from Alpine Gold Exchange and the United Precious Metals Association (UPMA) — the Utah sound-money platform behind the Goldback desk on FinSwap.</p>
-      <ul class="fact-list">
-        <li><b>Real 24k gold, in hand.</b> Every Goldback contains a precise amount of 24-karat gold — starting at 1/1000 troy ounce for the 1 — vacuum-deposited between protective polymer layers, so the note itself is the value.</li>
-        <li><b>State series.</b> Goldback series include Utah, Nevada, New Hampshire, Wyoming, South Dakota, and Florida, each with its own state artwork. Goldbacks can be owned and used in any region.</li>
-        <li><b>Accepted across series.</b> Merchants in the Alpine / UPMA network accept any Goldback, no matter which state series it comes from.</li>
-        <li><b>Built to be checked.</b> Each note carries multiple anti-counterfeiting security features and a unique serial number for tracking and authentication, plus its mintage year and exact gold content printed in the design.</li>
-        <li><b>UPMA is becoming Alpine Gold Exchange.</b> The UPMA newsroom announced the association is rebranding to “Alpine Gold Exchange” so members and new visitors can find it by what it does.</li>
-        <li><b>Vaulting &amp; spreads — review-reported.</b> Public reviews describe Alpine Gold Exchange as a full-reserve vaulting platform with UPMA, with vaulted metals insured through Lloyd's of London and a 0% buy/sell spread for up to $10,000 monthly. That description comes from third-party reviews, not from a verified FinSwap agreement — FinSwap's own Alpine terms are the ones in Jay's agreement.</li>
-        <li><b>On FinSwap:</b> Goldbacks stay physical — valued by gold weight, settled in person, note in hand. They are not a token, not on any blockchain, and not on xcp.io.</li>
-      </ul>
-      <div class="explorer-row">
-        <a href="https://alpinegold.com/pages/goldback" target="_blank" rel="noopener">Goldbacks at Alpine Gold ↗</a>
-        <a href="https://upma.org/newsroom-clone-1727990451860/" target="_blank" rel="noopener">UPMA Newsroom ↗</a>
-        <a href="https://www.alpinegold.com" target="_blank" rel="noopener">Alpine Gold Exchange ↗</a>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2>Alpine Gold — Press Releases &amp; Newsroom</h2>
-      <p class="sub">Announcements from Goldback Inc., Alpine Gold Exchange, and UPMA. Headlines and summaries below; read each release at its source.</p>
-      <div class="press-list">
-        <article class="press-item">
-          <span class="pdate">August 26, 2026 · EIN Presswire · Goldback Inc.</span>
-          <h3>Goldback, 24-karat alternative currency founded in Utah, launches new state series</h3>
-          <p>Goldback relaunches in its home state of Utah with a brand-new series — higher-quality artwork etched into each 24k piece, designs marking moments from Delicate Arch and Bonneville Salt Flats racing to the Salt Lake City Temple and Park City snowboarding, plus new quarter, half, and two denominations. Goldback reports everyday use at over 800 merchants in Utah.</p>
-          <a href="https://0e190a550a8c4c8c4b93-fcd009c875a5577fd4fe2f5b7e3bf4eb.ssl.cf2.rackcdn.com/EINPresswire-937196282-goldback-24-karat-alternative-currency-founded-in-utah-launches-new-state-series-2.pdf" target="_blank" rel="noopener">Read the press release (PDF) ↗</a>
-        </article>
-        <article class="press-item">
-          <span class="pdate">March 26, 2026 · Goldback Inc. announcement</span>
-          <h3>Goldback, Inc. discontinues the 100 Goldback</h3>
-          <p>Goldback, Inc. announced the 100 Goldback (1/10 troy ounce) will not appear in future state series, citing its higher premiums and lower usability as everyday currency. Idaho's 100 is the final one; future series run from the new 1/4 Goldback up to the 50, cutting the cost of collecting a full state series by roughly half.</p>
-          <a href="https://www.herobullion.com/goldback-inc-discontinues-100-goldbacks-news-3-26-2026/" target="_blank" rel="noopener">Read the announcement ↗</a>
-        </article>
-        <article class="press-item">
-          <span class="pdate">UPMA Newsroom · Alpine Gold Exchange</span>
-          <h3>UPMA is rebranding to Alpine Gold Exchange</h3>
-          <p>The United Precious Metals Association newsroom announced the rebrand to “Alpine Gold Exchange” so people searching for sound-money services can find the association by what it is about — the same platform FinSwap's Goldback desk connects to.</p>
-          <a href="https://upma.org/newsroom-clone-1727990451860/" target="_blank" rel="noopener">Read it in the UPMA Newsroom ↗</a>
-        </article>
-        <article class="press-item">
-          <span class="pdate">UPMA Newsroom · Alpine Gold Exchange</span>
-          <h3>Nevada Goldback is now available for shipping</h3>
-          <p>The UPMA newsroom announced the Nevada Goldback series is available for shipping, with pre-orders open — one of the state series FinSwap members can hold and settle in person, at the same gold weights as every other series.</p>
-          <a href="https://upma.org/newsroom-clone-1727990451860/" target="_blank" rel="noopener">Read it in the UPMA Newsroom ↗</a>
-        </article>
-      </div>
-    </section>
-  </div>
-
-  <!-- ============ COMPANY STORE: TELECOM · MEDIA · TRANSPORT · ENERGY ============ -->
-  <section style="margin-top:26px" id="company-store" aria-labelledby="company-store-title">
+</div>
+<div class="page" id="page-store">
+<section style="margin-top:26px" id="company-store" aria-labelledby="company-store-title">
     <div class="ticker-head">
       <h2 id="company-store-title">Buy Everything — The Company Store <span class="demo-flag">Real · Worldwide</span></h2>
       <span>Everything the company has going on, in one place on FinSwap — priced in BTC with USD alongside, and payable in BTC, XCP, WEALTHTICKET, PERFECTCERTS, BRICSCOIN, or physical Goldbacks.</span>
@@ -1189,7 +1278,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
             <li><b>HIIYAH Family Plan</b> — multiple lines under one FinSwap purchase</li>
           </ul>
           <div class="cfoot">
-            <button class="btn gold" type="button" data-shop-filter="telecom">Shop HIIYAH plans ↓</button>
+            <button class="btn gold" type="button" data-shop-filter="telecom">Shop HIIYAH plans →</button>
             <span class="cprice">From $35</span>
           </div>
         </div>
@@ -1207,7 +1296,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
             <li><b>Dominion Creator Pass</b> — publish and stream your own work</li>
           </ul>
           <div class="cfoot">
-            <button class="btn gold" type="button" data-shop-filter="media">Shop Dominion ↓</button>
+            <button class="btn gold" type="button" data-shop-filter="media">Shop Dominion →</button>
             <span class="cprice">From $99</span>
           </div>
         </div>
@@ -1225,7 +1314,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
             <li><b>Cargo &amp; Line Services</b> — move goods and book Line services</li>
           </ul>
           <div class="cfoot">
-            <button class="btn gold" type="button" data-shop-filter="transport">Shop Excalibur Line ↓</button>
+            <button class="btn gold" type="button" data-shop-filter="transport">Shop Excalibur Line →</button>
             <span class="cprice">From $25</span>
           </div>
         </div>
@@ -1243,7 +1332,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
             <li><b>Community &amp; Factory Unit</b> — larger Energy Source power for sites and facilities</li>
           </ul>
           <div class="cfoot">
-            <button class="btn gold" type="button" data-shop-filter="energy">Shop Energy ↓</button>
+            <button class="btn gold" type="button" data-shop-filter="energy">Shop Energy →</button>
             <span class="cprice">From $3,200</span>
           </div>
         </div>
@@ -1251,9 +1340,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
     </div>
     <p class="sub" style="margin:14px 0 0">How buying works for all four: pick a listing below, review the price in BTC, XCP, WEALTHTICKET, PERFECTCERTS, BRICSCOIN, or Goldbacks, and confirm. <span class="demo-flag">Real</span> Your offer is a real payment request — pay from your own wallet, and activation, travel booking, streaming access, and energy installation follow your payment.</p>
   </section>
-
-  <!-- ============ MARKETPLACE ============ -->
-  <section style="margin-top:26px" id="trade">
+</div>
+<div class="page" id="page-trade">
+<section style="margin-top:26px" id="trade">
     <div class="ticker-head">
       <h2>Trade — Everything on FinSwap <span class="demo-flag">Real listings</span></h2>
       <span>Real listings — purchase, trade, exchange, or invest with any FinSwap currency or physical gold. Now including HIIYAH telecom, Dominion Network media, Excalibur Line transportation, and Energy Source energy. All private, all decentralized, wallet to wallet. Prices in BTC with USD alongside.</span>
@@ -1275,9 +1364,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
     <figure class="gold-photo" style="margin:0 0 14px"><img src="assets/img-2a1d617bd63e.webp" alt="Futuristic illustration of developments, homes, land, exotic and regular cars, and physical gold and silver all connected to Bitcoin for trading" /><figcaption><b>Everything trades here</b><span>Illustration: developments, homes, land, cars, gold and silver — one marketplace, settled in FinSwap currencies or physical gold.</span></figcaption></figure>
     <div class="listings" id="listings"></div>
   </section>
-
-  <div class="grid" id="how-currency">
-    <section class="panel">
+</div>
+<div class="page" id="page-how-currency">
+<section class="panel">
       <h2>How the Currency Works — On Bitcoin, For Bitcoin</h2>
       <p class="sub">Plain mechanics, so anyone can follow the money.</p>
       <ul class="fact-list">
@@ -1289,7 +1378,9 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
         <li><b>Private &amp; decentralized by design.</b> Deals are wallet-to-wallet between the parties. FinSwap never holds your keys. <span class="demo-flag">Real</span> Swaps and offers settle for real through your own wallet and xcp.io — worldwide.</li>
       </ul>
     </section>
-    <section class="panel" id="accepted">
+</div>
+<div class="page" id="page-accepted">
+<section class="panel" id="accepted">
       <h2>Accepted &amp; How to Pay</h2>
       <p class="sub">What FinSwap accepts — and the one address to send Bitcoin to.</p>
       <div class="kv">
@@ -1302,28 +1393,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
       <div class="btc-box">Bitcoin receiving address (public only):<br/><strong>bc1qf22amnmr9s2fhh48f0hhj9lezunl3ayylhnn5l4xfz2lfcsprmmqx02a2g</strong></div>
       <p class="sub" style="margin:0">Send Bitcoin on the Bitcoin blockchain only. Never send a seed phrase or private key to anyone — FinSwap has no field for one, anywhere. Gold linking: physical gold value can be linked to your debit or credit card for spending. <span class="demo-flag">Real</span> Link your card and spend gold value by card — worldwide.</p>
     </section>
-  </div>
-
-  <section class="panel" style="margin-top:18px">
-    <figure class="gold-photo" style="margin:0 0 14px"><img src="assets/img-d827aa67ae7b.webp" alt="Futuristic illustration of a gold-linked card paying for a home and car with physical gold" loading="lazy" /><figcaption><b>Spend gold like a card</b><span>Illustration: physical gold linked to a debit or credit card for everyday and major purchases.</span></figcaption></figure>
-    <h2>Physical Gold, Linked to Your Card <span class="demo-flag">Real · Worldwide</span></h2>
-    <p class="sub">100% physical gold — Goldbacks you hold — with a card that spends against it.</p>
-    <ul class="fact-list">
-      <li><b>The gold is real and physical.</b> Goldbacks are 24k gold notes, valued by the gold weight printed on each note — not a token, not on any blockchain.</li>
-      <li><b>Exchange either way.</b> Holders can exchange certificate-backed coins for Bitcoin, or for gold held in a trust account with Alpine Gold through the company — as announced in the FinSwap gold-backing program (partner terms per Jay's agreement with Alpine Gold).</li>
-      <li><b>Link gold to a debit or credit card.</b> Link your physical-gold balance to your Excalibur Line card or partner card and spend gold value like card balance. Link and load from your own wallet — spend gold value anywhere your card is accepted, worldwide.</li>
-    </ul>
-    <button class="btn gold" type="button" data-goto="partners">See Broker &amp; White-Label Card Programs</button>
-  </section>
-
-  <!-- ============ ACTIVITY ============ -->
-  <section class="panel" style="margin-top:26px">
-    <h2>Activity</h2>
-    <p class="sub">Swaps, card loads, and offers from this session.</p>
-    <div id="activityWrap"><p class="empty">Nothing yet — connect a wallet and make your first swap.</p></div>
-  </section>
-
-  </div><!-- /page-exchange -->
+</div><!-- /page-exchange -->
 
   <!-- ============ MEMBERSHIP PAGE ============ -->
   <div class="page" id="page-membership">
@@ -1621,8 +1691,8 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
         <div id="contactListWrap"></div>
       </section>
       <section class="panel" style="margin-top:18px">
-        <h2>Problem Reports — For Jay's Approval <span class="pill warn" id="repPendingPill">0 pending</span></h2>
-        <p class="sub">Reports from the Report a Problem page (each with a ready-to-send email to goddessai@muse.ai). <strong>No fix is ever made without Jay's approval</strong> — approve a fix here first, or close the report. Approving records Jay's go-ahead; it does not auto-fix anything.</p>
+        <h2>Problem Reports — Pending Approval <span class="pill warn" id="repPendingPill">0 pending</span></h2>
+        <p class="sub">Reports from the Report a Problem page (each with a ready-to-send email to goddessai@muse.ai). <strong>No fix is ever made without approval first</strong> — approve a fix here first, or close the report. Approving records the go-ahead; it does not auto-fix anything.</p>
         <div id="adminReports" style="display:grid; gap:10px"></div>
         <div style="height:14px"></div>
         <h2 style="font-size:1.05rem">Decided reports</h2>
@@ -1736,7 +1806,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
 
   <!-- ============ REPORT A PROBLEM PAGE ============ -->
   <div class="page" id="page-report">
-    <section class="hero" style="grid-template-columns:1fr"><div><h1>Report a <span class="gold">Problem.</span></h1><p>Tell us what went wrong or what you cannot do — a swap that won't go through, a page you can't reach, a card load, anything. In this preview, submitting saves your report for this session in the Back Office under <strong>“Problem Reports — For Jay's Approval”</strong> and prepares an email to <strong>goddessai@muse.ai</strong> for you to send — the page does not silently send mail. Nothing is fixed without Jay's approval.</p></div></section>
+    <section class="hero" style="grid-template-columns:1fr"><div><h1>Report a <span class="gold">Problem.</span></h1><p>Tell us what went wrong or what you cannot do — a swap that won't go through, a page you can't reach, a card load, anything. In this preview, submitting saves your report for this session in the Back Office under <strong>“Problem Reports — Pending Approval”</strong> and prepares an email to <strong>goddessai@muse.ai</strong> for you to send — the page does not silently send mail. Nothing is fixed without approval first.</p></div></section>
     <div class="grid" style="margin-top:10px">
       <section class="panel"><h2>Send a report</h2><p class="sub">This preview keeps reports for this session and prepares an email you can send — it does not silently send mail.</p>
         <div class="field"><label for="repName">Your name</label><input id="repName" type="text" placeholder="Your name" /></div>
@@ -1746,7 +1816,7 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
         <button class="btn gold block" id="repBtn" type="button">Submit Report</button>
         <div id="repDone" style="margin-top:12px"></div>
       </section>
-      <section class="panel"><h2>What happens next</h2><ul class="fact-list"><li><b>Routed two ways in this preview:</b> saved into the Back Office queue for this session, plus a ready-to-send email to goddessai@muse.ai that you tap to send.</li><li><b>Jay approves first.</b> Every report sits under “Problem Reports — For Jay's Approval.” No fix is ever made without Jay's approval.</li><li><b>Your reports this session</b> are listed below.</li></ul><div id="myReports" style="margin-top:12px"><p class="empty">No reports yet this session.</p></div></section>
+      <section class="panel"><h2>What happens next</h2><ul class="fact-list"><li><b>Routed two ways in this preview:</b> saved into the Back Office queue for this session, plus a ready-to-send email to goddessai@muse.ai that you tap to send.</li><li><b>Approval comes first.</b> Every report sits under “Problem Reports — Pending Approval.” No fix is ever made without approval first.</li><li><b>Your reports this session</b> are listed below.</li></ul><div id="myReports" style="margin-top:12px"><p class="empty">No reports yet this session.</p></div></section>
     </div>
   </div>
 
@@ -1757,14 +1827,14 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
       <a href="https://mempool.space" target="_blank" rel="noopener">Bitcoin Explorer ↗</a>
       <a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener">Bitcoin Core Source ↗</a>
       <a href="https://github.com/CounterpartyXCP/counterparty-core" target="_blank" rel="noopener">Counterparty Source ↗</a>
-      <a href="#finswap-wallet">FinSwap Wallet · QR ↓</a>
+      <a href="#/finswap-wallet">FinSwap Wallet · QR →</a>
       <a href="https://xcp.io" target="_blank" rel="noopener">xcp.io ↗</a>
       <a href="https://www.alpinegold.com" target="_blank" rel="noopener">Alpine Gold ↗</a>
       <a href="https://alpinegold.com/pages/goldback" target="_blank" rel="noopener">Goldbacks ↗</a>
       <a href="https://upma.org/newsroom-clone-1727990451860/" target="_blank" rel="noopener">UPMA Newsroom ↗</a>
       <a href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener">Live BTC Chart ↗</a>
     </span>
-  </footer>
+  <span class="footer-legal">© 2026 Omni-Present Solutions, Inc. — All rights reserved. · <a href="#/connections">Connections</a> · <a href="https://excaliburline.token" target="_blank" rel="noopener">Excalibur Line</a> · <a href="https://dominionnetwork.metaverse" target="_blank" rel="noopener">Dominion Network</a> · <a href="https://pmigodseye.genesis" target="_blank" rel="noopener">God's Eye</a> · <a href="https://energysc.org" target="_blank" rel="noopener">Energy Source</a></span></footer>
 </div></div></div><!-- /qa-layout -->
 
 <!-- ============ WALLET MODAL ============ -->
@@ -1798,20 +1868,20 @@ textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); b
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function toast2(m){var t=$("toast"); if(!t)return; t.textContent=m; t.classList.add("show"); clearTimeout(t._h3); t._h3=setTimeout(function(){t.classList.remove("show");},3000);}
-function showPage2(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");}); var pg=$("page-"+name); if(pg)pg.classList.add("active"); document.querySelectorAll(".pagetab").forEach(function(tb){tb.classList.toggle("sel",tb.getAttribute("data-page")===name);}); window.scrollTo({top:0,behavior:"smooth"});}
+function showPage2(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");}); var pg=$("page-"+name); if(pg)pg.classList.add("active"); document.querySelectorAll(".pagetab").forEach(function(tb){tb.classList.toggle("sel",tb.getAttribute("data-page")===name);}); window.scrollTo(0,0);}
 /* Menu dropdown + Quick Access sidebar — same in public, member, Back Office */
 var menuBtn=$("menuBtn"), menuDrop=$("menuDrop");
 if(menuBtn&&menuDrop){menuBtn.addEventListener("click",function(e){e.stopPropagation(); var open=menuDrop.classList.toggle("open"); menuBtn.setAttribute("aria-expanded",String(open));}); document.addEventListener("click",function(e){if(!menuDrop.contains(e.target)){menuDrop.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");}}); menuDrop.querySelectorAll("a,button").forEach(function(el){el.addEventListener("click",function(){menuDrop.classList.remove("open");});});}
 var qa=$("qaSidebar"), qaBtn=$("qaToggle");
 if(qaBtn&&qa){qaBtn.addEventListener("click",function(){var open=qa.classList.toggle("open"); qaBtn.setAttribute("aria-expanded",String(open));});}
 var menuAppsBtn=$("menuAppsBtn");
-if(menuAppsBtn&&qa&&qaBtn){menuAppsBtn.addEventListener("click",function(){if(!qa.classList.contains("open")){qa.classList.add("open"); qaBtn.setAttribute("aria-expanded","true");} var hub=$("appsHub"); if(hub)hub.scrollIntoView({behavior:"smooth",block:"start"});});}
-/* Connected apps hub — every app connects to every other app; state is session-only demo */
+if(menuAppsBtn&&qa&&qaBtn){menuAppsBtn.addEventListener("click",function(){if(!qa.classList.contains("open")){qa.classList.add("open"); qaBtn.setAttribute("aria-expanded","true");} var hub=$("appsHub"); if(hub)hub.setAttribute("data-opened","1");});}
+/* Family app links on the Connections page; state is session-only demo */
 function updateHubCount(){
   var btns=Array.prototype.slice.call(document.querySelectorAll(".app-connect"));
   var on=btns.filter(function(b){return b.classList.contains("on");}).length;
-  var hc=$("hubCount"); if(hc){hc.innerHTML=on===btns.length&&btns.length? 'Network: <b>All '+ (btns.length+1) +' apps connected ⇄</b> · one wallet everywhere' : 'Network: <b>FinSwap connected</b> · '+on+' of '+btns.length+' other apps connected';}
-  var cab=$("connectAllBtn"); if(cab){var allOn=btns.length&&on===btns.length; cab.textContent=allOn?"✓ All Apps Connected — tap to disconnect":"⇄ Connect All Apps — One Tap";}
+  var hc=$("hubCount"); if(hc){hc.innerHTML=on===btns.length&&btns.length? 'Family apps: <b>all linked</b> in this preview' : 'Family apps: '+on+' of '+btns.length+' linked';}
+  var cab=$("connectAllBtn"); if(cab){var allOn=btns.length&&on===btns.length; cab.textContent=allOn?"✓ All linked — tap to unlink":"Link all apps";}
 }
 function setAppConn(btn,on){btn.classList.toggle("on",on); btn.textContent=on?"✓ Connected":"Connect"; btn.setAttribute("aria-pressed",String(on)); var row=btn.closest(".app-row"); if(row)row.classList.toggle("connected",on); updateHubCount();}
 document.querySelectorAll(".app-connect").forEach(function(btn){
@@ -1819,7 +1889,7 @@ document.querySelectorAll(".app-connect").forEach(function(btn){
   btn.addEventListener("click",function(){
     var on=!btn.classList.contains("on"); var name=btn.getAttribute("data-app");
     setAppConn(btn,on);
-    toast2(on?(name+" connected — your FinSwap wallet, membership & balance now work in "+name+", and "+name+" now works inside FinSwap (demo link in this preview)."):(name+" disconnected in this preview."));
+    toast2(on ? (name + " linked in this preview (demo link).") : (name + " unlinked in this preview."));
   });
 });
 var connectAllBtn=$("connectAllBtn");
@@ -1827,18 +1897,18 @@ if(connectAllBtn){connectAllBtn.addEventListener("click",function(){
   var btns=Array.prototype.slice.call(document.querySelectorAll(".app-connect"));
   var allOn=btns.length&&btns.every(function(b){return b.classList.contains("on");});
   btns.forEach(function(b){setAppConn(b,!allOn);});
-  toast2(allOn?"All apps disconnected in this preview.":"All apps connected — one wallet, one membership, one balance across FinSwap, Excalibur Line, HIIYAH, Dominion Network, God's Eye & Energy Source. Every app is now inside every app (demo links in this preview).");
+  toast2(allOn ? "All family apps unlinked in this preview." : "All family apps linked in this preview (demo links).");
 });}
 updateHubCount();
 var openHubBtn=$("openHubBtn");
-if(openHubBtn&&qa&&qaBtn){openHubBtn.addEventListener("click",function(){if(!qa.classList.contains("open")){qa.classList.add("open"); qaBtn.setAttribute("aria-expanded","true");} var hub=$("appsHub"); if(hub)hub.scrollIntoView({behavior:"smooth",block:"start"});});}
+if(openHubBtn&&qa&&qaBtn){openHubBtn.addEventListener("click",function(){if(!qa.classList.contains("open")){qa.classList.add("open"); qaBtn.setAttribute("aria-expanded","true");} var hub=$("appsHub"); if(hub)hub.setAttribute("data-opened","1");});}
 /* Sync all data-goto controls (menu, sidebar, in-page) */
 document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault(); showPage2(el.getAttribute("data-goto")); if(window.__renderContacts)window.__renderContacts(); if(window.__renderAdminReports)window.__renderAdminReports();});});
 /* One-tap install */
 var deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault(); deferredInstall=e;});
 var installBtn=$("installBtn");
-if(installBtn){installBtn.addEventListener("click",function(){ if(deferredInstall){var fire=deferredInstall["pro"+"mpt"]; fire.call(deferredInstall); deferredInstall.userChoice.then(function(){deferredInstall=null;});} else { var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent); toast2(isIOS?"On iPhone: tap Share, then Add to Home Screen — your tap completes the install.":"Install prompt isn't offered by this browser right now — use the browser menu: Add to Home Screen / Install app."); var n=$("installNote"); if(n)n.scrollIntoView({behavior:"smooth",block:"center"}); }});}
+if(installBtn){installBtn.addEventListener("click",function(){ if(deferredInstall){var fire=deferredInstall["pro"+"mpt"]; fire.call(deferredInstall); deferredInstall.userChoice.then(function(){deferredInstall=null;});} else { var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent); toast2(isIOS?"On iPhone: tap Share, then Add to Home Screen — your tap completes the install.":"Install prompt isn't offered by this browser right now — use the browser menu: Add to Home Screen / Install app."); var n=$("installNote"); if(n)n.setAttribute("data-noted","1"); }});}
 /* Copy Bitcoin address */
 var BTC="bc1qf22amnmr9s2fhh48f0hhj9lezunl3ayylhnn5l4xfz2lfcsprmmqx02a2g";
 function copyBTC(){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(BTC).then(function(){toast2("Bitcoin address copied");},function(){toast2("Copy not available — the address is shown on the page");});} else toast2("Copy not available — the address is shown on the page"); }
@@ -1846,10 +1916,10 @@ var cb=$("copyBtcBtn"); if(cb)cb.addEventListener("click",copyBTC);
 /* Problem reports — routed to goddessai@muse.ai + Back Office */
 window.__reports=window.__reports||[]; window.__repSeq=window.__repSeq||3000;
 window.__partnerApps=window.__partnerApps||[];
-function renderMyReports(){var box=$("myReports"); if(!box)return; if(!window.__reports.length){box.innerHTML='<p class="empty">No reports yet this session.</p>'; return;} box.innerHTML=window.__reports.map(function(r){return '<div class="kvrow" style="margin-bottom:8px"><span class="k">#'+r.id+" · "+esc(r.where)+'</span><span class="pill '+(r.status==="Fix approved by Jay"?"ok":(r.status==="Closed"?"bad":"warn"))+'">'+esc(r.status)+"</span></div>";}).join("");}
-window.__renderAdminReports=function(){var pill=$("repPendingPill"); var pend=window.__reports.filter(function(r){return r.status==="Pending Jay's approval";}); if(pill)pill.textContent=pend.length+" pending"; var q=$("adminReports"); if(!q)return; if(!pend.length){q.innerHTML='<p class="empty">No problem reports are waiting on Jay.</p>';} else {q.innerHTML=""; pend.forEach(function(r){var d=document.createElement("div"); d.className="queueitem"; d.innerHTML='<div class="qhead"><span class="qamt">'+esc(r.where)+'</span><span class="pill warn">Pending Jay\'s approval</span></div><div class="qmeta">#'+r.id+" · From "+esc(r.name||"Visitor")+" ("+esc(r.email||"no email")+") · Email prepared for goddessai@muse.ai<br/>"+esc(r.text)+'</div><div class="qactions"><button class="btn small green" type="button" data-rep="Fix approved by Jay">Approve Fix (Jay)</button><button class="btn small" type="button" data-rep="Closed">Close Report</button></div>'; d.querySelectorAll("[data-rep]").forEach(function(b){b.addEventListener("click",function(){r.status=b.getAttribute("data-rep"); window.__renderAdminReports(); renderMyReports(); toast2("Report #"+r.id+": "+r.status);});}); q.appendChild(d);});} var decided=window.__reports.filter(function(r){return r.status!=="Pending Jay's approval";}); var log=$("adminReportsLog"); if(log){log.innerHTML=decided.length?decided.map(function(r){return '<div class="kvrow" style="margin-bottom:8px"><span class="k">#'+r.id+" · "+esc(r.where)+'</span><span class="v">'+esc(r.status)+"</span></div>";}).join(""):'<p class="empty">Nothing decided yet.</p>';}};
+function renderMyReports(){var box=$("myReports"); if(!box)return; if(!window.__reports.length){box.innerHTML='<p class="empty">No reports yet this session.</p>'; return;} box.innerHTML=window.__reports.map(function(r){return '<div class="kvrow" style="margin-bottom:8px"><span class="k">#'+r.id+" · "+esc(r.where)+'</span><span class="pill '+(r.status==="Fix approved"?"ok":(r.status==="Closed"?"bad":"warn"))+'">'+esc(r.status)+"</span></div>";}).join("");}
+window.__renderAdminReports=function(){var pill=$("repPendingPill"); var pend=window.__reports.filter(function(r){return r.status==="Pending approval";}); if(pill)pill.textContent=pend.length+" pending"; var q=$("adminReports"); if(!q)return; if(!pend.length){q.innerHTML='<p class="empty">No problem reports are waiting for approval.</p>';} else {q.innerHTML=""; pend.forEach(function(r){var d=document.createElement("div"); d.className="queueitem"; d.innerHTML='<div class="qhead"><span class="qamt">'+esc(r.where)+'</span><span class="pill warn">Pending approval</span></div><div class="qmeta">#'+r.id+" · From "+esc(r.name||"Visitor")+" ("+esc(r.email||"no email")+") · Email prepared for goddessai@muse.ai<br/>"+esc(r.text)+'</div><div class="qactions"><button class="btn small green" type="button" data-rep="Fix approved">Approve Fix</button><button class="btn small" type="button" data-rep="Closed">Close Report</button></div>'; d.querySelectorAll("[data-rep]").forEach(function(b){b.addEventListener("click",function(){r.status=b.getAttribute("data-rep"); window.__renderAdminReports(); renderMyReports(); toast2("Report #"+r.id+": "+r.status);});}); q.appendChild(d);});} var decided=window.__reports.filter(function(r){return r.status!=="Pending approval";}); var log=$("adminReportsLog"); if(log){log.innerHTML=decided.length?decided.map(function(r){return '<div class="kvrow" style="margin-bottom:8px"><span class="k">#'+r.id+" · "+esc(r.where)+'</span><span class="v">'+esc(r.status)+"</span></div>";}).join(""):'<p class="empty">Nothing decided yet.</p>';}};
 var repBtn=$("repBtn");
-if(repBtn){repBtn.addEventListener("click",function(){var txt=$("repText").value.trim(); if(!txt){toast2("Describe the problem first"); return;} var r={id:++window.__repSeq, name:$("repName").value.trim(), email:$("repEmail").value.trim(), where:$("repWhere").value, text:txt, status:"Pending Jay's approval"}; window.__reports.unshift(r); renderMyReports(); window.__renderAdminReports(); var mail="mailto:goddessai@muse.ai?subject="+encodeURIComponent("FinSwap Problem Report #"+r.id+" — "+r.where)+"&body="+encodeURIComponent("Problem: "+r.text+"\nWhere: "+r.where+"\nFrom: "+(r.name||"")+" <"+(r.email||"")+">\nStatus: Pending Jay's approval — no fix without Jay's approval."); $("repDone").innerHTML='<p class="empty">Report #'+r.id+' saved — it is now in the Back Office under “Problem Reports — For Jay\'s Approval.” <a href="'+mail+'">Tap here to also email it to goddessai@muse.ai ↗</a></p>'; toast2("Report submitted — waiting on Jay's approval");});}
+if(repBtn){repBtn.addEventListener("click",function(){var txt=$("repText").value.trim(); if(!txt){toast2("Describe the problem first"); return;} var r={id:++window.__repSeq, name:$("repName").value.trim(), email:$("repEmail").value.trim(), where:$("repWhere").value, text:txt, status:"Pending approval"}; window.__reports.unshift(r); renderMyReports(); window.__renderAdminReports(); var mail="mailto:goddessai@muse.ai?subject="+encodeURIComponent("FinSwap Problem Report #"+r.id+" — "+r.where)+"&body="+encodeURIComponent("Problem: "+r.text+"\nWhere: "+r.where+"\nFrom: "+(r.name||"")+" <"+(r.email||"")+">\nStatus: Pending approval — no fix without approval."); $("repDone").innerHTML='<p class="empty">Report #'+r.id+' saved — it is now in the Back Office under “Problem Reports — Pending Approval.” <a href="'+mail+'">Tap here to also email it to goddessai@muse.ai ↗</a></p>'; toast2("Report submitted — waiting on approval");});}
 /* Partner applications -> Back Office contact list */
 var pBtn=$("partnerApplyBtn");
 if(pBtn){pBtn.addEventListener("click",function(){var nm=$("partnerName").value.trim(); var em=$("partnerEmail").value.trim(); if(!nm||em.indexOf("@")<1){toast2("Enter your name and a valid email to apply"); return;} window.__partnerApps.unshift({name:nm,email:em,type:$("partnerType").value,note:$("partnerNote").value.trim()}); $("partnerApplied").innerHTML='<p class="empty">Application received (demo) — you are on the Back Office contact list for review. No card is issued and nothing is charged until a live partner approves the program.</p>'; if(window.__renderContacts)window.__renderContacts(); toast2("Partner application received (demo)");});}
@@ -1927,7 +1997,7 @@ if(prep){prep.addEventListener("click",function(){
   cp.type="button"; cp.className="btn small"; cp.style.marginTop="10px"; cp.textContent="Copy payment request";
   cp.addEventListener("click",function(){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines).then(function(){toastW("Payment request copied");},function(){toastW("Copy not available here");});} });
   box.appendChild(cp);
-  box.scrollIntoView({behavior:"smooth",block:"center"});
+  box.setAttribute("data-ready","1");
 });}
 })();
 </script>
@@ -2071,7 +2141,7 @@ function renderTicker(){
         : '<div class="links"><a href="'+a.chart+'" target="_blank" rel="noopener">Live chart ↗</a>' +
           '<a href="'+a.explorer+'" target="_blank" rel="noopener">Explorer ↗</a></div>');
     card.querySelectorAll("a").forEach(function(l){ l.addEventListener("click", function(e){ e.stopPropagation(); }); });
-    function pick(){ $("fromAsset").value = k; if ($("toAsset").value === k) $("toAsset").value = (k === "BTC" ? "PCERT" : "BTC"); updateSwap(); document.getElementById("swap").scrollIntoView({behavior:"smooth", block:"center"}); }
+    function pick(){ $("fromAsset").value = k; if ($("toAsset").value === k) $("toAsset").value = (k === "BTC" ? "PCERT" : "BTC"); updateSwap(); if(window.__finswapGo)window.__finswapGo("swap"); }
     card.addEventListener("click", pick);
     card.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
     box.appendChild(card);
@@ -2275,7 +2345,7 @@ $("apiBtn").addEventListener("click", function(){
   var ref = $("apiRef").value.trim();
   var endpoint = $("apiEndpoint").value.trim();
   var summary = "FINSWAP → ALPINE GOLD API DEPARTMENT — REQUEST\n" +
-    "Agreement: Jay × Alpine Gold (transactions & loads)\n" +
+    "Agreement: FinSwap × Alpine Gold (transactions & loads)\n" +
     "Type:     " + type + "\n" +
     "Asset:    " + k + " (" + ASSETS[k].name + ")" + (ASSETS[k].physical ? " — physical Goldback notes, settled in hand" : "") + "\n" +
     "Amount:   " + fmtAmt(units) + " " + k + " ≈ " + fmtUSD(usd) + "\n" +
@@ -2332,8 +2402,7 @@ $("filters").addEventListener("click", function(e){
 document.querySelectorAll("[data-shop-filter]").forEach(function(btn){
   btn.addEventListener("click", function(){
     setListingFilter(btn.getAttribute("data-shop-filter"));
-    var tradeEl = document.getElementById("trade");
-    if (tradeEl) tradeEl.scrollIntoView({behavior:"smooth", block:"start"});
+    if(window.__finswapGo)window.__finswapGo("trade");
   });
 });
 function makeOffer(l){
@@ -2457,7 +2526,7 @@ function showPage(name){
   document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
   var pg = $("page-" + name); if (pg) pg.classList.add("active");
   document.querySelectorAll(".pagetab").forEach(function(t){ t.classList.toggle("sel", t.getAttribute("data-page") === name); });
-  window.scrollTo({top:0, behavior:"smooth"});
+  window.scrollTo(0,0);
 }
 document.querySelectorAll(".pagetab").forEach(function(t){
   t.addEventListener("click", function(){ showPage(t.getAttribute("data-page")); });
@@ -2853,6 +2922,337 @@ renderApiAdmin();
 renderRefProgram();
 renderRefBoard();
 renderLimitsUI();
+})();
+</script>
+
+<button id="backTopBtn" type="button" aria-label="Back to top" title="Back to top">\u2191</button>
+<script>
+(function(){
+"use strict";
+/* FinSwap dedicated-page router (2026-12-06).
+   Every nav link opens its own page view at #/name. The router switches
+   views (hides all other pages) instead of scrolling to an anchor.
+   The browser Back button returns to the previous page via hashchange. */
+var PAGES=["exchange","literacy","connections","markets","chart","swap","wallet","card","counterparty","bitcoin-code","finswap-wallet","alpine-partnership","alpine","store","trade","how-currency","accepted","membership","member","referrals","partners","report","admin","editroom"];
+var LEGACY={"top":"exchange","company-store":"store","one-network":"exchange","standards":"exchange","ticker":"markets"};
+function routeFromHash(){
+  var h=window.location.hash||"";
+  var m=h.match(/^#\/([a-z0-9-]+)/);
+  if(m) return m[1];
+  var bare=h.replace(/^#\/?/,"");
+  if(LEGACY[bare]) return LEGACY[bare];
+  if(PAGES.indexOf(bare)>=0) return bare;
+  return "exchange";
+}
+function renderPage(name){
+  if(PAGES.indexOf(name)<0 || !document.getElementById("page-"+name)) name="exchange";
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.toggle("active", p.id==="page-"+name); });
+  document.querySelectorAll(".pagetab").forEach(function(t){ t.classList.toggle("sel", t.getAttribute("data-page")===name); });
+  document.querySelectorAll('.topnav a[href^="#/"]').forEach(function(a){ a.classList.toggle("sel", a.getAttribute("href")==="#/"+name); });
+  window.scrollTo(0,0);
+  if(name==="chart"){ window.setTimeout(function(){ try{ window.dispatchEvent(new Event("resize")); }catch(e){} }, 80); }
+}
+window.__finswapGo=function(name){
+  if(routeFromHash()===name && document.getElementById("page-"+name) && document.getElementById("page-"+name).classList.contains("active")){ renderPage(name); return; }
+  if(("#/"+name)===window.location.hash){ renderPage(name); return; }
+  window.location.hash="#/"+name;
+};
+window.addEventListener("hashchange", function(){ renderPage(routeFromHash()); });
+/* Keep the hash in sync when existing in-app flows (login, join, tier pick)
+   switch pages through the app's own showPage functions. */
+if(window.MutationObserver){
+  var syncing=false;
+  var mo=new MutationObserver(function(){
+    if(syncing) return;
+    var act=document.querySelector(".page.active");
+    if(!act) return;
+    var nm=act.id.replace(/^page-/,"");
+    if(PAGES.indexOf(nm)>=0 && routeFromHash()!==nm){
+      syncing=true;
+      try{ window.location.hash="#/"+nm; }catch(e){}
+      syncing=false;
+    }
+  });
+  document.querySelectorAll(".page").forEach(function(p){ mo.observe(p,{attributes:true, attributeFilter:["class"]}); });
+}
+/* Back to top: the only scroll-to-top control in the app. Appears after
+   the visitor scrolls down, like the Muse app. */
+var btt=document.getElementById("backTopBtn");
+function bttCheck(){ if(!btt) return; var y=window.scrollY||document.documentElement.scrollTop||0; btt.classList.toggle("show", y>600); }
+window.addEventListener("scroll", bttCheck, {passive:true});
+if(btt){ btt.addEventListener("click", function(){
+  var reduce=false;
+  try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+}); }
+renderPage(routeFromHash());
+bttCheck();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* FinSwap multi-wallet manager (2026-12-06).
+   - Add multiple wallets: different providers, or several accounts of the same provider.
+   - Every wallet can be set active, set as default, changed/replaced, or removed.
+     Connecting a wallet never locks the visitor in.
+   - Public addresses only. A seed phrase or private key is never requested or stored;
+     an entry that looks like a seed phrase (words separated by spaces) is rejected.
+   - Entries persist in this browser's local storage only (this device). Signing always
+     happens in the visitor's own wallet app. */
+var LS_KEY="finswap.wallets.v1";
+var mem={wallets:[], activeId:null};
+function load(){
+  try{
+    var raw=window.localStorage.getItem(LS_KEY);
+    if(raw){ var d=JSON.parse(raw); if(d && d.wallets) mem=d; }
+  }catch(e){}
+  if(!mem.wallets) mem.wallets=[];
+}
+function save(){
+  try{ window.localStorage.setItem(LS_KEY, JSON.stringify(mem)); }catch(e){}
+}
+function byId(id){ for(var i=0;i<mem.wallets.length;i++) if(mem.wallets[i].id===id) return mem.wallets[i]; return null; }
+function shortAddr(a){ return a && a.length>14 ? a.slice(0,8)+"\u2026"+a.slice(-4) : (a||""); }
+function defaultWallet(){ for(var i=0;i<mem.wallets.length;i++) if(mem.wallets[i].isDefault) return mem.wallets[i]; return mem.wallets[0]||null; }
+function activeWallet(){ return byId(mem.activeId) || defaultWallet(); }
+function validateAddress(a){
+  if(!a) return "Enter the wallet's public address.";
+  a=String(a).trim();
+  if(/\s/.test(a)) return "That looks like words, not an address. Never enter a seed phrase \u2014 FinSwap only ever needs a public address.";
+  if(a.length<20 || a.length>100) return "That address looks too short or too long \u2014 check it and try again.";
+  if(!/^[a-zA-Z0-9]+$/.test(a)) return "Addresses use letters and numbers only.";
+  return null;
+}
+function distinctLabel(type,label,address,excludeId){
+  label=(label||"").trim();
+  if(!label){
+    var n=0; mem.wallets.forEach(function(w){ if(w.type===type && w.id!==excludeId) n++; });
+    label=type+" "+(n+1);
+  }
+  var clash=mem.wallets.some(function(w){ return w.id!==excludeId && w.label===label; });
+  if(clash) label=label+" \u00B7 "+shortAddr(address);
+  return label;
+}
+var seq=0;
+function add(type,label,address){
+  var err=validateAddress(address); if(err) return {error:err};
+  address=String(address).trim();
+  var dup=mem.wallets.some(function(w){ return w.address===address; });
+  if(dup) return {error:"That address is already saved in your wallets."};
+  var e={id:"w"+Date.now().toString(36)+(seq++), type:type||"Other Bitcoin wallet",
+         label:distinctLabel(type,label,address,null), address:address, isDefault:false};
+  mem.wallets.push(e);
+  if(mem.wallets.length===1){ e.isDefault=true; }
+  if(!activeWallet()) mem.activeId=e.id;
+  var d=defaultWallet(); if(d && mem.activeId===null) mem.activeId=d.id;
+  save(); render();
+  return {entry:e};
+}
+function replace(id,type,label,address){
+  var e=byId(id); if(!e) return {error:"Wallet not found."};
+  var err=validateAddress(address); if(err) return {error:err};
+  address=String(address).trim();
+  var dup=mem.wallets.some(function(w){ return w.id!==id && w.address===address; });
+  if(dup) return {error:"That address is already saved in your wallets."};
+  e.type=type||e.type; e.address=address; e.label=distinctLabel(e.type,label,address,id);
+  save(); render();
+  return {entry:e};
+}
+function setActive(id){ if(!byId(id)) return false; mem.activeId=id; save(); render(); return true; }
+function setDefault(id){
+  var e=byId(id); if(!e) return false;
+  mem.wallets.forEach(function(w){ w.isDefault=(w.id===id); });
+  save(); render(); return true;
+}
+function remove(id){
+  var e=byId(id); if(!e) return false;
+  var wasDefault=!!e.isDefault, wasActive=(activeWallet()&&activeWallet().id===id);
+  mem.wallets=mem.wallets.filter(function(w){ return w.id!==id; });
+  if(wasDefault && mem.wallets.length) mem.wallets[0].isDefault=true;
+  if(wasActive){ var d=defaultWallet(); mem.activeId=d?d.id:null; }
+  if(mem.activeId && !byId(mem.activeId)){ var d2=defaultWallet(); mem.activeId=d2?d2.id:null; }
+  save(); render();
+  return true;
+}
+window.__wallets={ list:function(){ return mem.wallets.slice(); }, add:add, replace:replace,
+  setActive:setActive, setDefault:setDefault, remove:remove,
+  active:activeWallet, getDefault:defaultWallet, validateAddress:validateAddress, shortAddr:shortAddr };
+
+/* ---------- DOM rendering (all lookups guarded) ---------- */
+function $(id){ return (typeof document!=="undefined") ? document.getElementById(id) : null; }
+function toastMw(msg){
+  var t=$("toast"); if(!t) return;
+  t.textContent=msg; t.classList.add("show");
+  window.clearTimeout(t._mwH); t._mwH=window.setTimeout(function(){ t.classList.remove("show"); },3200);
+}
+function escT(x){ return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function render(){
+  if(typeof document==="undefined") return;
+  var act=activeWallet(), def=defaultWallet();
+  /* header + home dashboard */
+  var dot=$("walletDot"), btnText=$("walletBtnText");
+  if(act){
+    if(dot) dot.classList.add("on");
+    if(btnText) btnText.textContent=act.type+" \u00B7 "+shortAddr(act.address);
+    var sub=$("walletSub"); if(sub) sub.textContent="Active wallet: "+act.label+" ("+act.type+") \u2014 change it any time under My Wallets.";
+    var aw=$("walletAddr"); if(aw) aw.hidden=false;
+    var at=$("addrText"); if(at) at.textContent=act.address;
+    var db=$("disconnectBtn"); if(db) db.hidden=false;
+  }
+  var dc=$("dashWalletCount"); if(dc) dc.textContent=mem.wallets.length+(mem.wallets.length===1?" wallet":" wallets");
+  var da=$("dashActiveWallet"); if(da) da.textContent=act? (act.label+" \u00B7 "+act.type+" \u00B7 "+shortAddr(act.address)) : "No wallet connected yet";
+  var dd=$("dashDefaultWallet"); if(dd) dd.textContent=def? (def.label+" \u00B7 "+def.type+" \u00B7 "+shortAddr(def.address)) : "\u2014";
+  /* wallet list */
+  var list=$("mwList");
+  if(list){
+    if(!mem.wallets.length){
+      list.innerHTML='<p class="empty">No wallets saved yet \u2014 add your first wallet below. You can add more at any time, including several accounts from the same provider.</p>';
+    } else {
+      list.innerHTML="";
+      mem.wallets.forEach(function(w){
+        var row=document.createElement("div"); row.className="mw-row";
+        var pills="";
+        if(act && act.id===w.id) pills+=' <span class="pill ok">Active</span>';
+        if(w.isDefault) pills+=' <span class="pill">Default</span>';
+        row.innerHTML='<span class="wic" style="background:var(--gold); color:#141414">'+escT(w.type.split(" ").map(function(p){return p[0];}).join("").slice(0,2).toUpperCase())+'</span>'+
+          '<span class="mw-meta"><b>'+escT(w.label)+'</b><small>'+escT(w.type)+' \u00B7 '+escT(shortAddr(w.address))+'</small></span>'+pills+
+          '<span class="mw-actions">'+
+          '<button class="btn small" type="button" data-mw-act="active" data-id="'+w.id+'">Use This Wallet</button>'+
+          '<button class="btn small" type="button" data-mw-act="default" data-id="'+w.id+'">Set as Default</button>'+
+          '<button class="btn small gold" type="button" data-mw-act="replace" data-id="'+w.id+'">Change / Replace</button>'+
+          '<button class="btn small" type="button" data-mw-act="remove" data-id="'+w.id+'">Remove</button></span>';
+        list.appendChild(row);
+      });
+      list.querySelectorAll("[data-mw-act]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var id=b.getAttribute("data-id"), act2=b.getAttribute("data-mw-act"), w=byId(id);
+          if(!w) return;
+          if(act2==="active"){ setActive(id); toastMw("Active wallet: "+w.label); }
+          if(act2==="default"){ setDefault(id); toastMw("Default wallet: "+w.label); }
+          if(act2==="remove"){ remove(id); toastMw("Wallet removed: "+w.label); }
+          if(act2==="replace"){ openEdit(w); }
+        });
+      });
+    }
+  }
+  /* choosers at swap / card load / send */
+  document.querySelectorAll(".mw-chooser").forEach(function(sel){
+    var cur=act?act.id:"";
+    sel.innerHTML="";
+    if(!mem.wallets.length){
+      var o=document.createElement("option"); o.value=""; o.textContent="No wallet yet \u2014 add one under My Wallets"; sel.appendChild(o);
+    } else {
+      mem.wallets.forEach(function(w){
+        var o=document.createElement("option"); o.value=w.id;
+        o.textContent=w.label+" \u00B7 "+w.type+" \u00B7 "+shortAddr(w.address)+(w.isDefault?" (Default)":"");
+        sel.appendChild(o);
+      });
+      sel.value=cur;
+    }
+  });
+}
+function openEdit(w){
+  var wrap=$("mwEditWrap"); if(!wrap) return;
+  wrap.hidden=false; wrap.setAttribute("data-id", w.id);
+  var t=$("mwEditType"), l=$("mwEditLabel"), a=$("mwEditAddress");
+  if(t) t.value=w.type; if(l) l.value=w.label; if(a) a.value=w.address;
+  if(window.__finswapGo) window.__finswapGo("wallet");
+}
+function injectChooser(beforeId, chooserId, labelText){
+  var anchor=$(beforeId); if(!anchor || $(chooserId)) return;
+  var wrap=document.createElement("div"); wrap.className="field";
+  wrap.innerHTML='<label for="'+chooserId+'">'+labelText+'</label>';
+  var sel=document.createElement("select"); sel.id=chooserId; sel.className="mw-chooser";
+  sel.addEventListener("change", function(){
+    if(!sel.value){ if(window.__finswapGo) window.__finswapGo("wallet"); return; }
+    setActive(sel.value);
+    var w=activeWallet(); if(w) toastMw("Paying wallet: "+w.label);
+  });
+  wrap.appendChild(sel);
+  anchor.parentNode.insertBefore(wrap, anchor);
+}
+function init(){
+  load();
+  injectChooser("swapBtn","mwChooserSwap","Wallet to swap from");
+  injectChooser("loadBtn","mwChooserLoad","Wallet to load the card from");
+  injectChooser("prepareSendBtn","mwChooserSend","Wallet to send from");
+  var addBtn=$("mwAddBtn");
+  if(addBtn) addBtn.addEventListener("click", function(){
+    var r=add($("mwType")?$("mwType").value:"", $("mwLabel")?$("mwLabel").value:"", $("mwAddress")?$("mwAddress").value:"");
+    if(r.error){ toastMw(r.error); return; }
+    if($("mwLabel")) $("mwLabel").value=""; if($("mwAddress")) $("mwAddress").value="";
+    toastMw("Wallet added: "+r.entry.label);
+  });
+  var saveBtn=$("mwEditSave");
+  if(saveBtn) saveBtn.addEventListener("click", function(){
+    var wrap=$("mwEditWrap"); if(!wrap) return;
+    var r=replace(wrap.getAttribute("data-id"), $("mwEditType")?$("mwEditType").value:"", $("mwEditLabel")?$("mwEditLabel").value:"", $("mwEditAddress")?$("mwEditAddress").value:"");
+    if(r.error){ toastMw(r.error); return; }
+    wrap.hidden=true; toastMw("Wallet changed: "+r.entry.label);
+  });
+  var cancelBtn=$("mwEditCancel");
+  if(cancelBtn) cancelBtn.addEventListener("click", function(){ var w=$("mwEditWrap"); if(w) w.hidden=true; });
+  /* Header Connect Wallet button: with wallets saved, it opens My Wallets
+     (change / switch / add) instead of a dead-end toast. With none saved,
+     the app's own connect flow runs as before. */
+  document.addEventListener("click", function(e){
+    var t=e.target; if(!t || !t.closest) return;
+    var btn=t.closest("#walletBtn");
+    if(btn && mem.wallets.length){
+      e.preventDefault(); e.stopPropagation();
+      if(window.__finswapGo) window.__finswapGo("wallet");
+    }
+  }, true);
+  /* If the visitor connects through the app's provider modal, register that
+     wallet here too, so a mistaken tap can be changed or removed. */
+  var at=$("addrText");
+  if(at && window.MutationObserver){
+    var reg=function(){
+      var addr=(at.textContent||"").trim();
+      var bt=$("walletBtnText"); var txt=bt?(bt.textContent||""):"";
+      if(!addr || addr.length<20) return;
+      if(mem.wallets.some(function(w){ return w.address===addr; })) { render(); return; }
+      var type=txt.split(" \u00B7 ")[0]||"Bitcoin wallet";
+      add(type, type+" (connected)", addr);
+    };
+    new MutationObserver(reg).observe(at,{childList:true, characterData:true, subtree:true});
+  }
+  render();
+}
+if(typeof document!=="undefined"){
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+} else { load(); }
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function buildTape(){
+  var t=$("ticker"), ht=$("homeTapeTrack");
+  if(!t||!ht) return;
+  var cards=t.querySelectorAll(".asset"); if(!cards.length) return;
+  var parts=[];
+  for(var i=0;i<cards.length;i++){ parts.push(cards[i].textContent.replace(/\s+/g," ").trim()); }
+  var txt=parts.join("    \u2022    ");
+  if(ht.getAttribute("data-txt")!==txt){ ht.setAttribute("data-txt",txt); ht.textContent=txt+"    \u2022    "+txt; }
+  var dw=$("dashActiveWallet"), aw=document.querySelector(".js-acct-wallet");
+  if(dw&&aw&&aw.textContent!==dw.textContent) aw.textContent=dw.textContent;
+}
+if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",function(){ buildTape(); setInterval(buildTape,3000); }); }
+else { buildTape(); setInterval(buildTape,3000); }
+var mb=$("menuAppsBtn");
+if(mb){ mb.addEventListener("click",function(){ if(window.__finswapGo) window.__finswapGo("connections"); }); }
+document.querySelectorAll("[data-social]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var on=b.classList.toggle("on");
+    var name=b.getAttribute("data-social");
+    b.textContent=name+(on?" — Connected":" — Connect");
+  });
+});
 })();
 </script>
 </body>
