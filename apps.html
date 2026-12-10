@@ -27,16 +27,45 @@
   footer{color:#8b94a9;font-size:13.5px;text-align:center;margin-top:26px}
   @media (max-width:520px){.card{flex-direction:column}}
 </style>
-<style id="uf-style">
-/* User-friendly pass — OPS User-Friendly Standard 2026-12-09 */
-body{font-size:16.5px}
-.card p{line-height:1.6}
-.row a,.soon{min-height:44px;padding:12px 18px;font-size:15px;display:inline-flex;align-items:center}
-.note{font-size:14px}
-footer a{display:inline-block;padding:10px 2px}
-</style>
+<!-- OPS-CORP-STYLE:START --><style id="opscorp-style">
+/* Shared corporate navigation + sitemap — benchmark rebuild 2026-12-09. Created by OPS' Broker */
+.opscorp-nav{background:#12203c;color:#eef0f4;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 14px;font-family:inherit;border-bottom:2px solid #c9a227}
+.opscorp-brand{display:flex;align-items:center;min-height:44px;padding:8px 10px;color:#e8c766;font-weight:800;font-size:16px;text-decoration:none;letter-spacing:.02em}
+.opscorp-menu{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;list-style:none;margin:0;padding:0}
+.opscorp-menu>li{position:relative}
+.opscorp-menu a{display:flex;align-items:center;min-height:44px;padding:10px 14px;color:#eef0f4;text-decoration:none;font-size:15px;font-weight:600;border-radius:8px}
+.opscorp-menu a:hover,.opscorp-menu a:focus{background:#1d335c;text-decoration:underline}
+.opscorp-menu a.opscorp-current{color:#e8c766;text-decoration:underline}
+.opscorp-drop{display:none;position:absolute;top:100%;left:0;z-index:2147482000;background:#12203c;border:1px solid #c9a227;border-radius:0 0 10px 10px;list-style:none;margin:0;padding:6px;min-width:280px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.opscorp-hasdrop:hover .opscorp-drop,.opscorp-hasdrop:focus-within .opscorp-drop{display:block}
+.opscorp-drop a{white-space:normal;line-height:1.35}
+.opscorp-cards{display:flex;flex-wrap:wrap;gap:12px;padding:16px 14px;background:#0d1729}
+.opscorp-card{flex:1 1 210px;display:flex;align-items:center;min-height:64px;padding:14px 16px;background:#12203c;border:1px solid #c9a227;border-radius:12px;color:#eef0f4;text-decoration:none;font-size:16px;line-height:1.4}
+.opscorp-card:hover,.opscorp-card:focus{text-decoration:underline;background:#1d335c}
+.opscorp-sitemap{background:#0d1729;color:#cfd6e4;padding:18px 16px 22px;font-family:inherit;border-top:2px solid #c9a227}
+.opscorp-sitemap-title{display:block;color:#e8c766;font-size:15px;font-weight:800;margin:0 0 6px}
+.opscorp-sitemap ul{display:flex;flex-wrap:wrap;gap:2px 6px;list-style:none;margin:0;padding:0}
+.opscorp-sitemap a{display:flex;align-items:center;min-height:44px;padding:8px 10px;color:#cfd6e4;text-decoration:none;font-size:14.5px}
+.opscorp-sitemap a:hover,.opscorp-sitemap a:focus{color:#e8c766;text-decoration:underline}
+</style><!-- OPS-CORP-STYLE:END -->
 </head>
 <body>
+<!-- OPS-CORP-NAV:START -->
+<nav class="opscorp-nav" aria-label="Site">
+  <a class="opscorp-brand" href="index.html">OMNI-PRESENT SOLUTIONS, INC</a>
+  <ul class="opscorp-menu">
+    <li><a href="index.html">Home</a></li>
+    <li class="opscorp-hasdrop"><a href="finswap.html" aria-haspopup="true">FinSwap</a>
+      <ul class="opscorp-drop">
+        <li><a href="finswap.html">FinSwap: A Conversation Starter</a></li>
+        <li><a href="correction.html">The Correction</a></li>
+      </ul>
+    </li>
+    <li><a href="apps.html" class="opscorp-current" aria-current="page">Get the Apps</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+  </ul>
+</nav>
+<!-- OPS-CORP-NAV:END -->
 <div id="ops-langbar" style="position:sticky;top:0;z-index:2147483000;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 14px;background:#0c1526;border-bottom:2px solid #c9a227;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
 <label for="ops-lang-select" style="color:#e8c766;font-size:14px;font-weight:700">&#127760; Language</label>
 <select id="ops-lang-select" aria-label="Language" style="font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid #c9a227;background:#12203c;color:#eef0f4;max-width:60vw">
@@ -176,5 +205,17 @@ if(window.MutationObserver){
 }
 })();
 </script>
+<!-- OPS-CORP-SITEMAP:START -->
+<nav class="opscorp-sitemap" aria-label="Sitemap">
+  <strong class="opscorp-sitemap-title">Sitemap</strong>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="finswap.html">FinSwap: A Conversation Starter</a></li>
+    <li><a href="correction.html">The Correction</a></li>
+    <li><a href="apps.html">Get the Apps</a></li>
+    <li><a href="privacy.html">Privacy Policy</a></li>
+  </ul>
+</nav>
+<!-- OPS-CORP-SITEMAP:END -->
 </body>
 </html>
