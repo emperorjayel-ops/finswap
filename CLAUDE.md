@@ -6,7 +6,7 @@ Created by OPS' Broker
 
 **FinSwap** — the crypto exchange and wallet app of OMNI-PRESENT SOLUTIONS, INC, built on the open-source Bitcoin code (Bitcoin Core) and the open-source Counterparty protocol on the Bitcoin blockchain. Owner: Honorable Jay Ladon Dickey Sr. EL.
 
-Front domain: **finswap.token** (regular fallback: energysc.org — also the verified Google Play organization website; its DNS verification record must stay in place). Google Play package: `com.omnipresentsolutions.finswap`.
+Front domain: **emperorjayel-ops.github.io/finswap** (regular fallback: energysc.org — also the verified Google Play organization website; its DNS verification record must stay in place). Google Play package: `com.omnipresentsolutions.finswap`.
 
 ## Tech in this folder
 
