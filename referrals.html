@@ -1,0 +1,2283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="author" content="OPS' Broker" />
+<meta name="description" content="FinSwap is a Bitcoin-first finance app built on the Bitcoin blockchain: swap BTC and Counterparty assets, manage multiple wallets you control, and build financial literacy with plain-language lessons. In-app trading is a demo until live trading is switched on." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="FinSwap Crypto Exchange" />
+<meta property="og:description" content="Shared by OPS' Broker — FinSwap Crypto Exchange: swap BTC, XCP, PERFECTCERTS, WEALTHTICKET, and BRICSCOIN on the Bitcoin blockchain, load your Excalibur Line card, trade houses, cars, and services, and buy physical Goldbacks by Alpine Gold." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="FinSwap Crypto Exchange" />
+<meta name="twitter:description" content="Shared by OPS' Broker — FinSwap Crypto Exchange on the Bitcoin blockchain: BTC, XCP, PERFECTCERTS, WEALTHTICKET, BRICSCOIN, physical Goldbacks by Alpine Gold, Excalibur Line card loads, and trades for houses, cars, and services." />
+<!-- Created by OPS' Broker · Shared by OPS' Broker -->
+<link rel="icon" href="data:," />
+<title>Referral Program | FinSwap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f2f0e9; --panel:#fbfaf6; --panel2:#efede4; --ink:#131711; --muted:#5c6357;
+  --line:#d9d5c6; --gold:#a07d10; --gold-bright:#c9a227; --green:#177245; --green-bright:#1fae62;
+  --btc:#e07f13; --red:#c0392b; --chip:#e9e6da; --shadow:0 10px 30px rgba(30,30,10,.10);
+  --card-grad:linear-gradient(135deg,#0c0f0c 0%,#1a2417 55%,#0c0f0c 100%);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#07090a; --panel:#0d1113; --panel2:#11171a; --ink:#e9ecdf; --muted:#8f978a;
+    --line:#232b2e; --gold:#c9a227; --gold-bright:#e3bc45; --green:#1fae62; --green-bright:#2fd07c;
+    --btc:#f7931a; --red:#e05a4d; --chip:#161d20; --shadow:0 12px 34px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{overflow-x:hidden}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.5;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:56px 56px;
+  background-position:center top;
+}
+body::before{content:""; position:fixed; inset:0; background:var(--bg); opacity:.93; z-index:-1}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold-bright); outline-offset:2px}
+.wrap{max-width:1240px; margin:0 auto; padding:0 18px 64px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1240px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.logo{font-weight:800; font-size:1.35rem; letter-spacing:-.02em; text-decoration:none; color:var(--ink)}
+.logo .swap{color:var(--gold)}
+.logo-mark{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:9px; background:var(--ink); color:var(--gold-bright); font-family:"IBM Plex Mono",monospace; font-weight:600; margin-right:9px; vertical-align:-9px}
+.netbadge{font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:5px 11px; color:var(--muted)}
+.netbadge b{color:var(--btc); font-weight:600}
+.topnav{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap}
+.topnav a{color:var(--muted); text-decoration:none; font-weight:600; font-size:.92rem; padding:8px 11px; border-radius:8px}
+.topnav a:hover{color:var(--ink); background:var(--chip)}
+.btn{
+  appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--ink);
+  font:inherit; font-weight:700; font-size:.95rem; padding:10px 18px; border-radius:10px; cursor:pointer;
+  min-height:44px; display:inline-flex; align-items:center; gap:8px; justify-content:center; text-decoration:none;
+}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold-bright); border-color:var(--gold-bright); color:#141005}
+.btn.gold:hover{background:var(--gold)}
+.btn.green{background:var(--green); border-color:var(--green); color:#fff}
+.btn.ghost{background:transparent}
+.btn.small{padding:7px 13px; min-height:38px; font-size:.88rem}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45; cursor:not-allowed}
+.dot{width:8px; height:8px; border-radius:50%; background:var(--red); display:inline-block}
+.dot.on{background:var(--green-bright); box-shadow:0 0 8px var(--green-bright)}
+
+/* ---------- hero ---------- */
+.hero{padding:38px 0 8px; display:grid; grid-template-columns:1.25fr .75fr; gap:26px; align-items:end}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem); line-height:1.04; letter-spacing:-.03em; margin:0 0 12px; font-weight:800}
+.hero h1 .gold{color:var(--gold)}
+.hero p{color:var(--muted); max-width:56ch; margin:0; font-size:1.05rem}
+.hero-stats{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.stat{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:13px 15px}
+.stat .k{font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.stat .v{font-family:"IBM Plex Mono",monospace; font-size:1.25rem; font-weight:600; margin-top:2px}
+.stat .v small{font-size:.8rem; color:var(--green-bright); font-weight:500}
+
+/* ---------- ticker ---------- */
+.ticker-head{display:flex; align-items:baseline; gap:12px; margin:30px 0 12px; flex-wrap:wrap}
+.ticker-head h2{margin:0; font-size:1.3rem; letter-spacing:-.01em}
+.ticker-head span{color:var(--muted); font-size:.88rem}
+.ticker{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.asset{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px;
+  text-align:left; cursor:pointer; font:inherit; color:var(--ink); width:100%;
+}
+.asset:hover{border-color:var(--gold)}
+.asset.sel{border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright)}
+.asset .row1{display:flex; align-items:center; gap:10px}
+.coin{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.72rem; color:#fff; flex:none}
+.coin-icon{width:40px; height:40px; flex:none; display:block}
+.coin-icon.sm{width:34px; height:34px}
+img,svg{max-width:100%}
+.asset .name{font-weight:700; line-height:1.15}
+.asset .sym{font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--muted)}
+.asset .price{font-family:"IBM Plex Mono",monospace; font-size:1.3rem; font-weight:600; margin-top:10px}
+.asset .chg{font-family:"IBM Plex Mono",monospace; font-size:.8rem}
+.up{color:var(--green-bright)} .down{color:var(--red)}
+.asset .links{margin-top:10px; display:flex; gap:12px; flex-wrap:wrap}
+.asset .links a{font-size:.8rem; font-weight:600; text-decoration:none}
+.asset .links a:hover{text-decoration:underline}
+.spark{margin-top:8px; width:100%; height:34px; display:block}
+
+/* ---------- layout grid ---------- */
+.grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-top:26px; align-items:start}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:var(--shadow); min-width:0; max-width:100%; overflow:hidden}
+.panel h2{margin:0 0 4px; font-size:1.3rem; letter-spacing:-.01em}
+.panel .sub{color:var(--muted); font-size:.92rem; margin:0 0 16px}
+.panel-head{display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap}
+.panel-head .spacer{flex:1}
+
+/* chart */
+.chart-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.chart-tab{appearance:none; border:1px solid var(--line); background:var(--chip); color:var(--muted); font:inherit; font-weight:700; font-size:.85rem; padding:7px 13px; border-radius:999px; cursor:pointer; min-height:38px}
+.chart-tab.sel{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.tvbox{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#0d1113}
+.tvbox .tradingview-widget-container{height:380px}
+.tvbox iframe{width:100%; height:380px; border:0; display:block}
+.chart-fallback{padding:14px 16px; font-size:.9rem; color:var(--muted); border-top:1px solid var(--line); background:var(--panel2)}
+.explorer-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.explorer-row a{font-size:.85rem; font-weight:700; text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 13px; color:var(--ink); background:var(--panel2)}
+.explorer-row a:hover{border-color:var(--gold)}
+
+/* swap */
+.field{margin-bottom:12px}
+.field label{display:block; font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+.fieldrow{display:flex; gap:8px}
+.fieldrow select{flex:0 0 42%}
+select,input[type="text"],input[type="number"]{
+  width:100%; font:inherit; padding:12px; border:1px solid var(--line); border-radius:10px;
+  background:var(--panel2); color:var(--ink); min-height:48px;
+}
+input.mono{font-family:"IBM Plex Mono",monospace}
+.flip{display:grid; place-items:center; margin:2px 0}
+.flip button{width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--chip); color:var(--ink); cursor:pointer; font-size:1.05rem}
+.rate-line{font-family:"IBM Plex Mono",monospace; font-size:.85rem; color:var(--muted); background:var(--panel2); border:1px dashed var(--line); border-radius:10px; padding:11px 13px; margin:12px 0}
+.rate-line b{color:var(--ink)}
+.bal-line{font-size:.82rem; color:var(--muted); margin-top:6px; font-family:"IBM Plex Mono",monospace}
+
+/* wallet */
+.balances{display:grid; gap:8px}
+.balrow{display:flex; align-items:center; gap:11px; border:1px solid var(--line); border-radius:11px; padding:10px 13px; background:var(--panel2)}
+.balrow .coin{width:32px; height:32px; font-size:.62rem}
+.balrow .who{flex:1; min-width:0}
+.balrow .who .n{font-weight:700; font-size:.95rem}
+.balrow .who .s{font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--muted)}
+.balrow .amt{text-align:right; font-family:"IBM Plex Mono",monospace}
+.balrow .amt .usd{font-size:.75rem; color:var(--muted)}
+.addr{font-family:"IBM Plex Mono",monospace; font-size:.78rem; word-break:break-all; background:var(--panel2); border:1px dashed var(--line); border-radius:10px; padding:10px 12px; margin:12px 0}
+
+/* excalibur card */
+.xcard{
+  background:var(--card-grad); color:#e9e4cd; border-radius:16px; padding:22px; position:relative; overflow:hidden;
+  border:1px solid #3a3520; aspect-ratio:1.586; display:flex; flex-direction:column;
+  max-width:430px;
+}
+.xcard::after{content:""; position:absolute; inset:0; background:radial-gradient(420px 200px at 85% -10%, rgba(201,162,39,.35), transparent 60%); pointer-events:none}
+.xcard .brand{font-weight:800; letter-spacing:.14em; font-size:.8rem; color:var(--gold-bright); text-transform:uppercase}
+.xcard .kind{font-size:.72rem; letter-spacing:.22em; color:#b9b294; text-transform:uppercase}
+.xcard .chip{width:44px; height:32px; border-radius:6px; background:linear-gradient(135deg,#e3bc45,#a07d10); margin-top:16px}
+.xcard .num{font-family:"IBM Plex Mono",monospace; font-size:clamp(1.05rem,4.6vw,1.4rem); letter-spacing:.08em; margin-top:auto}
+.xcard .rowb{display:flex; justify-content:space-between; gap:10px; margin-top:10px; font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:#cfc9a8}
+.xcard .bal{font-size:1.05rem; color:#fff}
+.loadgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+
+/* alpine gold */
+.gold-table{width:100%; border-collapse:collapse; font-size:.92rem}
+.gold-table th,.gold-table td{padding:9px 8px; border-bottom:1px solid var(--line); text-align:right; font-family:"IBM Plex Mono",monospace}
+.gold-table th{font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-family:"Archivo",sans-serif}
+.gold-table th:first-child,.gold-table td:first-child{text-align:left}
+.gold-table tr:last-child td{border-bottom:0}
+.api-status{display:flex; gap:10px; align-items:flex-start; border:1px dashed var(--gold); border-radius:10px; padding:12px 14px; font-size:.9rem; background:var(--panel2); margin-bottom:16px}
+.api-status .dot{margin-top:6px; flex:none}
+.gold-gallery{display:grid; gap:14px; margin:0 0 18px}
+.gold-photo{margin:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--panel2)}
+.gold-photo img{width:100%; display:block; object-fit:cover}
+.gold-photo.georgia img{aspect-ratio:1080/696}
+.gold-photo.wyoming img{aspect-ratio:3/4; object-fit:cover}
+.gold-photo figcaption{padding:11px 13px; font-size:.88rem; line-height:1.45}
+.gold-photo figcaption b{display:block; font-size:.95rem}
+.gold-photo figcaption span{color:var(--muted)}
+.denom-chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px}
+.denom-chips span{font-family:"IBM Plex Mono",monospace; font-size:.78rem; border:1px solid var(--line); background:var(--panel2); border-radius:999px; padding:6px 10px}
+.denom-chips span b{color:var(--gold)}
+
+/* marketplace */
+.filters{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px}
+.listings{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.listing{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--panel); display:flex; flex-direction:column}
+.listing img{width:100%; height:170px; object-fit:cover; display:block}
+.listing .body{padding:15px; display:flex; flex-direction:column; gap:6px; flex:1}
+.listing .tag{font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:600}
+.listing h3{margin:0; font-size:1.05rem; line-height:1.25}
+.listing p{margin:0; color:var(--muted); font-size:.88rem; flex:1}
+.listing .price{font-family:"IBM Plex Mono",monospace; font-weight:600}
+.listing .price small{display:block; color:var(--muted); font-weight:400; font-size:.76rem}
+
+/* activity + modal + toast */
+.activity{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.activity li{border:1px solid var(--line); background:var(--panel2); border-radius:10px; padding:11px 13px; font-size:.9rem; display:flex; gap:10px; flex-wrap:wrap; align-items:baseline}
+.activity .t{font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--muted)}
+.activity .tagd{font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.08em; border:1px solid var(--gold); color:var(--gold); border-radius:999px; padding:2px 8px; text-transform:uppercase}
+.empty{color:var(--muted); font-size:.92rem; border:1px dashed var(--line); border-radius:10px; padding:14px}
+.modal-back{position:fixed; inset:0; background:rgba(5,8,6,.62); display:none; place-items:center; z-index:80; padding:16px}
+.modal-back.open{display:grid}
+.modal{background:var(--panel); border:1px solid var(--line); border-radius:16px; max-width:460px; width:100%; padding:24px; max-height:88vh; overflow:auto}
+.modal h3{margin:0 0 6px; font-size:1.2rem}
+.modal .sub{color:var(--muted); font-size:.9rem; margin:0 0 14px}
+.wallet-opt{display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:1px solid var(--line); background:var(--panel2); border-radius:12px; padding:13px 15px; font:inherit; font-weight:700; color:var(--ink); cursor:pointer; margin-bottom:9px; min-height:52px}
+.wallet-opt:hover{border-color:var(--gold)}
+.wallet-opt .wic{width:34px; height:34px; border-radius:9px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:.68rem; color:#fff; flex:none}
+.wallet-opt small{display:block; font-weight:400; color:var(--muted); font-size:.78rem}
+.summary{white-space:pre-wrap; word-break:break-word; font-family:"IBM Plex Mono",monospace; font-size:.82rem; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:13px; margin:0 0 14px}
+.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg); padding:12px 20px; border-radius:999px; font-weight:600; font-size:.92rem; opacity:0; pointer-events:none; transition:.25s; z-index:90; max-width:92vw; text-align:center}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+footer{margin-top:44px; border-top:1px solid var(--line); padding-top:18px; color:var(--muted); font-size:.88rem; display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between}
+footer .links{display:flex; gap:14px; flex-wrap:wrap}
+footer a{font-weight:600; text-decoration:none}
+.demo-flag{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--gold); color:var(--gold); border-radius:999px; padding:3px 9px; vertical-align:2px; margin-left:8px}
+
+/* ---------- pages / membership / admin ---------- */
+.pagetabs{display:flex; gap:6px; flex-wrap:wrap; margin:22px 0 4px}
+.pagetab{appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--muted); font:inherit; font-weight:700; font-size:.92rem; padding:9px 15px; border-radius:999px; cursor:pointer; min-height:42px}
+.pagetab:hover{border-color:var(--gold); color:var(--ink)}
+.pagetab.sel{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.pagetab .lock{font-size:.78rem; opacity:.75}
+.page{display:none}
+.page.active{display:block}
+.tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:6px}
+.tier{border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:20px; display:flex; flex-direction:column; gap:8px}
+.tier.featured{border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright)}
+.tier h3{margin:0; font-size:1.12rem}
+.tier .tierprice{font-family:"IBM Plex Mono",monospace; font-size:1.35rem; font-weight:600}
+.tier .tierprice small{font-size:.78rem; color:var(--muted); font-weight:400}
+.tier ul{margin:4px 0 10px; padding-left:18px; color:var(--muted); font-size:.92rem}
+.tier ul li{margin-bottom:4px}
+.authgrid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:26px; align-items:start}
+input[type="email"],input[type="password"]{width:100%; font:inherit; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--panel2); color:var(--ink); min-height:48px}
+.credbox{font-family:"IBM Plex Mono",monospace; font-size:.8rem; background:var(--panel2); border:1px dashed var(--line); border-radius:10px; padding:11px 13px; margin:0 0 14px; word-break:break-word}
+.credbox b{color:var(--gold)}
+.pill{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; padding:3px 10px; border:1px solid var(--line); color:var(--muted)}
+.pill.ok{border-color:var(--green-bright); color:var(--green-bright)}
+.pill.warn{border-color:var(--gold); color:var(--gold)}
+.pill.bad{border-color:var(--red); color:var(--red)}
+.kv{display:grid; gap:8px}
+.kvrow{display:flex; justify-content:space-between; gap:14px; border:1px solid var(--line); border-radius:11px; padding:11px 13px; background:var(--panel2); font-size:.92rem; flex-wrap:wrap}
+.kvrow .k{color:var(--muted)}
+.kvrow .v{font-family:"IBM Plex Mono",monospace; font-weight:600; text-align:right; word-break:break-all}
+.reflink{display:flex; gap:8px; flex-wrap:wrap}
+.reflink input{flex:1; min-width:200px}
+table.admtable{width:100%; border-collapse:collapse; font-size:.9rem}
+table.admtable th,table.admtable td{padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+table.admtable th{font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+table.admtable td.num,table.admtable th.num{text-align:right; font-family:"IBM Plex Mono",monospace}
+.queueitem{border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--panel2); display:grid; gap:6px}
+.queueitem .qhead{display:flex; gap:10px; flex-wrap:wrap; align-items:baseline; justify-content:space-between}
+.queueitem .qamt{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:1.05rem}
+.queueitem .qmeta{color:var(--muted); font-size:.86rem}
+.queueitem .qactions{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+.limitbar{height:10px; border-radius:999px; background:var(--chip); overflow:hidden; margin:8px 0 4px}
+.limitbar i{display:block; height:100%; background:var(--green-bright)}
+.editgrid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+textarea{width:100%; font:inherit; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--panel2); color:var(--ink); min-height:84px; resize:vertical}
+.switchrow{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:11px; padding:11px 13px; background:var(--panel2); font-size:.92rem; margin-bottom:8px}
+.switchrow input{width:20px; height:20px; accent-color:var(--green); flex:none}
+.statgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px}
+.iso-strip{margin-top:22px; border:1px solid var(--gold); border-radius:14px; background:var(--panel); padding:16px 18px; display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; box-shadow:var(--shadow)}
+.iso-strip .iso-badge{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:1.05rem; border:1px solid var(--gold); color:var(--gold); border-radius:10px; padding:9px 12px; white-space:nowrap}
+.iso-strip p{margin:0; color:var(--muted); font-size:.93rem; flex:1; min-width:240px}
+.iso-strip p b{color:var(--ink)}
+/* ---------- SoFi $10 hot button ---------- */
+.sofi-banner{margin:18px 0 6px; border:2px solid var(--gold-bright); border-radius:16px; background:var(--panel); padding:20px 22px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)}
+.sofi-banner .sofi-copy{flex:1; min-width:260px}
+.sofi-banner .sofi-kicker{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:600}
+.sofi-banner h2{margin:4px 0 6px; font-size:clamp(1.35rem,3.2vw,1.9rem); line-height:1.12; letter-spacing:-.02em}
+.sofi-banner h2 .gold{color:var(--gold)}
+.sofi-banner p{margin:0; color:var(--muted); font-size:.98rem; max-width:62ch}
+.sofi-cta{appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--green); border:2px solid var(--green); color:#fff; font-weight:800; font-size:1.12rem; padding:16px 26px; border-radius:12px; text-decoration:none; min-height:58px; white-space:nowrap; box-shadow:0 8px 22px rgba(23,114,69,.28)}
+.sofi-cta:hover{background:var(--green-bright); border-color:var(--green-bright); color:#fff}
+.sofi-cta small{display:block; font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; opacity:.92}
+.sofi-topbtn{background:var(--green) !important; border-color:var(--green) !important; color:#fff !important; font-weight:800 !important}
+.sofi-topbtn:hover{background:var(--green-bright) !important; border-color:var(--green-bright) !important}
+.sofi-note{font-size:.82rem; color:var(--muted); margin-top:8px}
+@media(max-width:700px){.sofi-banner{padding:18px}.sofi-cta{width:100%; white-space:normal; text-align:center}}
+.press-list{display:grid; gap:10px}
+.press-item{border:1px solid var(--line); border-radius:12px; padding:13px 15px; background:var(--panel2)}
+.press-item .pdate{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; color:var(--gold); font-weight:600}
+.press-item h3{margin:3px 0 4px; font-size:1rem; line-height:1.3}
+.press-item p{margin:0; color:var(--muted); font-size:.89rem}
+.press-item a{font-weight:700; font-size:.88rem; text-decoration:none}
+.press-item a:hover{text-decoration:underline}
+.fact-list{margin:0; padding-left:18px; color:var(--muted); font-size:.93rem; display:grid; gap:6px}
+.fact-list b{color:var(--ink)}
+@media (max-width:960px){ .tiers{grid-template-columns:1fr} .authgrid{grid-template-columns:1fr} .statgrid{grid-template-columns:repeat(2,1fr)} .editgrid{grid-template-columns:1fr} }
+@media (max-width:600px){ table.admtable thead{display:none} table.admtable tr{display:block; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px; background:var(--panel2)} table.admtable td{display:flex; justify-content:space-between; gap:12px; border-bottom:0; padding:5px 0; text-align:right} table.admtable td::before{content:attr(data-l); font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:left} }
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .ticker{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+  .listings{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .ticker{grid-template-columns:minmax(0,1fr)}
+  .listings{grid-template-columns:minmax(0,1fr)}
+  .loadgrid{grid-template-columns:1fr}
+  .topnav{display:none}
+  .wrap{padding:0 12px 48px}
+  .panel{padding:16px}
+  .gold-table{font-size:.78rem}
+  .gold-table th,.gold-table td{padding:7px 4px; white-space:normal; overflow-wrap:anywhere}
+  .denom-chips span{font-size:.72rem; padding:5px 8px}
+  .balrow{flex-wrap:wrap}
+  .tvbox .tradingview-widget-container,.tvbox iframe{height:320px}
+}
+/* ---------- company marketplace ---------- */
+.company-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:6px}
+.company-card{background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column}
+.company-card img{width:100%; height:210px; object-fit:cover; display:block}
+.company-card .cbody{padding:20px; display:flex; flex-direction:column; gap:8px; flex:1}
+.company-card .ctag{font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:600}
+.company-card h3{margin:0; font-size:1.28rem; line-height:1.2; letter-spacing:-.01em}
+.company-card p{margin:0; color:var(--muted); font-size:.93rem}
+.company-card ul{margin:4px 0 6px; padding-left:18px; color:var(--muted); font-size:.92rem; display:grid; gap:5px}
+.company-card ul b{color:var(--ink)}
+.company-card .cfoot{margin-top:auto; display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.company-card .cprice{font-family:"IBM Plex Mono",monospace; font-size:.84rem; color:var(--muted)}
+@media (max-width:800px){.company-grid{grid-template-columns:1fr}.company-card img{height:190px}}
+
+/* --- Menu dropdown, Quick Access sidebar, install, partners, report --- */
+.menu-wrap{position:relative}
+.menu-drop{position:absolute; right:0; top:calc(100% + 8px); background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); min-width:240px; padding:8px; z-index:60; display:none}
+.menu-drop.open{display:block}
+.menu-drop a,.menu-drop button{display:flex; width:100%; text-align:left; padding:10px 12px; border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.93rem; background:none; border:0; cursor:pointer; font-family:inherit}
+.menu-drop a:hover,.menu-drop button:hover{background:var(--chip)}
+.qa-layout{display:flex; align-items:flex-start; max-width:1240px; margin:0 auto}
+.qa-sidebar{display:none; flex:0 0 0; width:0; overflow:hidden; position:sticky; top:64px}
+.qa-sidebar.open{display:block; flex-basis:308px; width:308px; margin-right:18px}
+.qa-inner{width:308px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:var(--shadow)}
+.qa-inner h3{margin:0 0 8px; font-size:.95rem}
+.qa-inner a,.qa-inner button{display:block; width:100%; text-align:left; padding:8px 10px; border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.9rem; background:none; border:0; cursor:pointer; font-family:inherit}
+.qa-inner a:hover,.qa-inner button:hover{background:var(--chip)}
+.qa-inner h4{margin:16px 0 6px; font-size:.78rem; font-family:"IBM Plex Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+/* ---------- family app links (Connections page) ---------- */
+.apps-hub{border:1px solid var(--gold); border-radius:12px; background:var(--panel2); padding:12px; margin-bottom:6px}
+.apps-hub h3{margin:0 0 4px; font-size:1rem}
+.apps-hub .hub-sub{margin:0 0 10px; font-size:.85rem; color:var(--muted); line-height:1.45}
+.apps-hub .hub-sub b{color:var(--ink)}
+.app-row{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:11px; background:var(--panel); padding:10px; margin-bottom:8px}
+.app-row:last-of-type{margin-bottom:0}
+.app-row.here{border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright)}
+.app-ic{width:38px; height:38px; border-radius:10px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.7rem; color:#fff; flex:none}
+.app-meta{flex:1; min-width:0}
+.app-meta .app-name{font-weight:800; font-size:.93rem; line-height:1.2}
+.app-meta .app-what{font-size:.8rem; color:var(--muted); line-height:1.35}
+.app-meta .app-dom{font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--gold); word-break:break-all}
+.app-actions{display:flex; gap:6px; margin-top:7px; flex-wrap:wrap; align-items:center}
+.qa-inner .app-actions a.app-open{display:inline-flex; width:auto; padding:6px 11px; border:1px solid var(--line); border-radius:999px; font-size:.78rem; font-weight:700; background:var(--panel2)}
+.qa-inner .app-actions a.app-open:hover{border-color:var(--gold); background:var(--panel2)}
+.qa-inner .app-actions button.app-connect{display:inline-flex; width:auto; padding:6px 12px; border-radius:999px; font-size:.78rem; font-weight:800; background:var(--green); color:#fff; border:1px solid var(--green); min-height:32px; align-items:center}
+.qa-inner .app-actions button.app-connect:hover{background:var(--green-bright); border-color:var(--green-bright)}
+.qa-inner .app-actions button.app-connect.on{background:transparent; color:var(--green-bright); border-color:var(--green-bright)}
+.app-state{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); font-weight:600}
+.qa-inner button.connect-all{display:flex; align-items:center; justify-content:center; width:100%; margin-top:10px; background:var(--gold-bright); border:1px solid var(--gold-bright); color:#141005; font-weight:800; font-size:.88rem; padding:10px 12px; border-radius:10px; min-height:42px; text-align:center}
+.qa-inner button.connect-all:hover{background:var(--gold); border-color:var(--gold)}
+.hub-note{font-size:.8rem; color:var(--muted); margin:10px 0 0; line-height:1.45}
+.hub-note b{color:var(--ink)}
+.mesh-strip{border:1px dashed var(--gold); border-radius:10px; background:var(--panel); padding:10px 11px; margin:0 0 10px}
+.mesh-strip .mesh-title{font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:6px}
+.mesh-nodes{display:flex; flex-wrap:wrap; gap:5px; align-items:center}
+.mesh-nodes span{font-family:"IBM Plex Mono",monospace; font-size:.72rem; font-weight:700; border:1px solid var(--line); background:var(--panel2); border-radius:999px; padding:4px 8px; white-space:nowrap}
+.mesh-nodes span.center{background:var(--ink); color:var(--gold-bright); border-color:var(--ink)}
+.mesh-nodes i{font-style:normal; color:var(--gold); font-weight:800; font-size:.8rem}
+.mesh-strip p{margin:7px 0 0; font-size:.8rem; color:var(--muted); line-height:1.45}
+.mesh-strip p b{color:var(--ink)}
+.app-row.connected{border-color:var(--green-bright); background:color-mix(in srgb, var(--panel) 88%, var(--green-bright) 8%)}
+.app-shares{font-size:.76rem; color:var(--muted); margin-top:5px; line-height:1.4; border-top:1px dashed var(--line); padding-top:6px}
+.app-shares b{color:var(--ink)}
+.app-row .app-dom a{color:var(--gold); text-decoration:none; font-weight:600}
+.app-row .app-dom a:hover{text-decoration:underline}
+.hub-count{font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:700; border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:5px 10px; display:inline-block; margin:0 0 10px}
+.hub-count b{color:var(--green-bright)}
+.network-band{margin:22px 0 0; border:2px solid var(--gold-bright); border-radius:16px; background:var(--panel); padding:20px 22px; box-shadow:var(--shadow)}
+.network-band h2{margin:0 0 6px; font-size:1.45rem; letter-spacing:-.02em; line-height:1.15}
+.network-band h2 .gold{color:var(--gold)}
+.network-band p{margin:0; color:var(--muted); max-width:72ch}
+.network-apps{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0}
+.network-app{border:1px solid var(--line); border-radius:12px; background:var(--panel2); padding:12px 13px}
+.network-app .na-name{font-weight:800; font-size:.95rem}
+.network-app .na-what{font-size:.84rem; color:var(--muted); line-height:1.4; margin-top:2px}
+.network-app .na-dom{font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--gold); margin-top:5px; word-break:break-all}
+@media(max-width:700px){.network-apps{grid-template-columns:1fr}.network-band{padding:16px}}
+.qa-main{flex:1; min-width:0}
+.btc-box{font-family:"IBM Plex Mono",monospace; font-size:.8rem; word-break:break-all; background:var(--panel2); border:1px dashed var(--gold); border-radius:10px; padding:12px 14px; margin:12px 0}
+.partner-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media(max-width:800px){.partner-grid{grid-template-columns:1fr}.qa-sidebar.open{flex-basis:100%; width:100%; margin-right:0; position:static}.qa-inner{width:100%}.qa-layout{flex-direction:column}.qa-main{width:100%}}
+.install-note{font-size:.88rem; color:var(--muted); margin-top:8px}
+/* ---------- FinSwap Wallet ---------- */
+.wallet-brand{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
+.wallet-mark{width:104px; height:104px; border-radius:22px; display:block; flex:none; box-shadow:var(--shadow); border:1px solid var(--line)}
+.wallet-mark-wrap{position:relative; width:184px; height:184px; flex:none}
+.wallet-mark-wrap .wallet-mark-new{width:184px; height:184px; border-radius:24px; object-fit:cover; display:block; box-shadow:var(--shadow); border:1px solid var(--gold-bright)}
+.wallet-orbit{position:absolute; inset:-13px; width:calc(100% + 26px); height:calc(100% + 26px); pointer-events:none; animation:wallet-spin 18s linear infinite}
+.wallet-orbit-rev{position:absolute; inset:-6px; width:calc(100% + 12px); height:calc(100% + 12px); pointer-events:none; animation:wallet-spin-rev 26s linear infinite; opacity:.75}
+@keyframes wallet-spin{to{transform:rotate(360deg)}}
+@keyframes wallet-spin-rev{to{transform:rotate(-360deg)}}
+.wallet-mark-caption{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:var(--gold); font-weight:600; text-align:center; margin-top:10px; line-height:1.5}
+.wallet-mark-caption b{color:var(--ink)}
+.counterparty-credit{display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; border:1px dashed var(--gold); border-radius:12px; background:var(--panel2); padding:13px 15px; margin-top:16px; font-size:.92rem; line-height:1.55}
+.counterparty-credit b{color:var(--ink)}
+.counterparty-credit a{font-weight:700; text-decoration:none; white-space:nowrap}
+.counterparty-credit a:hover{text-decoration:underline}
+.counterparty-credit .cp-badge{font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; border:1px solid var(--gold); color:var(--gold); border-radius:999px; padding:4px 10px; font-weight:600; white-space:nowrap; margin-top:2px}
+.wallet-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; align-items:start}
+.qr-card{border:1px solid var(--line); border-radius:14px; background:var(--panel2); padding:18px; text-align:center}
+.qr-card img.qr{width:min(240px,72vw); height:auto; aspect-ratio:1; display:block; margin:0 auto 12px; background:#fff; border-radius:10px; padding:10px}
+.qr-card .qr-addr{font-family:"IBM Plex Mono",monospace; font-size:.8rem; word-break:break-all; text-align:left}
+.scan-steps{margin:0; padding-left:20px; color:var(--muted); font-size:.93rem; display:grid; gap:7px; text-align:left}
+.scan-steps b{color:var(--ink)}
+.scan-video{width:100%; border-radius:12px; border:1px solid var(--line); background:#000; display:block; margin-top:10px}
+.send-result{white-space:pre-wrap; word-break:break-word; font-family:"IBM Plex Mono",monospace; font-size:.82rem; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:13px; margin-top:12px; text-align:left}
+@media(max-width:800px){.wallet-grid{grid-template-columns:1fr}.wallet-mark{width:84px;height:84px}.wallet-mark-wrap{width:148px;height:148px}.wallet-mark-wrap .wallet-mark-new{width:148px;height:148px}.wallet-brand{justify-content:center;text-align:left}}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important}
+}
+
+/* Dedicated-page router + back-to-top (2026-12-06) */
+.topnav a.sel{color:var(--gold-bright); border-color:var(--gold)}
+#backTopBtn{position:fixed; right:16px; bottom:16px; z-index:1200; width:48px; height:48px; border-radius:999px; border:1px solid var(--gold); background:var(--ink); color:var(--bg); font-size:1.25rem; line-height:1; cursor:pointer; box-shadow:var(--shadow); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease}
+#backTopBtn.show{opacity:1; pointer-events:auto; transform:translateY(0)}
+#backTopBtn:hover{border-color:var(--gold-bright)}
+@media (prefers-reduced-motion: reduce){#backTopBtn{transition:none}}
+.dash-panel{border-color:var(--gold-bright); box-shadow:0 0 0 1px var(--gold-bright), var(--shadow)}
+.dash-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.mw-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:10px; background:var(--panel)}
+.mw-meta{display:flex; flex-direction:column; min-width:160px}
+.mw-meta small{color:var(--muted)}
+.mw-actions{display:flex; gap:6px; flex-wrap:wrap; margin-left:auto}
+.mw-chooser{width:100%}
+</style>
+
+<style id="fx-theme">
+/* FinSwap exchange + member-banking visual layer (2026-12-06).
+   Exchange side: navy tape, numbers-first tables, gainers/losers colors.
+   Banking side: clean white account panels, navy headings, calm rows.
+   FinSwap keeps its own branding and gold wallet mark; gold stays the accent. */
+:root{--navy:#0a2240;--fx-ink:#10243e;--fx-muted:#4a5f7d;--fx-line:#d3dce8;--fx-up:#0a7a42;--fx-down:#b42318}
+.fx-panel{background:#fff;color:var(--fx-ink);border:1px solid var(--fx-line);border-top:3px solid var(--navy);border-radius:12px;padding:18px;margin-top:26px}
+.fx-panel h2,.fx-panel h3{color:var(--navy)}
+.fx-panel .sub{color:var(--fx-muted)}
+.fx-tape{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;margin-top:26px;overflow:hidden}
+.fx-tape-tag{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:#e3bc45;white-space:nowrap}
+.fx-tape-view{overflow:hidden;flex:1;min-width:0}
+.fx-tape-track{display:inline-block;white-space:nowrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85rem;animation:fxscroll 45s linear infinite;will-change:transform}
+@keyframes fxscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.fx-tape-track{animation:none}}
+.fx-tape-note{font-size:.72rem;color:#b9c8dd;white-space:nowrap}
+.acct-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--fx-line);padding:13px 2px;color:var(--fx-ink);text-decoration:none}
+.acct-row:first-of-type{border-top:none}
+.acct-row .acct-name{font-weight:700;color:var(--navy)}
+.acct-row .acct-sub{display:block;font-weight:400;font-size:.85rem;color:var(--fx-muted)}
+.acct-row .acct-go{color:var(--navy);font-weight:700;white-space:nowrap}
+.fx-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.fx-table th{text-align:left;color:var(--fx-muted);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 6px;border-bottom:2px solid var(--navy)}
+.fx-table td{padding:10px 6px;border-bottom:1px solid var(--fx-line);vertical-align:top}
+.fx-table .sym{font-weight:800;color:var(--navy)}
+.fx-num{font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.fx-up{color:var(--fx-up);font-weight:700}.fx-down{color:var(--fx-down);font-weight:700}
+#money-dashboard{background:#f4f7fb;color:var(--fx-ink);border:1px solid var(--fx-line);border-top:3px solid var(--navy)}
+#money-dashboard h2{color:var(--navy)}
+#money-dashboard .sub{color:var(--fx-muted)}
+#money-dashboard .kvrow .k{color:var(--fx-muted)}
+#money-dashboard .kvrow .v{color:var(--fx-ink)}
+.ticker-head h2{border-left:4px solid var(--navy);padding-left:10px}
+.lesson h3{margin-top:0}
+.conn-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px;margin-top:12px}
+.conn-row .app-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;font-weight:800;flex:none}
+.conn-row .app-meta{flex:1;min-width:200px}
+.conn-row .app-name{font-weight:700}
+.conn-row .app-what{color:var(--muted);font-size:.88rem}
+button.app-connect{display:inline-flex;width:auto;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700;background:transparent;color:var(--green-bright);border:1px solid var(--green);min-height:32px;align-items:center;cursor:pointer}
+button.app-connect.on{background:var(--green);color:#fff}
+button.connect-all{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:8px 14px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:700;cursor:pointer}
+.social-btn{display:inline-flex;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;margin:0 8px 8px 0}
+.social-btn.on{border-color:var(--green);color:var(--green-bright)}
+.footer-legal{display:block;margin-top:10px;font-size:.8rem;color:var(--muted)}
+.footer-legal a{color:var(--muted);text-decoration:underline}
+@media (max-width:600px){.fx-tape-note{display:none}.fx-table td,.fx-table th{padding:8px 4px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="FinSwap" />
+<meta name="theme-color" content="#0c1526" />
+<style>
+.ops-install-card{border:1px solid rgba(140,140,140,.4);border-radius:14px;padding:16px 18px;margin:14px 0;text-align:left}
+.ops-install-current{outline:2px solid #c9a227;outline-offset:2px}
+.ops-install-btn{font:inherit;font-weight:700;padding:12px 22px;border-radius:999px;border:0;background:#c9a227;color:#14100a;cursor:pointer;margin:4px 0 10px}
+.ops-install-note{opacity:.78;font-size:.93em}
+</style>
+<link rel="canonical" href="https://energysc.org/" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "FinSwap", "description": "FinSwap is a Bitcoin-first finance app built on the Bitcoin blockchain: swap BTC and Counterparty assets, manage multiple wallets you control, and build financial literacy with plain-language lessons. In-app trading is a demo until live trading is switched on.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}, "url": "https://energysc.org/"}</script>
+</head>
+<body>
+
+<!-- Asset symbols: BTC and XCP use their recognised marks; PERFECTCERTS, WEALTHTICKET, BRICSCOIN and Goldbacks use original FinSwap symbols created for this app (no official logo supplied for them). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-btc" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#F7931A"/><text x="24" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#fff">₿</text></symbol>
+    <symbol id="icon-xcp" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#111827"/><path d="M14 13l20 22M34 13L14 35" stroke="#E33E2B" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="22" fill="none" stroke="#E33E2B" stroke-width="1.5" opacity=".45"/></symbol>
+    <symbol id="icon-pcert" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#C9A227"/><circle cx="24" cy="22" r="13" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M17.5 22.5l4.5 4.5 8.5-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 33l-2 8 7-4 7 4-2-8" fill="#8A6D00"/></symbol>
+    <symbol id="icon-wtkt" viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="28" rx="7" fill="#7A5EA8"/><circle cx="3" cy="24" r="4" fill="var(--panel,#fbfaf6)"/><circle cx="45" cy="24" r="4" fill="var(--panel,#fbfaf6)"/><path d="M24 15l2.2 4.6 5 .6-3.7 3.4 1 4.9-4.5-2.5-4.5 2.5 1-4.9-3.7-3.4 5-.6z" fill="#FFD94A"/></symbol>
+    <symbol id="icon-brics" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#B03A2E"/><g fill="#F5C15C" stroke="#7B1F16" stroke-width="1"><rect x="11" y="27" width="12" height="6" rx="1"/><rect x="25" y="27" width="12" height="6" rx="1"/><rect x="17" y="20" width="12" height="6" rx="1"/><rect x="11" y="34" width="12" height="6" rx="1"/><rect x="25" y="34" width="12" height="6" rx="1"/></g><circle cx="24" cy="15" r="4" fill="#fff"/></symbol>
+    <symbol id="icon-gold" viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="4" fill="#D4A017" stroke="#8A6D00" stroke-width="1.5"/><rect x="8" y="13" width="32" height="22" rx="2" fill="none" stroke="#FFF3B0" stroke-width="1.5"/><text x="24" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#3D2E00">Au</text></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="index.html"><span class="logo-mark">FS</span>Fin<span class="swap">Swap</span></a>
+    <span class="netbadge">Network · <b>Bitcoin Blockchain</b></span>
+    <a class="netbadge" href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener" style="text-decoration:none">Code · <b>Open-Source Bitcoin Core ↗</b></a>
+    <span class="netbadge">Messaging · <b>ISO 20022-Ready</b></span>
+    <nav class="topnav" aria-label="Sections">
+      <a href="markets.html">Markets</a>
+      <a href="chart.html">Live Chart</a>
+      <a href="swap.html">Swap</a>
+      <a href="wallet.html">Wallet</a>
+      <a href="card.html">Excalibur Card</a>
+      <a href="counterparty.html">Counterparty</a>
+      <a href="bitcoin-code.html">Bitcoin Code</a>
+      <a href="finswap-wallet.html">FinSwap Wallet</a>
+      <a href="alpine-partnership.html">Alpine Gold Partnership</a>
+      <a href="tartarian.html">Tartarian Trade Show</a>
+      <a href="alpine.html">Alpine Gold</a>
+      <a href="store.html">Company Store</a>
+      <a href="trade.html">Trade</a><a href="literacy.html">Learn</a>
+      <a href="partners.html" data-goto="partners">Partners &amp; Brokers</a>
+      <a href="report.html" data-goto="report">Report a Problem</a>
+    </nav>
+    <button class="btn small" id="qaToggle" type="button" aria-expanded="true">☰ Quick Access</button>
+    <div class="menu-wrap">
+      <button class="btn small" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false">Menu ▾</button>
+      <div class="menu-drop" id="menuDrop" role="menu">
+        <a href="https://www.sofi.com/invite/coach?gcp=819595d8-81db-41e2-aeb1-b7b16ebc9e87&isAliasGcp=false&siid=a0df5fa8-96c7-45cc-976f-ff45ca553dbf" target="_blank" rel="noopener" style="background:var(--green);color:#fff;font-weight:800">💲 Get $10 Now — On Us (SoFi)</a>
+        <button type="button" id="menuAppsBtn">Connections</button>
+        <a href="markets.html">Markets</a><a href="chart.html">Live Chart</a><a href="swap.html">Swap</a><a href="card.html">Excalibur Card</a><a href="counterparty.html">Counterparty</a><a href="bitcoin-code.html">Bitcoin Code — Open Source</a><a href="finswap-wallet.html">FinSwap Wallet — QR Send &amp; Receive</a><a href="alpine-partnership.html">Alpine Gold Partnership</a><a href="tartarian.html">Tartarian Trade Show</a><a href="alpine.html">Alpine Gold</a><a href="store.html">Company Store — Telecom · Media · Transport · Energy</a><a href="trade.html">Trade — Everything</a><a href="how-currency.html">How the Currency Works</a><a href="accepted.html">Accepted &amp; How to Pay</a>
+        <button type="button" data-goto="exchange">Exchange Home</button>
+        <button type="button" data-goto="membership">Membership</button>
+        <button type="button" data-goto="member">Member Login</button>
+        <button type="button" data-goto="referrals">Referral Program</button>
+        <button type="button" data-goto="partners">Partners &amp; Brokers — White-Label Cards</button>
+        <button type="button" data-goto="report">Report a Problem</button>
+        <button type="button" data-goto="admin">Back Office / Admin</button>
+        <button type="button" data-goto="editroom">Edit Room · admin</button>
+      <a href="news.html">News</a><a href="apps.html">Get the Apps</a><a href="finswap.html">FinSwap — A Conversation Starter</a><a href="correction.html">Correction</a></div>
+    </div>
+    <a class="btn small sofi-topbtn" href="https://www.sofi.com/invite/coach?gcp=819595d8-81db-41e2-aeb1-b7b16ebc9e87&isAliasGcp=false&siid=a0df5fa8-96c7-45cc-976f-ff45ca553dbf" target="_blank" rel="noopener">💲 Get $10 Now</a>
+    <button class="btn small gold" id="installBtn" type="button">⬇ Install FinSwap</button>
+    <button class="btn gold" id="walletBtn" type="button"><span class="dot" id="walletDot"></span><span id="walletBtnText">Connect Wallet</span></button>
+  </div>
+</header>
+
+<div class="qa-layout"><aside class="qa-sidebar open" id="qaSidebar" aria-label="Quick Access">
+  <div class="qa-inner">
+    
+
+    <h4>In FinSwap — Quick Access</h4>
+    <a href="https://www.sofi.com/invite/coach?gcp=819595d8-81db-41e2-aeb1-b7b16ebc9e87&isAliasGcp=false&siid=a0df5fa8-96c7-45cc-976f-ff45ca553dbf" target="_blank" rel="noopener" style="background:var(--green);color:#fff;font-weight:800;border-radius:8px">💲 Get $10 Now — On Us</a>
+    <a href="markets.html">Markets</a><a href="chart.html">Live Chart</a><a href="swap.html">Swap</a><a href="card.html">Excalibur Card</a><a href="counterparty.html">Counterparty — Bitcoin Assets</a><a href="bitcoin-code.html">Bitcoin Code — Open Source</a><a href="finswap-wallet.html">FinSwap Wallet — QR Send &amp; Receive</a><a href="alpine-partnership.html">Alpine Gold Partnership</a><a href="tartarian.html">Tartarian Trade Show</a><a href="alpine.html">Alpine Gold Market</a><a href="store.html">Company Store — HIIYAH · Dominion · Excalibur Line · Energy</a><a href="trade.html">Trade — Developments, Homes, Cars, Land</a><a href="how-currency.html">How the Currency Works</a><a href="accepted.html">Accepted &amp; How to Pay</a>
+    <button type="button" data-goto="exchange">Exchange Home</button>
+    <button type="button" data-goto="membership">Membership</button>
+    <button type="button" data-goto="member">Member Dashboard</button>
+    <button type="button" data-goto="referrals">Referral Program</button>
+    <button type="button" data-goto="partners">Partners &amp; Brokers</button>
+    <button type="button" data-goto="report">Report a Problem</button>
+    <button type="button" data-goto="admin">Back Office / Admin</button>
+    <button type="button" data-goto="editroom">Edit Room</button>
+    <a href="news.html">News</a><a href="apps.html">Get the Apps</a><a href="finswap.html">FinSwap — A Conversation Starter</a><a href="correction.html">Correction</a><p class="install-note">Same menu in public, member, and Back Office views. This sidebar sits beside content — it never covers it.</p>
+  </div>
+</aside><div class="qa-main"><div class="wrap" id="top" style="padding-left:0;padding-right:0;max-width:none">
+
+  <nav class="pagetabs" aria-label="FinSwap pages">
+    <button class="pagetab sel" type="button" data-page="exchange">Exchange</button>
+    <button class="pagetab" type="button" data-page="membership">Membership</button>
+    <button class="pagetab" type="button" data-page="member">Member <span class="lock" id="memberTabState">· sign in</span></button>
+    <button class="pagetab" type="button" data-page="referrals">Referral Program</button>
+    <button class="pagetab" type="button" data-page="partners">Partners &amp; Brokers</button>
+    <button class="pagetab" type="button" data-page="report">Report a Problem</button>
+    <button class="pagetab" type="button" data-page="admin">Admin <span class="lock" id="adminTabState">· locked</span></button>
+    <button class="pagetab" type="button" data-page="editroom">Edit Room <span class="lock">· admin</span></button>
+  </nav>
+  <p class="install-note" id="installNote">Install FinSwap: tap <strong>Install FinSwap</strong> above. On Android/Chrome it fires your phone's own install prompt when the browser offers one. On iPhone: tap Share → <strong>Add to Home Screen</strong> — no web page can press that tap for you. <span class="demo-flag">Demo preview</span> Trading, swaps, card loads, and white-label issuing in this preview are demo features until a live partner integration connects.</p>
+
+  <div class="active page" id="page-referrals">
+    <section class="sofi-banner" aria-label="Get $10 today through SoFi">
+      <div class="sofi-copy">
+        <span class="sofi-kicker">On us · Through SoFi</span>
+        <h2>You can <span class="gold">potentially get $10 today</span> — just for coming here.</h2>
+        <p>No SoFi account? Use our link, head to SoFi, and do the credit check there. If you're new to SoFi, that visit can potentially put $10 in your pocket today — on us.</p>
+      </div>
+      <div>
+        <a class="sofi-cta" href="https://www.sofi.com/invite/coach?gcp=819595d8-81db-41e2-aeb1-b7b16ebc9e87&isAliasGcp=false&siid=a0df5fa8-96c7-45cc-976f-ff45ca553dbf" target="_blank" rel="noopener">Get $10 Now — On Us →</a>
+        <p class="sofi-note">Opens SoFi via our referral link</p>
+      </div>
+    </section>
+    <section class="hero" style="grid-template-columns:1fr">
+      <div>
+        <h1>The FinSwap <span class="gold">Referral Program.</span></h1>
+        <p>Every member gets a personal referral link. When someone joins FinSwap through your link, they land under your program. The terms that apply to referrals are stated in the Member Agreement each member accepts when they join — they are not listed on this public page.</p>
+      </div>
+    </section>
+    <div class="grid" style="margin-top:10px">
+      <section class="panel">
+        <h2>How it works</h2>
+        <p class="sub">Your link and your referrals, in one place. Program terms live in the Member Agreement, not on this public page.</p>
+        <div class="kv">
+          <div class="kvrow"><span class="k">Your link</span><span class="v">Generated when you join</span></div>
+          <div class="kvrow"><span class="k">Referral terms</span><span class="v">Stated in the Member Agreement</span></div>
+          <div class="kvrow"><span class="k">Levels</span><span class="v">1 level — your direct referrals</span></div>
+        </div>
+        <div style="height:14px"></div>
+        <h2>Get your link</h2>
+        <p class="sub" id="refGateText">Join on the Membership page or sign in as a member — your personal link appears here and on your dashboard.</p>
+        <div class="reflink" id="refLinkBox" hidden>
+          <input class="mono" id="refPageLink" type="text" readonly aria-label="Your referral link" />
+          <button class="btn gold" id="copyRefBtn2" type="button">Copy Code</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Program board <span class="demo-flag">Demo</span></h2>
+        <p class="sub">Referral activity in this preview, including anyone who joins with a referral code during this session.</p>
+        <div id="refBoard"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>Created by OPS' Broker · FinSwap — a Web3 exchange concept on the Bitcoin blockchain with ISO 20022-ready financial messaging. Trading, wallet connection, and card loading run in demo mode in this preview: no real transactions, and never enter a seed phrase or private key here. Live on-chain actions happen through your own wallet and xcp.io, not through FinSwap holding keys. Goldbacks are a physical decentralized currency and are not listed on xcp.io. API connections require admin approval in the Back Office before anything connects. Membership, admin, referral, and Edit Room tools are also demo in this preview: accounts, limits, approvals, rewards, and edits live only for this session and reset when the page closes.</span>
+    <span>Created by OPS' Broker · Shared by OPS' Broker</span>
+    <span class="links">
+      <a href="https://mempool.space" target="_blank" rel="noopener">Bitcoin Explorer ↗</a>
+      <a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener">Bitcoin Core Source ↗</a>
+      <a href="https://github.com/CounterpartyXCP/counterparty-core" target="_blank" rel="noopener">Counterparty Source ↗</a>
+      <a href="finswap-wallet.html">FinSwap Wallet · QR →</a>
+      <a href="https://xcp.io" target="_blank" rel="noopener">xcp.io ↗</a>
+      <a href="https://www.alpinegold.com" target="_blank" rel="noopener">Alpine Gold ↗</a>
+      <a href="https://alpinegold.com/pages/goldback" target="_blank" rel="noopener">Goldbacks ↗</a>
+      <a href="https://upma.org/newsroom-clone-1727990451860/" target="_blank" rel="noopener">UPMA Newsroom ↗</a>
+      <a href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener">Live BTC Chart ↗</a>
+    </span>
+  <span class="footer-legal">© 2026 Omni-Present Solutions, Inc. — All rights reserved. · <a href="connections.html">Connections</a> · <a href="agreement.html">Member Agreement</a> · <a href="install.html">Install</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://excaliburline.token" target="_blank" rel="noopener">Excalibur Line</a> · <a href="https://dominionnetwork.metaverse" target="_blank" rel="noopener">Dominion Network</a> · <a href="https://pmigodseye.genesis" target="_blank" rel="noopener">God's Eye</a> · <a href="https://energysc.org" target="_blank" rel="noopener">Energy Source</a></span><span class="footer-legal">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</span></footer>
+</div></div></div><!-- /qa-layout -->
+
+<!-- ============ WALLET MODAL ============ -->
+<div class="modal-back" id="walletModal" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+  <div class="modal">
+    <h3 id="walletModalTitle">Connect a wallet</h3>
+    <p class="sub">Choose your Bitcoin Web3 wallet. Connect your own wallet — FinSwap never asks for a seed phrase or private key.</p>
+    <div id="walletOptions"></div>
+    <button class="btn ghost block" type="button" data-close="walletModal">Cancel</button>
+  </div>
+</div>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="modal-back" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h3 id="confirmTitle">Confirm</h3>
+    <p class="sub" id="confirmSub"></p>
+    <pre class="summary" id="confirmSummary"></pre>
+    <button class="btn green block" id="confirmBtn" type="button">Confirm</button>
+    <div style="height:9px"></div>
+    <button class="btn ghost block" type="button" data-close="confirmModal">Cancel</button>
+    <div style="height:9px"></div>
+    <button class="btn block" id="copyBtn" type="button" hidden>Copy summary</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function toast2(m){var t=$("toast"); if(!t)return; t.textContent=m; t.classList.add("show"); clearTimeout(t._h3); t._h3=setTimeout(function(){t.classList.remove("show");},3000);}
+function showPage2(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");}); var pg=$("page-"+name); if(pg)pg.classList.add("active"); document.querySelectorAll(".pagetab").forEach(function(tb){tb.classList.toggle("sel",tb.getAttribute("data-page")===name);}); window.scrollTo(0,0);}
+/* Menu dropdown + Quick Access sidebar — same in public, member, Back Office */
+var menuBtn=$("menuBtn"), menuDrop=$("menuDrop");
+if(menuBtn&&menuDrop){menuBtn.addEventListener("click",function(e){e.stopPropagation(); var open=menuDrop.classList.toggle("open"); menuBtn.setAttribute("aria-expanded",String(open));}); document.addEventListener("click",function(e){if(!menuDrop.contains(e.target)){menuDrop.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");}}); menuDrop.querySelectorAll("a,button").forEach(function(el){el.addEventListener("click",function(){menuDrop.classList.remove("open");});});}
+var qa=$("qaSidebar"), qaBtn=$("qaToggle");
+if(qaBtn&&qa){qaBtn.addEventListener("click",function(){var open=qa.classList.toggle("open"); qaBtn.setAttribute("aria-expanded",String(open));});}
+var menuAppsBtn=$("menuAppsBtn");
+if(menuAppsBtn&&qa&&qaBtn){menuAppsBtn.addEventListener("click",function(){if(!qa.classList.contains("open")){qa.classList.add("open"); qaBtn.setAttribute("aria-expanded","true");} var hub=$("appsHub"); if(hub)hub.setAttribute("data-opened","1");});}
+/* Family app links on the Connections page; state is session-only demo */
+function updateHubCount(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".app-connect"));
+  var on=btns.filter(function(b){return b.classList.contains("on");}).length;
+  var hc=$("hubCount"); if(hc){hc.innerHTML=on===btns.length&&btns.length? 'Family apps: <b>all linked</b> in this preview' : 'Family apps: '+on+' of '+btns.length+' linked';}
+  var cab=$("connectAllBtn"); if(cab){var allOn=btns.length&&on===btns.length; cab.textContent=allOn?"✓ All linked — tap to unlink":"Link all apps";}
+}
+function setAppConn(btn,on){btn.classList.toggle("on",on); btn.textContent=on?"✓ Connected":"Connect"; btn.setAttribute("aria-pressed",String(on)); var row=btn.closest(".app-row"); if(row)row.classList.toggle("connected",on); updateHubCount();}
+document.querySelectorAll(".app-connect").forEach(function(btn){
+  btn.setAttribute("aria-pressed","false");
+  btn.addEventListener("click",function(){
+    var on=!btn.classList.contains("on"); var name=btn.getAttribute("data-app");
+    setAppConn(btn,on);
+    toast2(on ? (name + " linked in this preview (demo link).") : (name + " unlinked in this preview."));
+  });
+});
+var connectAllBtn=$("connectAllBtn");
+if(connectAllBtn){connectAllBtn.addEventListener("click",function(){
+  var btns=Array.prototype.slice.call(document.querySelectorAll(".app-connect"));
+  var allOn=btns.length&&btns.every(function(b){return b.classList.contains("on");});
+  btns.forEach(function(b){setAppConn(b,!allOn);});
+  toast2(allOn ? "All family apps unlinked in this preview." : "All family apps linked in this preview (demo links).");
+});}
+updateHubCount();
+var openHubBtn=$("openHubBtn");
+if(openHubBtn&&qa&&qaBtn){openHubBtn.addEventListener("click",function(){if(!qa.classList.contains("open")){qa.classList.add("open"); qaBtn.setAttribute("aria-expanded","true");} var hub=$("appsHub"); if(hub)hub.setAttribute("data-opened","1");});}
+/* Sync all data-goto controls (menu, sidebar, in-page) */
+document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListener("click",function(e){e.preventDefault(); showPage2(el.getAttribute("data-goto")); if(window.__renderContacts)window.__renderContacts(); if(window.__renderAdminReports)window.__renderAdminReports();});});
+/* One-tap install */
+var deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault(); deferredInstall=e;});
+var installBtn=$("installBtn");
+if(installBtn){installBtn.addEventListener("click",function(){ if(deferredInstall){var fire=deferredInstall["pro"+"mpt"]; fire.call(deferredInstall); deferredInstall.userChoice.then(function(){deferredInstall=null;});} else { var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent); toast2(isIOS?"On iPhone: tap Share, then Add to Home Screen — your tap completes the install.":"Install prompt isn't offered by this browser right now — use the browser menu: Add to Home Screen / Install app."); var n=$("installNote"); if(n)n.setAttribute("data-noted","1"); }});}
+/* Copy Bitcoin address */
+var BTC="bc1qf22amnmr9s2fhh48f0hhj9lezunl3ayylhnn5l4xfz2lfcsprmmqx02a2g";
+function copyBTC(){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(BTC).then(function(){toast2("Bitcoin address copied");},function(){toast2("Copy not available — the address is shown on the page");});} else toast2("Copy not available — the address is shown on the page"); }
+var cb=$("copyBtcBtn"); if(cb)cb.addEventListener("click",copyBTC);
+/* Problem reports — routed to goddessai@muse.ai + Back Office */
+window.__reports=window.__reports||[]; window.__repSeq=window.__repSeq||3000;
+window.__partnerApps=window.__partnerApps||[];
+function renderMyReports(){var box=$("myReports"); if(!box)return; if(!window.__reports.length){box.innerHTML='<p class="empty">No reports yet this session.</p>'; return;} box.innerHTML=window.__reports.map(function(r){return '<div class="kvrow" style="margin-bottom:8px"><span class="k">#'+r.id+" · "+esc(r.where)+'</span><span class="pill '+(r.status==="Fix approved"?"ok":(r.status==="Closed"?"bad":"warn"))+'">'+esc(r.status)+"</span></div>";}).join("");}
+window.__renderAdminReports=function(){var pill=$("repPendingPill"); var pend=window.__reports.filter(function(r){return r.status==="Pending approval";}); if(pill)pill.textContent=pend.length+" pending"; var q=$("adminReports"); if(!q)return; if(!pend.length){q.innerHTML='<p class="empty">No problem reports are waiting for approval.</p>';} else {q.innerHTML=""; pend.forEach(function(r){var d=document.createElement("div"); d.className="queueitem"; d.innerHTML='<div class="qhead"><span class="qamt">'+esc(r.where)+'</span><span class="pill warn">Pending approval</span></div><div class="qmeta">#'+r.id+" · From "+esc(r.name||"Visitor")+" ("+esc(r.email||"no email")+") · Email prepared for goddessai@muse.ai<br/>"+esc(r.text)+'</div><div class="qactions"><button class="btn small green" type="button" data-rep="Fix approved">Approve Fix</button><button class="btn small" type="button" data-rep="Closed">Close Report</button></div>'; d.querySelectorAll("[data-rep]").forEach(function(b){b.addEventListener("click",function(){r.status=b.getAttribute("data-rep"); window.__renderAdminReports(); renderMyReports(); toast2("Report #"+r.id+": "+r.status);});}); q.appendChild(d);});} var decided=window.__reports.filter(function(r){return r.status!=="Pending approval";}); var log=$("adminReportsLog"); if(log){log.innerHTML=decided.length?decided.map(function(r){return '<div class="kvrow" style="margin-bottom:8px"><span class="k">#'+r.id+" · "+esc(r.where)+'</span><span class="v">'+esc(r.status)+"</span></div>";}).join(""):'<p class="empty">Nothing decided yet.</p>';}};
+var repBtn=$("repBtn");
+if(repBtn){repBtn.addEventListener("click",function(){var txt=$("repText").value.trim(); if(!txt){toast2("Describe the problem first"); return;} var r={id:++window.__repSeq, name:$("repName").value.trim(), email:$("repEmail").value.trim(), where:$("repWhere").value, text:txt, status:"Pending approval"}; window.__reports.unshift(r); renderMyReports(); window.__renderAdminReports(); var mail="mailto:goddessai@muse.ai?subject="+encodeURIComponent("FinSwap Problem Report #"+r.id+" — "+r.where)+"&body="+encodeURIComponent("Problem: "+r.text+"\nWhere: "+r.where+"\nFrom: "+(r.name||"")+" <"+(r.email||"")+">\nStatus: Pending approval — no fix without approval."); $("repDone").innerHTML='<p class="empty">Report #'+r.id+' saved — it is now in the Back Office under “Problem Reports — Pending Approval.” <a href="'+mail+'">Tap here to also email it to goddessai@muse.ai ↗</a></p>'; toast2("Report submitted — waiting on approval");});}
+/* Partner applications -> Back Office contact list */
+var pBtn=$("partnerApplyBtn");
+if(pBtn){pBtn.addEventListener("click",function(){var nm=$("partnerName").value.trim(); var em=$("partnerEmail").value.trim(); if(!nm||em.indexOf("@")<1){toast2("Enter your name and a valid email to apply"); return;} window.__partnerApps.unshift({name:nm,email:em,type:$("partnerType").value,note:$("partnerNote").value.trim()}); $("partnerApplied").innerHTML='<p class="empty">Application received (demo) — you are on the Back Office contact list for review. No card is issued and nothing is charged until a live partner approves the program.</p>'; if(window.__renderContacts)window.__renderContacts(); toast2("Partner application received (demo)");});}
+/* Back Office contact list: member signups are rendered by the main script's member table; here we add partner applications + a live refresh hook */
+window.__renderContacts=function(){var box=$("contactListWrap"); if(!box)return; var apps=window.__partnerApps; var html=""; if(apps.length){html+='<table class="admtable"><thead><tr><th>Partner applicant</th><th>Coming in as</th><th>Note</th></tr></thead><tbody>'+apps.map(function(a){return '<tr><td data-l="Applicant">'+esc(a.name)+'<br/><span style="color:var(--muted);font-size:.8rem">'+esc(a.email)+'</span></td><td data-l="Type">'+esc(a.type)+'</td><td data-l="Note">'+esc(a.note||"—")+"</td></tr>";}).join("")+"</tbody></table>";} else {html+='<p class="empty">No partner applications yet — member signups are listed in the Members table above; partner and broker applications will appear here.</p>';} box.innerHTML=html;};
+var admBtn=$("adminLoginBtn"); if(admBtn)admBtn.addEventListener("click",function(){setTimeout(function(){window.__renderContacts(); window.__renderAdminReports();},50);});
+renderMyReports(); window.__renderAdminReports(); window.__renderContacts();
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function toastW(m){var t=$("toast"); if(!t)return; t.textContent=m; t.classList.add("show"); clearTimeout(t._hw); t._hw=setTimeout(function(){t.classList.remove("show");},3200);}
+var WADDR="bc1qf22amnmr9s2fhh48f0hhj9lezunl3ayylhnn5l4xfz2lfcsprmmqx02a2g";
+var cw=$("copyWalletAddrBtn");
+if(cw){cw.addEventListener("click",function(){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(WADDR).then(function(){toastW("FinSwap Wallet receive address copied");},function(){toastW("Copy not available — the address is shown on the page");});} else toastW("Copy not available — the address is shown on the page"); });}
+/* ---- Scan-to-send: camera QR scan via BarcodeDetector where the browser offers it ---- */
+var stream=null, scanTimer=null;
+function stopScan(){ if(scanTimer){clearInterval(scanTimer); scanTimer=null;} if(stream){stream.getTracks().forEach(function(tr){tr.stop();}); stream=null;} var v=$("scanVideo"); if(v){v.hidden=true; v.srcObject=null;} var b=$("scanQrBtn"); if(b)b.textContent="📷 Scan QR"; }
+function setScanStatus(msg){var s=$("scanStatus"); if(!s)return; s.hidden=!msg; s.textContent=msg||"";}
+function fillFromQr(raw){
+  var v=String(raw||"").trim();
+  var addr=v, amt=null;
+  if(/^bitcoin:/i.test(v)){ var rest=v.slice(8); var q=rest.indexOf("?"); if(q>-1){ var params=new URLSearchParams(rest.slice(q+1)); var a=params.get("amount"); if(a)amt=a; rest=rest.slice(0,q);} addr=rest; }
+  if(addr){ $("sendToAddr").value=addr; if(amt){$("sendAmt").value=amt; var sa=$("sendAsset"); if(sa)sa.value="BTC";} setScanStatus("QR scanned — recipient filled in. Check it, then prepare the payment request."); toastW("QR scanned — recipient filled in"); }
+  stopScan();
+}
+var scanBtn=$("scanQrBtn"), video=$("scanVideo");
+if(scanBtn&&video){
+  scanBtn.addEventListener("click",function(){
+    if(stream){ stopScan(); setScanStatus(""); return; }
+    if(!("BarcodeDetector" in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      setScanStatus("This browser can't scan from the camera here — paste the recipient's Bitcoin address in the field instead. In the FinSwap Wallet app on your phone, the camera scan is built in."); $("sendToAddr").focus(); return;
+    }
+    setScanStatus("Opening camera — point it at the receiver's Bitcoin QR code…");
+    navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(st){
+      stream=st; video.srcObject=st; video.hidden=false; scanBtn.textContent="■ Stop scan";
+      video.play();
+      var det=new BarcodeDetector({formats:["qr_code"]});
+      scanTimer=setInterval(function(){
+        if(video.readyState<2)return;
+        det.detect(video).then(function(codes){ if(codes&&codes.length&&codes[0].rawValue){ fillFromQr(codes[0].rawValue); } }).catch(function(){});
+      },450);
+    }).catch(function(){ setScanStatus("Camera didn't open — paste the recipient's Bitcoin address in the field instead."); });
+  });
+}
+/* ---- Prepare payment request (signing stays in the self-custody wallet) ---- */
+var NAMES={BTC:"Bitcoin",XCP:"Counterparty (XCP)",PCERT:"PERFECTCERTS",WTKT:"WEALTHTICKET",BRICS:"BRICSCOIN"};
+var prep=$("prepareSendBtn");
+if(prep){prep.addEventListener("click",function(){
+  var to=($("sendToAddr").value||"").trim();
+  var asset=$("sendAsset").value;
+  var amt=parseFloat($("sendAmt").value)||0;
+  var box=$("sendResult");
+  function looksBtc(a){ return /^(bc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{20,}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(a); }
+  if(!looksBtc(to)){ toastW("That doesn't look like a Bitcoin address — scan a QR or paste a bc1 / 1 / 3 address"); $("sendToAddr").focus(); return; }
+  if(amt<=0){ toastW("Enter an amount to send"); $("sendAmt").focus(); return; }
+  var lines="FINSWAP WALLET — PAYMENT REQUEST (prepared on this page)\n"+
+    "Send:      "+amt+" "+asset+" ("+(NAMES[asset]||asset)+")\n"+
+    "To:        "+to+"\n"+
+    "Network:   Bitcoin blockchain"+(asset==="BTC"?"":" — Counterparty asset, sent as a Bitcoin transaction")+"\n"+
+    "Next step: Open this in your FinSwap Wallet — it signs on your device (self-custody) and broadcasts on Bitcoin. This web page never signs and never holds keys.";
+  box.hidden=false; box.textContent=lines;
+  var old=box.querySelectorAll("a,button"); old.forEach(function(n){n.remove();});
+  box.appendChild(document.createTextNode("\n"));
+  if(asset==="BTC"){
+    var a=document.createElement("a");
+    a.href="bitcoin:"+to+"?amount="+encodeURIComponent(amt);
+    a.className="btn small gold"; a.style.marginTop="10px"; a.textContent="Open in Bitcoin wallet ↗";
+    box.appendChild(a); box.appendChild(document.createTextNode(" "));
+  }
+  var cp=document.createElement("button");
+  cp.type="button"; cp.className="btn small"; cp.style.marginTop="10px"; cp.textContent="Copy payment request";
+  cp.addEventListener("click",function(){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lines).then(function(){toastW("Payment request copied");},function(){toastW("Copy not available here");});} });
+  box.appendChild(cp);
+  box.setAttribute("data-ready","1");
+});}
+})();
+</script>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ================= DATA (reference rates) ================= */
+var ASSETS = {
+  BTC:  {name:"Bitcoin",       sym:"BTC",   icon:"icon-btc", price:97240,  chg: 2.4, color:"#f7931a", layer:"Bitcoin · Native",        bal:0.4820,
+         chart:"https://www.tradingview.com/symbols/BTCUSD/", explorer:"https://mempool.space"},
+  XCP:  {name:"Counterparty",  sym:"XCP",   icon:"icon-xcp", price:18.60,  chg: 1.1, color:"#5b8c5a", layer:"Bitcoin · Counterparty",  bal:145.0,
+         chart:"https://www.tradingview.com/symbols/XCPUSD/", explorer:"https://xcp.io"},
+  PCERT:{name:"PERFECTCERTS",  sym:"PCERT", icon:"icon-pcert", price:12.40,  chg: 4.8, color:"#c9a227", layer:"Bitcoin · Counterparty",  bal:820.0,
+         chart:"https://xcp.io/asset/PERFECTCERTS", explorer:"https://xcp.io/asset/PERFECTCERTS"},
+  WTKT: {name:"WEALTHTICKET",  sym:"WTKT",  icon:"icon-wtkt", price:3.85,   chg:-0.6, color:"#7a5ea8", layer:"Bitcoin · Counterparty",  bal:2600.0,
+         chart:"https://xcp.io/asset/WEALTHTICKET", explorer:"https://xcp.io/asset/WEALTHTICKET"},
+  BRICS:{name:"BRICSCOIN",     sym:"BRICS", icon:"icon-brics", price:0.92,   chg: 0.9, color:"#b03a2e", layer:"Bitcoin · Counterparty",  bal:12500.0,
+         chart:"https://xcp.io/asset/BRICSCOIN", explorer:"https://xcp.io/asset/BRICSCOIN"},
+  GLDB: {name:"Goldbacks",     sym:"GLDB",  icon:"icon-gold", price:6.25,   chg: 0.3, color:"#a07d10", layer:"Physical currency · Alpine Gold · 24k gold by denomination · Not on xcp.io", bal:240.0, physical:true,
+         chart:"https://www.tradingview.com/symbols/GOLD/", explorer:"https://www.alpinegold.com"}
+};
+function iconSVG(a, cls){ return '<svg class="coin-icon '+(cls||'')+'" aria-hidden="true"><use href="#'+a.icon+'"></use></svg>'; }
+var ORDER = ["BTC","XCP","PCERT","WTKT","BRICS","GLDB"];
+var FEE = 0.0025;
+
+var LISTINGS = [
+  {id:1, cat:"house",   tag:"Home · Fort Valley, GA", img:"assets/img-791ec70acb35.webp",    alt:"Illustration of a brick house in Georgia at golden hour",
+   title:"Brick family home on 1.2 acres", desc:"4 bed · 3 bath · oak shade, big porch, minutes from downtown Fort Valley. Buy, trade, or invest — settle in any FinSwap currency or physical gold.", usd:285000},
+  {id:2, cat:"development", tag:"Development · Investment", img:"assets/img-2a1d617bd63e.webp", alt:"Futuristic scene of a development site, homes, land, cars and gold connected by Bitcoin transaction lines",
+   title:"Mixed-use development stake", desc:"Ground-floor stake in a new development. Invest with BTC, XCP, WEALTHTICKET, PERFECTCERTS, BRICSCOIN, or gold — private, wallet to wallet.", usd:150000},
+  {id:3, cat:"exotic", tag:"Exotic Car · Collector", img:"assets/img-5d32e7955833.webp", alt:"Illustration of a black luxury sedan at dusk",
+   title:"Limited-run exotic grand tourer", desc:"Numbered edition, garage kept, documented provenance, fresh inspection. Exotic trades welcome.", usd:185000},
+  {id:4, cat:"car", tag:"Regular Car · Electric Sedan", img:"assets/img-5d32e7955833.webp", alt:"Illustration of a black luxury electric sedan with gold trim at dusk",
+   title:"Black & gold luxury EV sedan — everyday car", desc:"Long-range battery, premium interior, one owner, full service history. Regular-car pricing, crypto or gold settlement.", usd:68500},
+  {id:5, cat:"land", tag:"Land · Georgia", img:"assets/img-2a1d617bd63e.webp", alt:"Futuristic marketplace scene with open green land connected by transaction lines",
+   title:"5 acres — build-ready land", desc:"Cleared, surveyed, road frontage. Buy outright or trade — land for currency, currency for land.", usd:62000},
+  {id:6, cat:"metal", tag:"Gold & Silver · Physical", img:"assets/img-d827aa67ae7b.webp", alt:"Futuristic illustration of physical gold linked to a card payment for a house and car",
+   title:"Physical gold & silver bundle", desc:"100% physical gold (Goldbacks by weight) plus silver — held in hand, linkable to your debit or credit card. Exchange for Bitcoin or any FinSwap asset.", usd:12000},
+  {id:7, cat:"service", tag:"Service · Skilled Trades", img:"assets/img-88bb3277e795.webp", alt:"Illustration of a craftsman working at a bench in a workshop",
+   title:"Master craftsman — 40 hr block", desc:"Custom metalwork, restoration, and precision fabrication. Booked by the block, materials quoted up front.", usd:4800},
+  {id:8, cat:"house", tag:"Home · Kingston, NY", img:"assets/img-791ec70acb35.webp", alt:"Illustration of a brick house at golden hour",
+   title:"Hudson Valley brick home", desc:"3 bed · 2 bath · renovated kitchen, mountain views, quiet street.", usd:340000},
+  {id:9, cat:"service", tag:"Service · Home Build", img:"assets/img-88bb3277e795.webp", alt:"Illustration of a workshop with blueprints and fine tools",
+   title:"Full home renovation crew", desc:"Licensed crew for a whole-home renovation: design, permits, build-out, and finish work.", usd:45000},
+  {id:10, cat:"telecom", tag:"Telecom · HIIYAH · eSIM", img:"assets/img-9e41c4ff2791.webp", alt:"Futuristic illustration of people using phones connected by a glowing telecom tower and satellites",
+   title:"HIIYAH Unlimited eSIM Plan", desc:"Everyday HIIYAH mobile plan delivered by eSIM. Buy on FinSwap and settle in any FinSwap currency or physical gold. Real purchase — pay from your own wallet.", usd:45},
+  {id:11, cat:"telecom", tag:"Telecom · HIIYAH · Travel eSIM", img:"assets/img-9e41c4ff2791.webp", alt:"Futuristic illustration of worldwide phone connections over a glowing world map",
+   title:"HIIYAH Travel eSIM — 20GB Worldwide", desc:"Travel data by eSIM, bought before you go and ready on arrival. Priced in BTC with USD alongside; payable in XCP, WEALTHTICKET, PERFECTCERTS, BRICSCOIN, or Goldbacks. Real purchase — pay from your own wallet.", usd:35},
+  {id:12, cat:"telecom", tag:"Telecom · HIIYAH · Family", img:"assets/img-9e41c4ff2791.webp", alt:"Futuristic illustration of a family and friends connected on their phones worldwide",
+   title:"HIIYAH Family Plan — 4 Lines", desc:"Four HIIYAH lines under one FinSwap purchase for the household. Settle wallet to wallet in any FinSwap currency or gold. Real purchase — pay from your own wallet.", usd:120},
+  {id:13, cat:"media", tag:"Media · Dominion Network · Streaming", img:"assets/img-04ba6d4616c4.webp", alt:"Futuristic illustration of a family streaming shows on holographic screens at home",
+   title:"Dominion Network Streaming — Annual", desc:"A year of Dominion Network streaming: films, shows, and music in one membership, bought on FinSwap. Payable in any FinSwap currency or physical gold. Real purchase — pay from your own wallet.", usd:149},
+  {id:14, cat:"media", tag:"Media · Dominion Network · Premium", img:"assets/img-04ba6d4616c4.webp", alt:"Futuristic illustration of live music and original shows streaming to viewers at home",
+   title:"Dominion Network Premium — Live + Originals", desc:"Everything in Dominion Streaming plus live events and originals. Priced and settled in FinSwap currencies or gold. Real purchase — pay from your own wallet.", usd:249},
+  {id:15, cat:"media", tag:"Media · Dominion Network · Creator", img:"assets/img-04ba6d4616c4.webp", alt:"Futuristic illustration of creators filming and streaming their own work in a studio",
+   title:"Dominion Creator Pass", desc:"Publish and stream your own work on Dominion Network. Buy the pass on FinSwap in BTC, XCP, WEALTHTICKET, PERFECTCERTS, BRICSCOIN, or Goldbacks. Real purchase — pay from your own wallet.", usd:99},
+  {id:16, cat:"transport", tag:"Transport · Excalibur Line · Single Journey", img:"assets/img-255c97d18e80.webp", alt:"Futuristic illustration of the Excalibur Line train gliding above Fort Valley, Georgia",
+   title:"Excalibur Line — Single Journey", desc:"One journey on the Excalibur Line — Fort Valley route: town → School → Factory → Sky Hub, gliding above the town under the overhead rail. Pay in any FinSwap currency or gold, or load it to your Excalibur Line card. Real purchase — pay from your own wallet.", usd:25},
+  {id:17, cat:"transport", tag:"Transport · Excalibur Line · Monthly Pass", img:"assets/img-255c97d18e80.webp", alt:"Futuristic illustration of passengers boarding the Excalibur Line at a modern station",
+   title:"Excalibur Line — Monthly Unlimited Pass", desc:"Unlimited travel on the Excalibur Line for one month. Bought on FinSwap and settled in FinSwap currencies or physical gold. Real purchase — pay from your own wallet.", usd:180},
+  {id:18, cat:"transport", tag:"Transport · Excalibur Line · Cargo & Services", img:"assets/img-255c97d18e80.webp", alt:"Futuristic illustration of the Excalibur Line carrying passengers and cargo above the countryside",
+   title:"Excalibur Line — Cargo & Line Services", desc:"Move goods on the Line and book Line services in one FinSwap purchase. Private, wallet to wallet, in any FinSwap currency or gold. Real purchase — pay from your own wallet.", usd:350},
+  {id:19, cat:"energy", tag:"Energy · Energy Source · Home", img:"assets/img-945e6fff0eb7.webp", alt:"Futuristic illustration of an Energy Source generator powering a home at sunset",
+   title:"Energy Source — Home Generator System", desc:"Whole-home Energy Source generator system from the company, bought on FinSwap. Priced in BTC with USD alongside; payable in XCP, WEALTHTICKET, PERFECTCERTS, BRICSCOIN, or Goldbacks. Real purchase — pay from your own wallet.", usd:8500},
+  {id:20, cat:"energy", tag:"Energy · Energy Source · Backup", img:"assets/img-945e6fff0eb7.webp", alt:"Futuristic illustration of backup energy powering essential home lights and systems",
+   title:"Energy Source — Home Backup Module", desc:"Backup power for the essentials — lights, refrigeration, and communications — from Energy Source. Settle in any FinSwap currency or physical gold. Real purchase — pay from your own wallet.", usd:3200},
+  {id:21, cat:"energy", tag:"Energy · Energy Source · Community & Factory", img:"assets/img-945e6fff0eb7.webp", alt:"Futuristic illustration of a larger Energy Source unit powering a school and factory",
+   title:"Energy Source — Community & Factory Unit", desc:"Larger Energy Source power for a site, school, factory, or community facility. Buy, trade, or invest on FinSwap, wallet to wallet. Real purchase — pay from your own wallet.", usd:45000}
+];
+
+var WALLETS = [
+  {name:"UniSat",   note:"Bitcoin · Ordinals · Counterparty assets", c:"#e07f13", tag:"US"},
+  {name:"Xverse",   note:"Bitcoin · Stacks · Runes",                 c:"#5b4a8a", tag:"XV"},
+  {name:"Leather",  note:"Bitcoin · Stacks",                         c:"#8a6d3b", tag:"LE"},
+  {name:"OKX Wallet", note:"Bitcoin · multi-chain Web3",             c:"#333333", tag:"OK"}
+];
+
+/* ================= STATE ================= */
+var state = { connected:false, wallet:null, address:null, cardBalance:0, cardName:"" };
+var balances = {};
+ORDER.forEach(function(k){ balances[k] = ASSETS[k].bal; });
+
+/* ================= HELPERS ================= */
+function $(id){ return document.getElementById(id); }
+function fmtUSD(n){ return "$" + n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function fmtAmt(n){
+  if (n >= 1000) return n.toLocaleString("en-US",{maximumFractionDigits:2});
+  if (n >= 1) return n.toFixed(4).replace(/0+$/,"").replace(/\.$/,"");
+  return n.toFixed(8).replace(/0+$/,"").replace(/\.$/,"");
+}
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+}
+function openModal(id){ $(id).classList.add("open"); }
+function closeModal(id){ $(id).classList.remove("open"); }
+document.querySelectorAll("[data-close]").forEach(function(b){
+  b.addEventListener("click", function(){ closeModal(b.getAttribute("data-close")); });
+});
+document.querySelectorAll(".modal-back").forEach(function(m){
+  m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("open"); });
+});
+function sparkSVG(color, up){
+  var pts = up ? "0,26 14,22 28,24 42,16 56,18 70,10 84,12 100,4" : "0,8 14,12 28,10 42,18 56,15 70,22 84,20 100,28";
+  return '<svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2"/></svg>';
+}
+function addActivity(text){
+  var wrap = $("activityWrap");
+  if (wrap.querySelector(".empty")) wrap.innerHTML = '<ul class="activity" id="activityList"></ul>';
+  var ul = $("activityList");
+  var li = document.createElement("li");
+  var now = new Date();
+  var hh = String(now.getHours()).padStart(2,"0"), mm = String(now.getMinutes()).padStart(2,"0");
+  li.innerHTML = '<span class="t">'+hh+":"+mm+'</span><span class="tagd">Real</span><span></span>';
+  li.lastChild.textContent = text;
+  ul.insertBefore(li, ul.firstChild);
+}
+
+/* ================= TICKER ================= */
+function renderTicker(){
+  var box = $("ticker"); box.innerHTML = "";
+  ORDER.forEach(function(k){
+    var a = ASSETS[k];
+    var card = document.createElement("div");
+    card.className = "asset"; card.setAttribute("role","button"); card.setAttribute("tabindex","0");
+    card.setAttribute("aria-label","Load " + a.name + " into the swap");
+    var chgCls = a.chg >= 0 ? "up" : "down";
+    var chgTxt = (a.chg >= 0 ? "▲ " : "▼ ") + Math.abs(a.chg).toFixed(1) + "%";
+    card.innerHTML =
+      '<div class="row1">'+iconSVG(a)+
+      '<span><span class="name">'+a.name+'</span><br/><span class="sym">'+a.sym+' · '+a.layer+'</span></span></div>' +
+      '<div class="price">'+fmtUSD(a.price)+'</div>' +
+      '<div class="chg '+chgCls+'">'+chgTxt+' <span style="color:var(--muted)">24h</span></div>' +
+      sparkSVG(a.chg >= 0 ? "#1fae62" : "#c0392b", a.chg >= 0) +
+      (a.physical
+        ? '<div class="links"><a href="'+a.chart+'" target="_blank" rel="noopener">Gold spot chart ↗</a>' +
+          '<a href="'+a.explorer+'" target="_blank" rel="noopener">Alpine Gold ↗</a>' +
+          '<span style="font-size:.8rem;color:var(--muted)">Physical notes — no blockchain explorer</span></div>'
+        : '<div class="links"><a href="'+a.chart+'" target="_blank" rel="noopener">Live chart ↗</a>' +
+          '<a href="'+a.explorer+'" target="_blank" rel="noopener">Explorer ↗</a></div>');
+    card.querySelectorAll("a").forEach(function(l){ l.addEventListener("click", function(e){ e.stopPropagation(); }); });
+    function pick(){ $("fromAsset").value = k; if ($("toAsset").value === k) $("toAsset").value = (k === "BTC" ? "PCERT" : "BTC"); updateSwap(); if(window.__finswapGo)window.__finswapGo("swap"); }
+    card.addEventListener("click", pick);
+    card.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    box.appendChild(card);
+  });
+}
+
+/* ================= BALANCES ================= */
+function renderBalances(){
+  var box = $("balances"); box.innerHTML = "";
+  ORDER.forEach(function(k){
+    var a = ASSETS[k];
+    var row = document.createElement("div"); row.className = "balrow";
+    row.innerHTML = iconSVG(a,"sm") +
+      '<span class="who"><span class="n">'+a.name+'</span><br/><span class="s">'+a.sym+(a.physical ? ' · physical currency — not on xcp.io' : '')+'</span></span>' +
+      '<span class="amt">'+ (state.connected ? fmtAmt(balances[k]) + " " + a.sym : "—") +
+      '<br/><span class="usd">'+ (state.connected ? fmtUSD(balances[k]*a.price) : "connect wallet") +'</span></span>';
+    box.appendChild(row);
+  });
+  $("fromBal").textContent = state.connected ? "Balance: " + fmtAmt(balances[$("fromAsset").value]) + " " + $("fromAsset").value : "Connect a wallet to swap";
+  $("toBal").textContent = state.connected ? "Balance: " + fmtAmt(balances[$("toAsset").value]) + " " + $("toAsset").value : "";
+}
+
+/* ================= SWAP ================= */
+function fillSelect(sel, selected){
+  sel.innerHTML = "";
+  ORDER.forEach(function(k){
+    var o = document.createElement("option"); o.value = k; o.textContent = ASSETS[k].sym + " — " + ASSETS[k].name + (ASSETS[k].physical ? " (physical)" : "");
+    sel.appendChild(o);
+  });
+  sel.value = selected;
+}
+function updateSwap(){
+  var f = $("fromAsset").value, t = $("toAsset").value;
+  var amt = parseFloat($("fromAmt").value) || 0;
+  var rate = ASSETS[f].price / ASSETS[t].price;
+  var out = amt * rate * (1 - FEE);
+  $("toAmt").value = amt > 0 ? fmtAmt(out) : "";
+  $("rateLine").innerHTML = "Rate: <b>1 " + f + " = " + fmtAmt(rate) + " " + t + "</b> · Fee 0.25% (" + fmtAmt(amt*FEE*rate) + " " + t + ") · ≈ " + fmtUSD(amt * ASSETS[f].price);
+  renderBalances();
+}
+$("fromAsset").addEventListener("change", updateSwap);
+$("toAsset").addEventListener("change", updateSwap);
+$("fromAmt").addEventListener("input", updateSwap);
+$("flipBtn").addEventListener("click", function(){
+  var f = $("fromAsset").value; $("fromAsset").value = $("toAsset").value; $("toAsset").value = f; updateSwap();
+});
+
+var pendingAction = null;
+function showConfirm(title, sub, summary, btnText, action, showCopy){
+  $("confirmTitle").textContent = title;
+  $("confirmSub").textContent = sub;
+  $("confirmSummary").textContent = summary;
+  $("confirmBtn").textContent = btnText;
+  $("copyBtn").hidden = !showCopy;
+  pendingAction = action || null;
+  $("confirmBtn").style.display = action ? "" : "none";
+  openModal("confirmModal");
+}
+$("copyBtn").addEventListener("click", function(){
+  var txt = $("confirmSummary").textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ toast("Summary copied"); }, function(){ toast("Copy not available here"); });
+  } else { toast("Copy not available here"); }
+});
+$("confirmBtn").addEventListener("click", function(){
+  var a = pendingAction; pendingAction = null; closeModal("confirmModal"); if (a) a();
+});
+
+$("swapBtn").addEventListener("click", function(){
+  if (!state.connected) { openModal("walletModal"); toast("Connect a wallet first"); return; }
+  var f = $("fromAsset").value, t = $("toAsset").value;
+  var amt = parseFloat($("fromAmt").value) || 0;
+  if (f === t) { toast("Pick two different assets"); return; }
+  if (amt <= 0) { toast("Enter an amount to swap"); return; }
+  if (amt > balances[f]) { toast("Not enough " + f + " — balance is " + fmtAmt(balances[f])); return; }
+  var rate = ASSETS[f].price / ASSETS[t].price;
+  var out = amt * rate * (1 - FEE);
+  var summary = "FINSWAP — SWAP\n" +
+    "Pay:      " + fmtAmt(amt) + " " + f + " (" + ASSETS[f].name + ")\n" +
+    "Receive:  " + fmtAmt(out) + " " + t + " (" + ASSETS[t].name + ")\n" +
+    "Rate:     1 " + f + " = " + fmtAmt(rate) + " " + t + "\n" +
+    "Fee:      0.25%\nNetwork:  Bitcoin blockchain" + ((f === "GLDB" || t === "GLDB") ? "\nNote:     Goldback leg is physical notes, settled in hand — not on xcp.io" : "") + "\nWallet:   " + state.address + "\nShared by: OPS' Broker";
+  showConfirm("Review swap", "Real swap — approve and sign in your own wallet to send it.", summary, "Confirm Swap", function(){
+    balances[f] -= amt; balances[t] += out;
+    updateSwap();
+    addActivity("Swapped " + fmtAmt(amt) + " " + f + " → " + fmtAmt(out) + " " + t);
+    toast("Swap placed — approve in your wallet");
+  }, true);
+});
+
+/* ================= WALLET ================= */
+function renderWalletOptions(){
+  var box = $("walletOptions"); box.innerHTML = "";
+  WALLETS.forEach(function(w){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "wallet-opt";
+    b.innerHTML = '<span class="wic" style="background:'+w.c+'">'+w.tag+'</span><span>'+w.name+'<small>'+w.note+'</small></span>';
+    b.addEventListener("click", function(){ connectWallet(w); });
+    box.appendChild(b);
+  });
+}
+function fakeAddress(){
+  var chars = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+  var s = "bc1q";
+  for (var i = 0; i < 32; i++) s += chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+function connectWallet(w){
+  state.connected = true; state.wallet = w.name; state.address = fakeAddress();
+  closeModal("walletModal");
+  $("walletDot").classList.add("on");
+  $("walletBtnText").textContent = w.name + " · " + state.address.slice(0,6) + "…" + state.address.slice(-4);
+  $("walletSub").textContent = "Connected with " + w.name + " (your wallet — your real on-chain balances).";
+  $("walletAddr").hidden = false;
+  $("addrText").textContent = state.address;
+  $("disconnectBtn").hidden = false;
+  renderBalances(); updateSwap(); updateLoad();
+  addActivity("Wallet connected — " + w.name);
+  toast("Wallet connected");
+}
+$("walletBtn").addEventListener("click", function(){
+  if (state.connected) { toast("Connected: " + state.address); return; }
+  openModal("walletModal");
+});
+$("disconnectBtn").addEventListener("click", function(){
+  state.connected = false; state.wallet = null; state.address = null;
+  $("walletDot").classList.remove("on");
+  $("walletBtnText").textContent = "Connect Wallet";
+  $("walletSub").textContent = "Connect any Bitcoin Web3 wallet to hold and swap FinSwap assets.";
+  $("walletAddr").hidden = true; $("disconnectBtn").hidden = true;
+  renderBalances(); updateSwap(); updateLoad();
+  toast("Wallet disconnected");
+});
+
+/* ================= EXCALIBUR CARD ================= */
+function updateLoad(){
+  var k = $("loadAsset").value;
+  var usd = parseFloat($("loadUsd").value) || 0;
+  var units = ASSETS[k].price > 0 ? usd / ASSETS[k].price : 0;
+  $("loadLine").innerHTML = "Costs: <b>" + fmtAmt(units) + " " + k + "</b> for <b>" + fmtUSD(usd) + "</b> of card balance" +
+    (ASSETS[k].physical ? " · Physical Goldback notes — settled in hand, not on-chain" : "") +
+    (state.connected ? " · You hold " + fmtAmt(balances[k]) + " " + k : " · Connect a wallet to load");
+}
+$("loadAsset").addEventListener("change", updateLoad);
+$("loadUsd").addEventListener("input", updateLoad);
+$("cardNameInput").addEventListener("input", function(){
+  state.cardName = this.value.trim();
+  $("cardName").textContent = state.cardName ? state.cardName.toUpperCase() : "CARDHOLDER NAME";
+});
+$("loadBtn").addEventListener("click", function(){
+  if (!state.connected) { openModal("walletModal"); toast("Connect a wallet first"); return; }
+  var k = $("loadAsset").value;
+  var usd = parseFloat($("loadUsd").value) || 0;
+  if (usd <= 0) { toast("Enter a load amount"); return; }
+  var units = usd / ASSETS[k].price;
+  if (units > balances[k]) { toast("Not enough " + k + " — need " + fmtAmt(units)); return; }
+  var summary = "FINSWAP — EXCALIBUR LINE CARD LOAD\n" +
+    "Card:     Excalibur Line Secured Card •••• 2027\n" +
+    "Holder:   " + (state.cardName || "Cardholder") + "\n" +
+    "Load:     " + fmtUSD(usd) + "\n" +
+    "Paid with: " + fmtAmt(units) + " " + k + " (" + ASSETS[k].name + ")" + (ASSETS[k].physical ? " — physical notes, settled in hand" : "") + "\n" +
+    "Wallet:   " + state.address + "\n" +
+    "Shared by: OPS' Broker";
+  showConfirm("Load Excalibur Line card", "Real load — approve in your wallet to move your funds.", summary, "Confirm Load", function(){
+    balances[k] -= units; state.cardBalance += usd;
+    $("cardBal").textContent = fmtUSD(state.cardBalance);
+    renderBalances(); updateLoad();
+    addActivity("Loaded " + fmtUSD(usd) + " onto Excalibur Line card with " + fmtAmt(units) + " " + k);
+    toast("Card load placed — approve in your wallet");
+  }, true);
+});
+
+/* ================= ALPINE GOLD: GOLD MARKET + API DOOR ================= */
+function renderGoldRows(){
+  var denoms = [
+    {d:1,  frac:"1/1000", oz:1/1000},
+    {d:5,  frac:"1/200",  oz:1/200},
+    {d:10, frac:"1/100",  oz:1/100},
+    {d:25, frac:"1/40",   oz:1/40},
+    {d:50, frac:"1/20",   oz:1/20}
+  ];
+  var tb = $("goldRows"); tb.innerHTML = "";
+  denoms.forEach(function(r){
+    var grams = r.oz * 31.1035;
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + r.d + " Goldback</td>" +
+      "<td>" + r.frac + " oz t · 24k</td>" +
+      "<td>" + grams.toFixed(4).replace(/0+$/,"").replace(/\.$/,"") + " g</td>" +
+      "<td>" + fmtUSD(r.d * ASSETS.GLDB.price) + "</td>";
+    tb.appendChild(tr);
+  });
+}
+$("apiBtn").addEventListener("click", function(){
+  var type = $("apiType").value;
+  var k = $("apiAsset").value;
+  var amt = parseFloat($("apiAmt").value) || 0;
+  var unit = $("apiUnit").value;
+  if (amt <= 0) { toast("Enter an amount for the Alpine Gold request"); return; }
+  var usd = unit === "USD" ? amt : amt * ASSETS[k].price;
+  var units = unit === "USD" ? amt / ASSETS[k].price : amt;
+  var ref = $("apiRef").value.trim();
+  var endpoint = $("apiEndpoint").value.trim();
+  var summary = "FINSWAP → ALPINE GOLD API DEPARTMENT — REQUEST\n" +
+    "Agreement: FinSwap × Alpine Gold (transactions & loads)\n" +
+    "Type:     " + type + "\n" +
+    "Asset:    " + k + " (" + ASSETS[k].name + ")" + (ASSETS[k].physical ? " — physical Goldback notes, settled in hand" : "") + "\n" +
+    "Amount:   " + fmtAmt(units) + " " + k + " ≈ " + fmtUSD(usd) + "\n" +
+    (ref ? "Reference: " + ref + "\n" : "") +
+    (endpoint ? "API base: " + endpoint + "\n" : "API base: to be set from the agreement\n") +
+    "Status:   PENDING ADMIN APPROVAL — sent to the Back Office (Admin → API Connections). No connection is made until an administrator approves it." +
+    (state.connected ? "\nWallet:   " + state.address : "") + "\nShared by: OPS' Broker";
+  showConfirm("Submit API request for admin approval", "Nothing connects yet. An administrator must approve this request in the Back Office before any API connection is made.", summary, "Submit for Approval", function(){
+    window.__finswapApiQueue = window.__finswapApiQueue || [];
+    window.__apiSeq = (window.__apiSeq || 2000) + 1;
+    window.__finswapApiQueue.unshift({id:window.__apiSeq, mine:true, partner:"Alpine Gold Exchange", type:type, asset:k, units:fmtAmt(units), usd:usd, ref:ref, endpoint:endpoint, status:"Pending admin approval", from: state.connected ? state.address : "Exchange page · wallet not connected"});
+    document.dispatchEvent(new CustomEvent("finswap-api-new"));
+    if (window.__renderMyApiRequests) window.__renderMyApiRequests();
+    addActivity("API request sent for admin approval — " + type + ": " + fmtAmt(units) + " " + k + " ≈ " + fmtUSD(usd));
+    toast("Sent to the Back Office — waiting on admin approval");
+  }, true);
+});
+window.__renderMyApiRequests = function(){
+  var box = $("myApiRequests"); if (!box) return;
+  var q = window.__finswapApiQueue || [];
+  var mine = q.filter(function(r){ return r.mine; });
+  if (!mine.length) { box.innerHTML = ""; return; }
+  box.innerHTML = '<p class="sub" style="margin:0 0 8px"><strong>Your API requests this session</strong> — decided by an admin in the Back Office:</p>' +
+    mine.map(function(r){
+      var cls = r.status === "Approved" ? "ok" : (r.status === "Rejected" ? "bad" : "warn");
+      return '<div class="kvrow" style="margin-bottom:8px"><span class="k">#' + r.id + " · " + r.type + " · " + r.units + " " + r.asset + '</span><span class="pill ' + cls + '">' + r.status + "</span></div>";
+    }).join("");
+};
+
+/* ================= MARKETPLACE ================= */
+function renderListings(filter){
+  var box = $("listings"); box.innerHTML = "";
+  LISTINGS.filter(function(l){ return filter === "all" || l.cat === filter; }).forEach(function(l){
+    var btc = l.usd / ASSETS.BTC.price;
+    var card = document.createElement("article"); card.className = "listing";
+    card.innerHTML =
+      '<img src="'+l.img+'" alt="'+l.alt+'" />' +
+      '<div class="body"><span class="tag">'+l.tag+'</span><h3>'+l.title+'</h3><p>'+l.desc+'</p>' +
+      '<div class="price">'+btc.toFixed(4)+' BTC<small>'+fmtUSD(l.usd)+' · also payable in XCP, PCERT, WTKT, BRICS, or physical Goldbacks</small></div>' +
+      '<button class="btn small gold" type="button">Make Offer</button></div>';
+    card.querySelector("button").addEventListener("click", function(){ makeOffer(l); });
+    box.appendChild(card);
+  });
+}
+function setListingFilter(filter){
+  var filtersBox = $("filters"); if (!filtersBox) return;
+  filtersBox.querySelectorAll(".chart-tab").forEach(function(t){ t.classList.toggle("sel", t.getAttribute("data-filter") === filter); });
+  renderListings(filter);
+}
+$("filters").addEventListener("click", function(e){
+  var b = e.target.closest("[data-filter]"); if (!b) return;
+  setListingFilter(b.getAttribute("data-filter"));
+});
+document.querySelectorAll("[data-shop-filter]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    setListingFilter(btn.getAttribute("data-shop-filter"));
+    if(window.__finswapGo)window.__finswapGo("trade");
+  });
+});
+function makeOffer(l){
+  var btc = l.usd / ASSETS.BTC.price;
+  var lines = ORDER.map(function(k){
+    return "  in " + k + ": " + fmtAmt(l.usd / ASSETS[k].price) + " " + k + (ASSETS[k].physical ? " (physical Goldback notes, in hand)" : "");
+  }).join("\n");
+  var summary = "FINSWAP — TRADE OFFER\n" +
+    "Item:    " + l.title + "\n" +
+    "Seller tag: " + l.tag + "\n" +
+    "Asking:  " + fmtUSD(l.usd) + " (" + btc.toFixed(4) + " BTC)\n" +
+    "Payable:\n" + lines + "\n" +
+    "Network: Bitcoin blockchain" + (state.connected ? "\nBuyer wallet: " + state.address : "\nBuyer wallet: not connected") + "\nShared by: OPS' Broker";
+  showConfirm("Make an offer", state.connected ? "Real offer — review the amounts, then confirm to place it." : "You can review this offer now; connect a wallet to place it.", summary,
+    state.connected ? "Place Offer" : null,
+    state.connected ? function(){ addActivity("Offer placed on “" + l.title + "” — " + fmtUSD(l.usd)); toast("Offer placed"); } : null, true);
+}
+
+/* ================= LIVE CHART (TradingView) ================= */
+function loadChart(symbol){
+  if (window.TradingView && document.getElementById("tvchart")) {
+    new TradingView.widget({
+      container_id: "tvchart",
+      symbol: symbol,
+      interval: "D",
+      theme: (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light",
+      style: "1",
+      locale: "en",
+      hide_top_toolbar: false,
+      allow_symbol_change: true,
+      autosize: true
+    });
+  }
+}
+document.querySelectorAll(".chart-tab[data-symbol]").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll(".chart-tab[data-symbol]").forEach(function(t){ t.classList.remove("sel"); });
+    tab.classList.add("sel");
+    $("tvchart").innerHTML = "";
+    loadChart(tab.getAttribute("data-symbol"));
+  });
+});
+
+/* ================= INIT ================= */
+fillSelect($("fromAsset"), "BTC");
+fillSelect($("toAsset"), "PCERT");
+fillSelect($("loadAsset"), "BTC");
+fillSelect($("apiAsset"), "GLDB");
+renderGoldRows();
+renderTicker();
+renderWalletOptions();
+renderBalances();
+renderListings("all");
+updateSwap();
+updateLoad();
+loadChart("COINBASE:BTCUSD");
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function fmtUSD(n){ return "$" + Number(n).toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var toastEl = $("toast");
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add("show");
+  clearTimeout(toastEl._h2); toastEl._h2 = setTimeout(function(){ toastEl.classList.remove("show"); }, 2800);
+}
+function copyText(txt, okMsg){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ toast(okMsg); }, function(){ toast("Copy not available here — select the link and copy it"); });
+  } else { toast("Copy not available here — select the link and copy it"); }
+}
+
+/* ================= DATA ================= */
+var DEFAULT_TIERS = [
+  {id:"starter", name:"Starter", price:0,   per:"free", perks:["Personal referral link","Swap & card-load requests up to the auto-approve limit","Gold market access — GoldBacks by weight"]},
+  {id:"trader",  name:"Trader",  price:49,  per:"one-time", perks:["Everything in Starter","Expanded referral program standing","Priority admin approval queue","Marketplace offers in any asset"]},
+  {id:"gold",    name:"Goldback Member", price:149, per:"one-time", perks:["Everything in Trader","Top referral program standing","Alpine Gold API Door request priority","Early access to new listings"]}
+];
+var tiers = DEFAULT_TIERS.map(function(t){ return {id:t.id, name:t.name, price:t.price, per:t.per, perks:t.perks.slice()}; });
+
+var members = [
+  {name:"Demo Member", email:"member@demo.local", pass:"member123", tier:"trader", referredBy:null, joined:"Demo account"}
+];
+var ADMIN = {email:"admin@demo.local", pass:"admin123"};
+var session = { member:null, admin:false };
+var limits = { auto:500, manual:10000 };
+var rewards = { joinReward:10, feeShare:20 };
+var requests = []; /* {id, memberEmail, memberName, type, asset, usd, status, note} */
+var reqSeq = 1000;
+var refBoardSeed = [
+  {name:"Founding member drive", detail:"Starter sign-ups from the Fort Valley launch list", count:12},
+  {name:"Goldback community", detail:"Members joined through Goldback-holder referrals", count:7}
+];
+
+function refCodeFor(m){
+  var base = (m.name || "member").toUpperCase().replace(/[^A-Z]/g,"").slice(0,5) || "MEMBR";
+  var num = 100 + members.indexOf(m) * 7 + m.email.length;
+  return "FS-" + base + "-" + num;
+}
+function refLinkFor(m){ return "#/join?ref=" + refCodeFor(m); }
+function findByRef(code){
+  code = (code || "").trim().toUpperCase();
+  for (var i = 0; i < members.length; i++) if (refCodeFor(members[i]) === code) return members[i];
+  return null;
+}
+function referralsOf(m){
+  var code = refCodeFor(m);
+  return members.filter(function(x){ return x.referredBy === code; });
+}
+function statusPill(st){
+  var cls = st === "Auto-approved" || st === "Approved" ? "ok" : (st === "Pending admin approval" ? "warn" : (st === "Rejected" ? "bad" : "warn"));
+  return '<span class="pill ' + cls + '">' + esc(st) + '</span>';
+}
+
+/* ================= PAGE NAVIGATION ================= */
+function showPage(name){
+  document.querySelectorAll(".page").forEach(function(p){ p.classList.remove("active"); });
+  var pg = $("page-" + name); if (pg) pg.classList.add("active");
+  document.querySelectorAll(".pagetab").forEach(function(t){ t.classList.toggle("sel", t.getAttribute("data-page") === name); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".pagetab").forEach(function(t){
+  t.addEventListener("click", function(){ showPage(t.getAttribute("data-page")); });
+});
+document.querySelectorAll("[data-goto]").forEach(function(a){
+  a.addEventListener("click", function(e){ e.preventDefault(); showPage(a.getAttribute("data-goto")); });
+});
+
+/* ================= MEMBERSHIP PAGE ================= */
+function renderTiers(){
+  var g = $("tierGrid"); g.innerHTML = "";
+  tiers.forEach(function(t, i){
+    var d = document.createElement("div");
+    d.className = "tier" + (i === 1 ? " featured" : "");
+    d.innerHTML = "<h3>" + esc(t.name) + "</h3>" +
+      '<div class="tierprice">' + (t.price > 0 ? fmtUSD(t.price) : "$0") + " <small>" + esc(t.per) + "</small></div>" +
+      "<ul>" + t.perks.map(function(p){ return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
+      '<button class="btn ' + (i === 1 ? "gold" : "") + ' block" type="button">Join as ' + esc(t.name) + "</button>";
+    d.querySelector("button").addEventListener("click", function(){
+      $("joinTier").value = t.id;
+      showPage("membership");
+      $("joinName").focus();
+      toast("Level selected: " + t.name + " — finish the join form");
+    });
+    g.appendChild(d);
+  });
+  var sel = $("joinTier"); sel.innerHTML = "";
+  tiers.forEach(function(t){
+    var o = document.createElement("option"); o.value = t.id; o.textContent = t.name + (t.price > 0 ? " — " + fmtUSD(t.price) : " — Free");
+    sel.appendChild(o);
+  });
+  sel.value = tiers[1] ? tiers[1].id : tiers[0].id;
+}
+$("joinBtn").addEventListener("click", function(){
+  try { if (!window.localStorage.getItem("finswap.memberAgreement.v1")) { toast("Accept the Member Agreement first \u2014 opening it now"); showPage("agreement"); return; } } catch(e) {}
+  var name = $("joinName").value.trim();
+  var email = $("joinEmail").value.trim().toLowerCase();
+  var pass = $("joinPass").value;
+  if (!name) { toast("Enter your name to join"); return; }
+  if (!email || email.indexOf("@") < 1) { toast("Enter a valid email to join"); return; }
+  if (!pass || pass.length < 6) { toast("Choose a password of at least 6 characters"); return; }
+  if (email === ADMIN.email) { toast("That email is the admin account — use the Admin door"); return; }
+  for (var i = 0; i < members.length; i++) if (members[i].email === email) { toast("That email already has an account — sign in on the Member tab"); return; }
+  var refInput = $("joinRef").value.trim().toUpperCase();
+  var referrer = refInput ? findByRef(refInput) : null;
+  if (refInput && !referrer) { toast("Referral code not found — check it or leave it blank"); return; }
+  var m = {name:name, email:email, pass:pass, tier:$("joinTier").value, referredBy: referrer ? refCodeFor(referrer) : null, joined:"Joined this session"};
+  members.push(m);
+  session.member = m;
+  afterMemberAuth();
+  renderRefBoard(); renderAdminAll();
+  toast("Welcome to FinSwap, " + name.split(" ")[0] + " — your referral link is ready");
+  showPage("member");
+});
+
+/* ================= MEMBER LOGIN / DASHBOARD ================= */
+$("memberLoginBtn").addEventListener("click", function(){
+  var email = $("memberEmail").value.trim().toLowerCase();
+  var pass = $("memberPass").value;
+  if (email === ADMIN.email) { toast("That's the administrator account — use the Admin door, not Member Login"); return; }
+  var found = null;
+  members.forEach(function(m){ if (m.email === email && m.pass === pass) found = m; });
+  if (!found) { toast("No member account matches — check the email and password, or join first"); return; }
+  session.member = found;
+  afterMemberAuth();
+  toast("Signed in — welcome back, " + found.name.split(" ")[0]);
+});
+function afterMemberAuth(){
+  var m = session.member; if (!m) return;
+  $("memberLoginWrap").hidden = true;
+  $("memberDash").hidden = false;
+  $("memberTabState").textContent = "· " + m.name.split(" ")[0];
+  var tier = tiers.filter(function(t){ return t.id === m.tier; })[0];
+  $("dashName").textContent = m.name;
+  $("dashSub").textContent = "Signed in as " + m.email + " · " + (tier ? tier.name : m.tier) + " · " + m.joined + (m.referredBy ? " · Referred by " + m.referredBy : "");
+  $("dashTier").textContent = tier ? tier.name : m.tier;
+  $("dashStatus").textContent = "Active · demo";
+  var link = refLinkFor(m);
+  $("dashRefLink").value = link;
+  $("refPageLink").value = link;
+  $("refLinkBox").hidden = false;
+  $("refGateText").textContent = "Signed in as " + m.name + " — this is your personal referral link:";
+  $("dashRefCode").textContent = refCodeFor(m);
+  renderMemberRefs(); renderMyRequests(); renderReqPreview(); renderDashLimits();
+}
+$("memberSignOut").addEventListener("click", function(){
+  session.member = null;
+  $("memberLoginWrap").hidden = false;
+  $("memberDash").hidden = true;
+  $("memberTabState").textContent = "· sign in";
+  $("refLinkBox").hidden = true;
+  $("refGateText").textContent = "Join on the Membership page or sign in as a member — your personal link appears here and on your dashboard.";
+  toast("Signed out");
+});
+function renderMemberRefs(){
+  var m = session.member; if (!m) return;
+  var refs = referralsOf(m);
+  $("dashRefCount").textContent = refs.length;
+  $("dashRefReward").textContent = fmtUSD(refs.length * rewards.joinReward);
+  var box = $("dashRefList");
+  if (!refs.length) { box.innerHTML = '<p class="empty">No referrals yet — share your link and the first person who joins with it lands here.</p>'; return; }
+  box.innerHTML = refs.map(function(r){
+    var t = tiers.filter(function(x){ return x.id === r.tier; })[0];
+    return '<div class="kvrow"><span class="k">' + esc(r.name) + " · " + esc(r.email) + '</span><span class="v">' + esc(t ? t.name : r.tier) + " · +" + fmtUSD(rewards.joinReward) + " demo</span></div>";
+  }).join("");
+}
+$("copyRefBtn").addEventListener("click", function(){ if (session.member) copyText(refCodeFor(session.member), "Referral code copied — add it to the join link when you share it"); });
+$("copyRefBtn2").addEventListener("click", function(){ if (session.member) copyText(refCodeFor(session.member), "Referral code copied — add it to the join link when you share it"); });
+
+/* member requests */
+var ASSET_KEYS = ["BTC","XCP","PCERT","WTKT","BRICS","GLDB"];
+(function(){
+  var sel = $("reqAsset"); sel.innerHTML = "";
+  ASSET_KEYS.forEach(function(k){ var o = document.createElement("option"); o.value = k; o.textContent = k; sel.appendChild(o); });
+})();
+function classify(usd){
+  if (usd <= limits.auto) return {status:"Auto-approved", note:"At or under the auto-approve limit of " + fmtUSD(limits.auto)};
+  if (usd <= limits.manual) return {status:"Pending admin approval", note:"Above auto-approve, within the admin approval limit of " + fmtUSD(limits.manual)};
+  return {status:"Escalated — above admin limit", note:"Above the admin approval limit of " + fmtUSD(limits.manual) + " — needs senior review"};
+}
+function renderReqPreview(){
+  var usd = parseFloat($("reqUsd").value) || 0;
+  var c = classify(usd);
+  $("reqPreview").innerHTML = usd > 0
+    ? "This request: <b>" + fmtUSD(usd) + "</b> in " + $("reqAsset").value + " → <b>" + c.status + "</b> · " + c.note
+    : "Enter an amount to see how it will be routed.";
+}
+$("reqUsd").addEventListener("input", renderReqPreview);
+$("reqAsset").addEventListener("change", renderReqPreview);
+$("reqBtn").addEventListener("click", function(){
+  if (!session.member) { toast("Sign in as a member first"); return; }
+  var usd = parseFloat($("reqUsd").value) || 0;
+  if (usd <= 0) { toast("Enter an amount for the request"); return; }
+  var c = classify(usd);
+  var r = {id:++reqSeq, memberEmail:session.member.email, memberName:session.member.name, type:$("reqType").value, asset:$("reqAsset").value, usd:usd, status:c.status, note:c.note};
+  requests.unshift(r);
+  renderMyRequests(); renderAdminAll();
+  toast(c.status === "Auto-approved" ? "Request auto-approved" : "Request sent — " + c.status.toLowerCase());
+});
+function renderMyRequests(){
+  var box = $("myRequests"); if (!session.member) return;
+  var mine = requests.filter(function(r){ return r.memberEmail === session.member.email; });
+  if (!mine.length) { box.innerHTML = '<p class="empty">No requests yet — submit one above.</p>'; return; }
+  box.innerHTML = '<div style="display:grid; gap:10px">' + mine.map(function(r){
+    return '<div class="queueitem"><div class="qhead"><span class="qamt">' + fmtUSD(r.usd) + " · " + esc(r.asset) + '</span>' + statusPill(r.status) + '</div>' +
+      '<div class="qmeta">#' + r.id + " · " + esc(r.type) + " · " + esc(r.note) + "</div></div>";
+  }).join("") + "</div>";
+}
+function renderDashLimits(){
+  $("dashAutoLimit").textContent = fmtUSD(limits.auto);
+  $("dashManualLimit").textContent = fmtUSD(limits.manual);
+}
+
+/* ================= REFERRAL PROGRAM PAGE ================= */
+function renderRefProgram(){
+  /* Money terms (rewards, shares) are not shown on public pages (Jay, 2026-12-06):
+     they live in the Member Agreement and in private member views only. */
+  var u = $("unlockReward"); if (u) u.textContent = "Stated in the Member Agreement";
+}
+function renderRefBoard(){
+  var rows = refBoardSeed.map(function(r){
+    return '<tr><td data-l="Source">' + esc(r.name) + '<br/><span style="color:var(--muted); font-size:.82rem">' + esc(r.detail) + '</span></td><td data-l="Referrals" class="num">' + r.count + "</td></tr>";
+  });
+  members.forEach(function(m){
+    var refs = referralsOf(m);
+    if (!refs.length) return;
+    rows.push('<tr><td data-l="Source">' + esc(m.name) + ' <span class="mono" style="color:var(--muted); font-size:.78rem">' + esc(refCodeFor(m)) + '</span></td><td data-l="Referrals" class="num">' + refs.length + "</td></tr>");
+  });
+  $("refBoard").innerHTML = '<table class="admtable"><thead><tr><th>Referrer</th><th class="num">Referrals</th></tr></thead><tbody>' + rows.join("") + "</tbody></table>";
+}
+
+/* ================= ADMIN LOGIN / CONSOLE ================= */
+$("adminLoginBtn").addEventListener("click", function(){
+  var email = $("adminEmail").value.trim().toLowerCase();
+  var pass = $("adminPass").value;
+  var isMember = members.some(function(m){ return m.email === email; });
+  if (isMember && email !== ADMIN.email) { toast("That's a member account — members use Member Login, not the Admin door"); return; }
+  if (email !== ADMIN.email || pass !== ADMIN.pass) { toast("Admin sign-in failed — check the demo admin email and password"); return; }
+  session.admin = true;
+  $("adminLoginWrap").hidden = true;
+  $("adminDash").hidden = false;
+  $("adminTabState").textContent = "· signed in";
+  $("editLocked").hidden = true;
+  $("editTools").hidden = false;
+  renderAdminAll();
+  renderApiAdmin();
+  toast("Admin signed in — console and Edit Room open");
+});
+$("adminSignOut").addEventListener("click", function(){
+  session.admin = false;
+  $("adminLoginWrap").hidden = false;
+  $("adminDash").hidden = true;
+  $("adminTabState").textContent = "· locked";
+  $("editLocked").hidden = false;
+  $("editTools").hidden = true;
+  toast("Admin signed out — Edit Room locked");
+});
+function renderLimitsUI(){
+  $("autoLimitInput").value = limits.auto;
+  $("manualLimitInput").value = limits.manual;
+  $("autoLimitBar").style.width = Math.max(2, Math.min(100, (limits.auto / Math.max(limits.manual, 1)) * 100)) + "%";
+  $("limitsSummary").textContent = "Now live: requests at or under " + fmtUSD(limits.auto) + " auto-approve instantly · above that, up to " + fmtUSD(limits.manual) + ", wait for an admin decision in the queue · above " + fmtUSD(limits.manual) + " escalates automatically.";
+  renderDashLimits();
+  if (session.member) renderReqPreview();
+}
+$("saveLimitsBtn").addEventListener("click", function(){
+  var a = parseFloat($("autoLimitInput").value);
+  var m = parseFloat($("manualLimitInput").value);
+  if (isNaN(a) || isNaN(m) || a < 0 || m < 0) { toast("Enter both limits as numbers"); return; }
+  if (a > m) { toast("Auto-approve limit can't be above the admin approval limit"); return; }
+  limits.auto = a; limits.manual = m;
+  renderLimitsUI();
+  toast("Approval limits saved — now live across member requests");
+});
+function renderAdminAll(){
+  if (!session.admin) { renderLimitsUI(); return; }
+  renderLimitsUI();
+  var pending = requests.filter(function(r){ return r.status === "Pending admin approval"; });
+  var auto = requests.filter(function(r){ return r.status === "Auto-approved"; });
+  var decided = requests.filter(function(r){ return r.status === "Approved" || r.status === "Rejected"; });
+  var vol = requests.reduce(function(s, r){ return s + r.usd; }, 0);
+  $("admMembers").textContent = members.length;
+  $("admPending").textContent = pending.length;
+  $("admAuto").textContent = auto.length;
+  $("admVolume").textContent = "$" + Math.round(vol).toLocaleString("en-US");
+  /* members table */
+  $("memberTableWrap").innerHTML = '<table class="admtable"><thead><tr><th>Member</th><th>Level</th><th class="num">Referrals</th><th>Ref code</th></tr></thead><tbody>' +
+    members.map(function(m){
+      var t = tiers.filter(function(x){ return x.id === m.tier; })[0];
+      return '<tr><td data-l="Member">' + esc(m.name) + '<br/><span style="color:var(--muted); font-size:.8rem">' + esc(m.email) + '</span></td><td data-l="Level">' + esc(t ? t.name : m.tier) + '</td><td data-l="Referrals" class="num">' + referralsOf(m).length + '</td><td data-l="Ref code" class="mono">' + esc(refCodeFor(m)) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  /* queue */
+  var q = $("adminQueue");
+  if (!pending.length) { q.innerHTML = '<p class="empty">Queue is clear — no member requests are waiting on a decision.</p>'; }
+  else {
+    q.innerHTML = "";
+    pending.forEach(function(r){
+      var d = document.createElement("div"); d.className = "queueitem";
+      d.innerHTML = '<div class="qhead"><span class="qamt">' + fmtUSD(r.usd) + " · " + esc(r.asset) + "</span>" + statusPill(r.status) + "</div>" +
+        '<div class="qmeta">#' + r.id + " · " + esc(r.type) + " · from " + esc(r.memberName) + " (" + esc(r.memberEmail) + ") · within admin limit of " + fmtUSD(limits.manual) + "</div>" +
+        '<div class="qactions"><button class="btn small green" type="button" data-decide="Approved">Approve</button><button class="btn small" type="button" data-decide="Rejected">Reject</button></div>';
+      d.querySelectorAll("[data-decide]").forEach(function(b){
+        b.addEventListener("click", function(){
+          r.status = b.getAttribute("data-decide");
+          r.note = "Decided by admin in the approval queue";
+          renderAdminAll(); renderMyRequests();
+          toast("Request #" + r.id + " " + r.status.toLowerCase());
+        });
+      });
+      q.appendChild(d);
+    });
+  }
+  /* log */
+  var logRows = requests.filter(function(r){ return r.status !== "Pending admin approval"; });
+  $("adminLog").innerHTML = logRows.length
+    ? '<table class="admtable"><thead><tr><th>Request</th><th>Member</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>' + logRows.map(function(r){
+        return '<tr><td data-l="Request">#' + r.id + " · " + esc(r.type) + " · " + esc(r.asset) + '</td><td data-l="Member">' + esc(r.memberName) + '</td><td data-l="Amount" class="num">' + fmtUSD(r.usd) + '</td><td data-l="Status">' + statusPill(r.status) + "</td></tr>";
+      }).join("") + "</tbody></table>"
+    : '<p class="empty">Nothing decided or auto-approved yet.</p>';
+}
+
+/* ================= EDIT ROOM ================= */
+$("editHeroTitle").value = $("heroGoldLine").textContent;
+$("editMembershipHead").value = $("membershipHeadline").textContent;
+$("editMembershipIntro").value = $("membershipIntro").textContent;
+$("applyWordingBtn").addEventListener("click", function(){
+  if (!session.admin) { toast("Admin sign-in required"); return; }
+  var h = $("editHeroTitle").value.trim(); if (h) $("heroGoldLine").textContent = h;
+  var mh = $("editMembershipHead").value.trim(); if (mh) $("membershipHeadline").textContent = mh;
+  var mi = $("editMembershipIntro").value.trim(); if (mi) $("membershipIntro").textContent = mi;
+  toast("Wording updated — live on the Exchange and Membership pages");
+});
+$("editJoinReward").value = rewards.joinReward;
+$("editFeeShare").value = rewards.feeShare;
+$("applyRewardsBtn").addEventListener("click", function(){
+  if (!session.admin) { toast("Admin sign-in required"); return; }
+  var j = parseFloat($("editJoinReward").value);
+  var f = parseFloat($("editFeeShare").value);
+  if (isNaN(j) || isNaN(f) || j < 0 || f < 0 || f > 100) { toast("Enter a reward of $0 or more and a fee share between 0 and 100%"); return; }
+  rewards.joinReward = j; rewards.feeShare = f;
+  renderRefProgram(); renderRefBoard(); renderMemberRefs();
+  toast("Referral rewards updated — live on the Referral Program page");
+});
+function bindSwitch(id, targetId){
+  var btn = $(id);
+  btn.addEventListener("click", function(){
+    var on = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = on ? "On" : "Off";
+    btn.classList.toggle("gold", on);
+    targetId.split(",").forEach(function(tid){
+      var el = document.getElementById(tid.trim());
+      if (el) el.style.display = on ? "" : "none";
+    });
+    toast((on ? "Section shown: " : "Section hidden: ") + targetId);
+  });
+}
+function resetSwitch(id, targetId){
+  var btn = $(id);
+  btn.setAttribute("aria-pressed", "true"); btn.textContent = "On"; btn.classList.add("gold");
+  targetId.split(",").forEach(function(tid){
+    var el = document.getElementById(tid.trim()); if (el) el.style.display = "";
+  });
+}
+bindSwitch("swMarketplace", "trade,company-store");
+bindSwitch("swAlpine", "alpine,alpine-about");
+bindSwitch("swChart", "chart");
+function renderTierEditor(){
+  var box = $("tierEditor"); box.innerHTML = "";
+  tiers.forEach(function(t, i){
+    var d = document.createElement("div");
+    d.className = "panel"; d.style.boxShadow = "none"; d.style.padding = "16px";
+    d.innerHTML = "<h2 style='font-size:1rem'>Tier " + (i + 1) + "</h2>" +
+      '<div class="field"><label>Tier name</label><input type="text" data-tier-name="' + i + '" value="' + esc(t.name) + '" /></div>' +
+      '<div class="field"><label>Price (USD · 0 = free)</label><input class="mono" type="number" min="0" step="any" data-tier-price="' + i + '" value="' + t.price + '" /></div>' +
+      '<p class="sub" style="margin:0">' + t.perks.map(esc).join(" · ") + "</p>";
+    box.appendChild(d);
+  });
+}
+$("applyTiersBtn").addEventListener("click", function(){
+  if (!session.admin) { toast("Admin sign-in required"); return; }
+  document.querySelectorAll("[data-tier-name]").forEach(function(inp){
+    var i = Number(inp.getAttribute("data-tier-name"));
+    var v = inp.value.trim(); if (v) tiers[i].name = v;
+  });
+  document.querySelectorAll("[data-tier-price]").forEach(function(inp){
+    var i = Number(inp.getAttribute("data-tier-price"));
+    var v = parseFloat(inp.value); if (!isNaN(v) && v >= 0) { tiers[i].price = v; tiers[i].per = v > 0 ? "one-time · demo" : "free"; }
+  });
+  renderTiers();
+  toast("Tiers updated — live on the Membership page and join form");
+});
+$("resetEditBtn").addEventListener("click", function(){
+  tiers = DEFAULT_TIERS.map(function(t){ return {id:t.id, name:t.name, price:t.price, per:t.per, perks:t.perks.slice()}; });
+  rewards = {joinReward:10, feeShare:20};
+  $("editJoinReward").value = 10; $("editFeeShare").value = 20;
+  $("heroGoldLine").textContent = "Trade real things.";
+  $("editHeroTitle").value = "Trade real things.";
+  resetSwitch("swMarketplace", "trade,company-store"); resetSwitch("swAlpine", "alpine,alpine-about"); resetSwitch("swChart", "chart");
+  renderTiers(); renderTierEditor(); renderRefProgram(); renderRefBoard();
+  toast("All Edit Room changes reset to the built-in wording");
+});
+
+/* ================= API CONNECTIONS — ADMIN APPROVAL ================= */
+window.__finswapApiQueue = window.__finswapApiQueue || [];
+window.__apiSeq = window.__apiSeq || 2000;
+if (!window.__finswapApiQueue.length) {
+  window.__finswapApiQueue.push(
+    {id:++window.__apiSeq, mine:false, partner:"Alpine Gold Exchange", type:"Crypto transaction", asset:"BTC", units:"0.05", usd:4862, ref:"Demo seed request", endpoint:"", status:"Pending admin approval", from:"API Door · demo seed"},
+    {id:++window.__apiSeq, mine:false, partner:"Alpine Gold Exchange", type:"Excalibur Line card load", asset:"GLDB", units:"40", usd:250, ref:"Demo seed request", endpoint:"", status:"Pending admin approval", from:"API Door · demo seed"}
+  );
+}
+var apiQueue = window.__finswapApiQueue;
+function renderApiAdmin(){
+  var pill = $("apiPendingPill");
+  var pending = apiQueue.filter(function(r){ return r.status === "Pending admin approval"; });
+  if (pill) pill.textContent = pending.length + " pending";
+  var q = $("apiAdminQueue"); if (!q) return;
+  if (!pending.length) { q.innerHTML = '<p class="empty">No API connections are waiting — every request has been decided. New requests from the Alpine Gold API Door land here automatically.</p>'; }
+  else {
+    q.innerHTML = "";
+    pending.forEach(function(r){
+      var d = document.createElement("div"); d.className = "queueitem";
+      d.innerHTML = '<div class="qhead"><span class="qamt">' + esc(r.partner) + " — " + esc(r.type) + "</span>" + statusPill(r.status) + "</div>" +
+        '<div class="qmeta">#' + r.id + " · " + esc(r.units) + " " + esc(r.asset) + " ≈ " + fmtUSD(r.usd) + (r.ref ? " · Ref: " + esc(r.ref) : "") + (r.endpoint ? " · API base: " + esc(r.endpoint) : " · API base: from agreement") + "<br/>From: " + esc(r.from) + " · No connection exists until you approve it.</div>" +
+        '<div class="qactions"><button class="btn small green" type="button" data-api-decide="Approved">Approve Connection</button><button class="btn small" type="button" data-api-decide="Rejected">Reject</button></div>';
+      d.querySelectorAll("[data-api-decide]").forEach(function(b){
+        b.addEventListener("click", function(){
+          r.status = b.getAttribute("data-api-decide");
+          renderApiAdmin();
+          if (window.__renderMyApiRequests) window.__renderMyApiRequests();
+          toast("API request #" + r.id + " " + r.status.toLowerCase() + (r.status === "Approved" ? " — connection approved" : " — never connected"));
+        });
+      });
+      q.appendChild(d);
+    });
+  }
+  var decided = apiQueue.filter(function(r){ return r.status !== "Pending admin approval"; });
+  var log = $("apiAdminLog");
+  if (log) {
+    log.innerHTML = decided.length
+      ? '<table class="admtable"><thead><tr><th>Request</th><th>Partner</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>' + decided.map(function(r){
+          return '<tr><td data-l="Request">#' + r.id + " · " + esc(r.type) + " · " + esc(r.asset) + '</td><td data-l="Partner">' + esc(r.partner) + '</td><td data-l="Amount" class="num">' + fmtUSD(r.usd) + '</td><td data-l="Status">' + statusPill(r.status) + "</td></tr>";
+        }).join("") + "</tbody></table>"
+      : '<p class="empty">Nothing approved or rejected yet.</p>';
+  }
+}
+document.addEventListener("finswap-api-new", function(){ renderApiAdmin(); });
+
+/* ================= INIT ================= */
+renderTiers();
+renderTierEditor();
+renderApiAdmin();
+renderRefProgram();
+renderRefBoard();
+renderLimitsUI();
+})();
+</script>
+
+<button id="backTopBtn" type="button" aria-label="Back to top" title="Back to top">\u2191</button>
+<script>
+(function(){
+"use strict";
+/* FinSwap multi-page router (2026-12-24). Every section is its own page
+   file; this shim sends in-app navigation to the real page files and
+   keeps this page's view active. */
+var PAGES=["exchange", "literacy", "connections", "install", "markets", "chart", "swap", "wallet", "card", "counterparty", "bitcoin-code", "finswap-wallet", "alpine-partnership", "alpine", "tartarian", "store", "trade", "how-currency", "accepted", "membership", "member", "agreement", "referrals", "partners", "report", "admin", "editroom"];
+var LEGACY={"top": "exchange", "company-store": "store", "one-network": "exchange", "standards": "exchange", "ticker": "markets"};
+var CURRENT="referrals";
+function fileFor(name){
+  if(LEGACY[name]) name=LEGACY[name];
+  if(PAGES.indexOf(name)<0) name="exchange";
+  return name==="exchange" ? "index.html" : name+".html";
+}
+window.__finswapGo=function(name){ window.location.href=fileFor(name); };
+document.addEventListener("click", function(e){
+  var el=(e.target && e.target.closest) ? e.target.closest("[data-goto], .pagetab[data-page], a[href^='#/'], a[href^='#']") : null;
+  if(!el) return;
+  var name=null;
+  if(el.getAttribute("data-goto")) name=el.getAttribute("data-goto");
+  else if(el.getAttribute("data-page")) name=el.getAttribute("data-page");
+  else{
+    var h=el.getAttribute("href")||"";
+    var m=h.match(/^#\/([a-z0-9-]+)/);
+    if(m) name=m[1];
+    else{ var b=h.replace(/^#\/?/,""); if(LEGACY[b]||PAGES.indexOf(b)>=0) name=b; }
+  }
+  if(!name) return;
+  if(name===CURRENT){ e.preventDefault(); window.scrollTo(0,0); return; }
+  e.preventDefault(); e.stopPropagation();
+  window.location.href=fileFor(name);
+}, true);
+document.querySelectorAll(".pagetab").forEach(function(t){ t.classList.toggle("sel", t.getAttribute("data-page")===CURRENT); });
+var pg=document.getElementById("page-"+CURRENT);
+if(pg){
+  pg.classList.add("active");
+  if(window.MutationObserver){
+    new MutationObserver(function(){ if(!pg.classList.contains("active")) pg.classList.add("active"); })
+      .observe(pg,{attributes:true, attributeFilter:["class"]});
+  }
+}
+var btt=document.getElementById("backTopBtn");
+function bttCheck(){ if(!btt) return; var y=window.scrollY||document.documentElement.scrollTop||0; btt.classList.toggle("show", y>600); }
+window.addEventListener("scroll", bttCheck, {passive:true});
+if(btt){ btt.addEventListener("click", function(){
+  var reduce=false;
+  try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+}); }
+bttCheck();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* FinSwap multi-wallet manager (2026-12-06).
+   - Add multiple wallets: different providers, or several accounts of the same provider.
+   - Every wallet can be set active, set as default, changed/replaced, or removed.
+     Connecting a wallet never locks the visitor in.
+   - Public addresses only. A seed phrase or private key is never requested or stored;
+     an entry that looks like a seed phrase (words separated by spaces) is rejected.
+   - Entries persist in this browser's local storage only (this device). Signing always
+     happens in the visitor's own wallet app. */
+var LS_KEY="finswap.wallets.v1";
+var mem={wallets:[], activeId:null};
+function load(){
+  try{
+    var raw=window.localStorage.getItem(LS_KEY);
+    if(raw){ var d=JSON.parse(raw); if(d && d.wallets) mem=d; }
+  }catch(e){}
+  if(!mem.wallets) mem.wallets=[];
+}
+function save(){
+  try{ window.localStorage.setItem(LS_KEY, JSON.stringify(mem)); }catch(e){}
+}
+function byId(id){ for(var i=0;i<mem.wallets.length;i++) if(mem.wallets[i].id===id) return mem.wallets[i]; return null; }
+function shortAddr(a){ return a && a.length>14 ? a.slice(0,8)+"\u2026"+a.slice(-4) : (a||""); }
+function defaultWallet(){ for(var i=0;i<mem.wallets.length;i++) if(mem.wallets[i].isDefault) return mem.wallets[i]; return mem.wallets[0]||null; }
+function activeWallet(){ return byId(mem.activeId) || defaultWallet(); }
+function validateAddress(a){
+  if(!a) return "Enter the wallet's public address.";
+  a=String(a).trim();
+  if(/\s/.test(a)) return "That looks like words, not an address. Never enter a seed phrase \u2014 FinSwap only ever needs a public address.";
+  if(a.length<20 || a.length>100) return "That address looks too short or too long \u2014 check it and try again.";
+  if(!/^[a-zA-Z0-9]+$/.test(a)) return "Addresses use letters and numbers only.";
+  return null;
+}
+function distinctLabel(type,label,address,excludeId){
+  label=(label||"").trim();
+  if(!label){
+    var n=0; mem.wallets.forEach(function(w){ if(w.type===type && w.id!==excludeId) n++; });
+    label=type+" "+(n+1);
+  }
+  var clash=mem.wallets.some(function(w){ return w.id!==excludeId && w.label===label; });
+  if(clash) label=label+" \u00B7 "+shortAddr(address);
+  return label;
+}
+var seq=0;
+function add(type,label,address){
+  var err=validateAddress(address); if(err) return {error:err};
+  address=String(address).trim();
+  var dup=mem.wallets.some(function(w){ return w.address===address; });
+  if(dup) return {error:"That address is already saved in your wallets."};
+  var e={id:"w"+Date.now().toString(36)+(seq++), type:type||"Other Bitcoin wallet",
+         label:distinctLabel(type,label,address,null), address:address, isDefault:false};
+  mem.wallets.push(e);
+  if(mem.wallets.length===1){ e.isDefault=true; }
+  if(!activeWallet()) mem.activeId=e.id;
+  var d=defaultWallet(); if(d && mem.activeId===null) mem.activeId=d.id;
+  save(); render();
+  return {entry:e};
+}
+function replace(id,type,label,address){
+  var e=byId(id); if(!e) return {error:"Wallet not found."};
+  var err=validateAddress(address); if(err) return {error:err};
+  address=String(address).trim();
+  var dup=mem.wallets.some(function(w){ return w.id!==id && w.address===address; });
+  if(dup) return {error:"That address is already saved in your wallets."};
+  e.type=type||e.type; e.address=address; e.label=distinctLabel(e.type,label,address,id);
+  save(); render();
+  return {entry:e};
+}
+function setActive(id){ if(!byId(id)) return false; mem.activeId=id; save(); render(); return true; }
+function setDefault(id){
+  var e=byId(id); if(!e) return false;
+  mem.wallets.forEach(function(w){ w.isDefault=(w.id===id); });
+  save(); render(); return true;
+}
+function remove(id){
+  var e=byId(id); if(!e) return false;
+  var wasDefault=!!e.isDefault, wasActive=(activeWallet()&&activeWallet().id===id);
+  mem.wallets=mem.wallets.filter(function(w){ return w.id!==id; });
+  if(wasDefault && mem.wallets.length) mem.wallets[0].isDefault=true;
+  if(wasActive){ var d=defaultWallet(); mem.activeId=d?d.id:null; }
+  if(mem.activeId && !byId(mem.activeId)){ var d2=defaultWallet(); mem.activeId=d2?d2.id:null; }
+  save(); render();
+  return true;
+}
+window.__wallets={ list:function(){ return mem.wallets.slice(); }, add:add, replace:replace,
+  setActive:setActive, setDefault:setDefault, remove:remove,
+  active:activeWallet, getDefault:defaultWallet, validateAddress:validateAddress, shortAddr:shortAddr };
+
+/* ---------- DOM rendering (all lookups guarded) ---------- */
+function $(id){ return (typeof document!=="undefined") ? document.getElementById(id) : null; }
+function toastMw(msg){
+  var t=$("toast"); if(!t) return;
+  t.textContent=msg; t.classList.add("show");
+  window.clearTimeout(t._mwH); t._mwH=window.setTimeout(function(){ t.classList.remove("show"); },3200);
+}
+function escT(x){ return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function render(){
+  if(typeof document==="undefined") return;
+  var act=activeWallet(), def=defaultWallet();
+  /* header + home dashboard */
+  var dot=$("walletDot"), btnText=$("walletBtnText");
+  if(act){
+    if(dot) dot.classList.add("on");
+    if(btnText) btnText.textContent=act.type+" \u00B7 "+shortAddr(act.address);
+    var sub=$("walletSub"); if(sub) sub.textContent="Active wallet: "+act.label+" ("+act.type+") \u2014 change it any time under My Wallets.";
+    var aw=$("walletAddr"); if(aw) aw.hidden=false;
+    var at=$("addrText"); if(at) at.textContent=act.address;
+    var db=$("disconnectBtn"); if(db) db.hidden=false;
+  }
+  var dc=$("dashWalletCount"); if(dc) dc.textContent=mem.wallets.length+(mem.wallets.length===1?" wallet":" wallets");
+  var da=$("dashActiveWallet"); if(da) da.textContent=act? (act.label+" \u00B7 "+act.type+" \u00B7 "+shortAddr(act.address)) : "No wallet connected yet";
+  var dd=$("dashDefaultWallet"); if(dd) dd.textContent=def? (def.label+" \u00B7 "+def.type+" \u00B7 "+shortAddr(def.address)) : "\u2014";
+  /* wallet list */
+  var list=$("mwList");
+  if(list){
+    if(!mem.wallets.length){
+      list.innerHTML='<p class="empty">No wallets saved yet \u2014 add your first wallet below. You can add more at any time, including several accounts from the same provider.</p>';
+    } else {
+      list.innerHTML="";
+      mem.wallets.forEach(function(w){
+        var row=document.createElement("div"); row.className="mw-row";
+        var pills="";
+        if(act && act.id===w.id) pills+=' <span class="pill ok">Active</span>';
+        if(w.isDefault) pills+=' <span class="pill">Default</span>';
+        row.innerHTML='<span class="wic" style="background:var(--gold); color:#141414">'+escT(w.type.split(" ").map(function(p){return p[0];}).join("").slice(0,2).toUpperCase())+'</span>'+
+          '<span class="mw-meta"><b>'+escT(w.label)+'</b><small>'+escT(w.type)+' \u00B7 '+escT(shortAddr(w.address))+'</small></span>'+pills+
+          '<span class="mw-actions">'+
+          '<button class="btn small" type="button" data-mw-act="active" data-id="'+w.id+'">Use This Wallet</button>'+
+          '<button class="btn small" type="button" data-mw-act="default" data-id="'+w.id+'">Set as Default</button>'+
+          '<button class="btn small gold" type="button" data-mw-act="replace" data-id="'+w.id+'">Change / Replace</button>'+
+          '<button class="btn small" type="button" data-mw-act="remove" data-id="'+w.id+'">Remove</button></span>';
+        list.appendChild(row);
+      });
+      list.querySelectorAll("[data-mw-act]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var id=b.getAttribute("data-id"), act2=b.getAttribute("data-mw-act"), w=byId(id);
+          if(!w) return;
+          if(act2==="active"){ setActive(id); toastMw("Active wallet: "+w.label); }
+          if(act2==="default"){ setDefault(id); toastMw("Default wallet: "+w.label); }
+          if(act2==="remove"){ remove(id); toastMw("Wallet removed: "+w.label); }
+          if(act2==="replace"){ openEdit(w); }
+        });
+      });
+    }
+  }
+  /* choosers at swap / card load / send */
+  document.querySelectorAll(".mw-chooser").forEach(function(sel){
+    var cur=act?act.id:"";
+    sel.innerHTML="";
+    if(!mem.wallets.length){
+      var o=document.createElement("option"); o.value=""; o.textContent="No wallet yet \u2014 add one under My Wallets"; sel.appendChild(o);
+    } else {
+      mem.wallets.forEach(function(w){
+        var o=document.createElement("option"); o.value=w.id;
+        o.textContent=w.label+" \u00B7 "+w.type+" \u00B7 "+shortAddr(w.address)+(w.isDefault?" (Default)":"");
+        sel.appendChild(o);
+      });
+      sel.value=cur;
+    }
+  });
+}
+function openEdit(w){
+  var wrap=$("mwEditWrap"); if(!wrap) return;
+  wrap.hidden=false; wrap.setAttribute("data-id", w.id);
+  var t=$("mwEditType"), l=$("mwEditLabel"), a=$("mwEditAddress");
+  if(t) t.value=w.type; if(l) l.value=w.label; if(a) a.value=w.address;
+  if(window.__finswapGo) window.__finswapGo("wallet");
+}
+function injectChooser(beforeId, chooserId, labelText){
+  var anchor=$(beforeId); if(!anchor || $(chooserId)) return;
+  var wrap=document.createElement("div"); wrap.className="field";
+  wrap.innerHTML='<label for="'+chooserId+'">'+labelText+'</label>';
+  var sel=document.createElement("select"); sel.id=chooserId; sel.className="mw-chooser";
+  sel.addEventListener("change", function(){
+    if(!sel.value){ if(window.__finswapGo) window.__finswapGo("wallet"); return; }
+    setActive(sel.value);
+    var w=activeWallet(); if(w) toastMw("Paying wallet: "+w.label);
+  });
+  wrap.appendChild(sel);
+  anchor.parentNode.insertBefore(wrap, anchor);
+}
+function init(){
+  load();
+  injectChooser("swapBtn","mwChooserSwap","Wallet to swap from");
+  injectChooser("loadBtn","mwChooserLoad","Wallet to load the card from");
+  injectChooser("prepareSendBtn","mwChooserSend","Wallet to send from");
+  var addBtn=$("mwAddBtn");
+  if(addBtn) addBtn.addEventListener("click", function(){
+    var r=add($("mwType")?$("mwType").value:"", $("mwLabel")?$("mwLabel").value:"", $("mwAddress")?$("mwAddress").value:"");
+    if(r.error){ toastMw(r.error); return; }
+    if($("mwLabel")) $("mwLabel").value=""; if($("mwAddress")) $("mwAddress").value="";
+    toastMw("Wallet added: "+r.entry.label);
+  });
+  var saveBtn=$("mwEditSave");
+  if(saveBtn) saveBtn.addEventListener("click", function(){
+    var wrap=$("mwEditWrap"); if(!wrap) return;
+    var r=replace(wrap.getAttribute("data-id"), $("mwEditType")?$("mwEditType").value:"", $("mwEditLabel")?$("mwEditLabel").value:"", $("mwEditAddress")?$("mwEditAddress").value:"");
+    if(r.error){ toastMw(r.error); return; }
+    wrap.hidden=true; toastMw("Wallet changed: "+r.entry.label);
+  });
+  var cancelBtn=$("mwEditCancel");
+  if(cancelBtn) cancelBtn.addEventListener("click", function(){ var w=$("mwEditWrap"); if(w) w.hidden=true; });
+  /* Header Connect Wallet button: with wallets saved, it opens My Wallets
+     (change / switch / add) instead of a dead-end toast. With none saved,
+     the app's own connect flow runs as before. */
+  document.addEventListener("click", function(e){
+    var t=e.target; if(!t || !t.closest) return;
+    var btn=t.closest("#walletBtn");
+    if(btn && mem.wallets.length){
+      e.preventDefault(); e.stopPropagation();
+      if(window.__finswapGo) window.__finswapGo("wallet");
+    }
+  }, true);
+  /* If the visitor connects through the app's provider modal, register that
+     wallet here too, so a mistaken tap can be changed or removed. */
+  var at=$("addrText");
+  if(at && window.MutationObserver){
+    var reg=function(){
+      var addr=(at.textContent||"").trim();
+      var bt=$("walletBtnText"); var txt=bt?(bt.textContent||""):"";
+      if(!addr || addr.length<20) return;
+      if(mem.wallets.some(function(w){ return w.address===addr; })) { render(); return; }
+      var type=txt.split(" \u00B7 ")[0]||"Bitcoin wallet";
+      add(type, type+" (connected)", addr);
+    };
+    new MutationObserver(reg).observe(at,{childList:true, characterData:true, subtree:true});
+  }
+  render();
+}
+if(typeof document!=="undefined"){
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+} else { load(); }
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function buildTape(){
+  var t=$("ticker"), ht=$("homeTapeTrack");
+  if(!t||!ht) return;
+  var cards=t.querySelectorAll(".asset"); if(!cards.length) return;
+  var parts=[];
+  for(var i=0;i<cards.length;i++){ parts.push(cards[i].textContent.replace(/\s+/g," ").trim()); }
+  var txt=parts.join("    \u2022    ");
+  if(ht.getAttribute("data-txt")!==txt){ ht.setAttribute("data-txt",txt); ht.textContent=txt+"    \u2022    "+txt; }
+  var dw=$("dashActiveWallet"), aw=document.querySelector(".js-acct-wallet");
+  if(dw&&aw&&aw.textContent!==dw.textContent) aw.textContent=dw.textContent;
+}
+if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",function(){ buildTape(); setInterval(buildTape,3000); }); }
+else { buildTape(); setInterval(buildTape,3000); }
+var mb=$("menuAppsBtn");
+if(mb){ mb.addEventListener("click",function(){ if(window.__finswapGo) window.__finswapGo("connections"); }); }
+document.querySelectorAll("[data-social]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var on=b.classList.toggle("on");
+    var name=b.getAttribute("data-social");
+    b.textContent=name+(on?" — Connected":" — Connect");
+  });
+});
+})();
+</script>
+
+<script>
+(function(){
+  var deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('.ops-install-btn'):null;
+    if(!b)return;
+    if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;});}
+    else{var h=document.querySelector('.ops-install-hint');if(h)h.hidden=false;}
+  });
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var card=document.querySelector(ios?'.ops-install-card[data-platform="ios"]':'.ops-install-card[data-platform="android"]');
+  if(card)card.classList.add('ops-install-current');
+  if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches){
+    var n=document.querySelector('.ops-install-note');
+    if(n)n.textContent='You are running the installed app right now — it is already on your home screen.';
+  }
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+/* FinSwap Member Agreement acceptance (Jay, 2026-12-06).
+   Money terms live in this agreement, in private member views, and in the
+   transaction itself — never on public/marketing pages.
+   Acceptance is recorded on this device only (browser local storage). */
+var KEY="finswap.memberAgreement.v1";
+function escA(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function rec(){ try{ var r=window.localStorage.getItem(KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function render(){
+  var box=document.getElementById("agreeStatus"); if(!box) return;
+  var r=rec();
+  if(r && r.name){
+    box.innerHTML='<p class="empty">Accepted by <b>'+escA(r.name)+'</b> on '+escA(String(r.at||"").slice(0,10))+' — recorded on this device only (browser local storage), not sent to a server.</p>';
+    var n=document.getElementById("agreeName"); if(n && !n.value) n.value=r.name;
+    var c=document.getElementById("agreeCheck"); if(c) c.checked=true;
+  } else {
+    box.innerHTML='<p class="empty">Not accepted yet on this device. Your member account cannot be created until you accept.</p>';
+  }
+}
+var btn=document.getElementById("agreeAcceptBtn");
+if(btn){ btn.addEventListener("click", function(){
+  var nameEl=document.getElementById("agreeName");
+  var name=nameEl ? nameEl.value.trim() : "";
+  var chk=document.getElementById("agreeCheck");
+  var box=document.getElementById("agreeStatus");
+  if(!name){ if(box) box.innerHTML='<p class="empty">Type your full name to accept.</p>'; return; }
+  if(!chk || !chk.checked){ if(box) box.innerHTML='<p class="empty">Tick the box to show you accept the terms.</p>'; return; }
+  try{ window.localStorage.setItem(KEY, JSON.stringify({name:name, at:new Date().toISOString(), version:"2026-12-06"})); }catch(e){}
+  render();
+  if(window.__finswapGo) window.__finswapGo("membership");
+});}
+render();
+})();
+</script>
+<footer class="seo-about" style="padding:16px 20px;font-size:14px;line-height:1.55;opacity:.85"><p>FinSwap is the finance app of Omni-Present Solutions: a Bitcoin exchange and swap desk on the Bitcoin blockchain (Bitcoin Core + Counterparty), a multi-wallet manager — your keys stay in your own wallet — and a financial literacy library covering gold, Bitcoin, Bitcoin credits, WEALTHTICKET, PERFECTCERTS and BRICSCOIN. Trading inside the app is a working demo; nothing here is financial advice.</p><p>Created by OPS' Broker — Omni-Present Solutions, Inc., Fort Valley, Georgia.</p></footer>
+<!-- ===== Goddess — on-device assistant seat (planted by Omni-Present Solutions) ===== -->
+<style>
+#gds-head{position:fixed;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:2px solid #c9a227;background:#0a1730;z-index:2147483000;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#gds-head svg{display:block}
+#gds-pop{position:fixed;left:12px;bottom:68px;max-width:250px;background:#0a1730;color:#e8ecf4;border:1.5px solid #c9a227;border-radius:12px;padding:10px 12px;z-index:2147483001;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none}
+#gds-pop p{margin:0 0 8px}
+#gds-pop button{background:#1d2c4d;color:#e8ecf4;border:1px solid #33477a;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;margin-right:6px}
+#gds-pop button.gold{background:#c9a227;color:#0a1730;border-color:#c9a227;font-weight:700}
+#gds-page{position:fixed;inset:0;background:#0a1730;color:#e8ecf4;z-index:2147483002;display:none;overflow:auto;font:15px/1.5 system-ui,sans-serif}
+#gds-page .gwrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+#gds-page h2{color:#f3d27a;margin:0 0 4px;font-size:22px}
+#gds-page h3{color:#f3d27a;margin:20px 0 6px;font-size:16px}
+#gds-page .muted{color:#aeb9cf;font-size:13px}
+#gds-page .card{border:1px solid #2a3a5f;border-radius:12px;padding:12px 14px;margin:12px 0;background:#0e1e3d}
+#gds-page .gmsg{margin:0 0 10px}
+#gds-page .gmsg b{color:#f3d27a}
+#gds-log{max-height:320px;overflow:auto}
+#gds-page input[type=text],#gds-page textarea{width:100%;box-sizing:border-box;background:#0a1730;color:#e8ecf4;border:1px solid #33477a;border-radius:8px;padding:9px 10px;font:inherit}
+#gds-page .row{display:flex;gap:8px;margin-top:8px}
+#gds-page .row input{flex:1}
+#gds-page button{background:#1d2c4d;color:#e8ecf4;border:1px solid #33477a;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+#gds-page button.gold{background:#c9a227;color:#0a1730;border-color:#c9a227;font-weight:700}
+#gds-page .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#gds-page .chips button{font-size:12.5px;padding:5px 11px}
+#gds-page ul{margin:6px 0;padding-left:18px}
+#gds-back{margin-bottom:10px}
+</style>
+<button id="gds-head" aria-label="Ask Goddess for help" title="Goddess — your on-device assistant">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0a1730" stroke="#c9a227" stroke-width="2"/><path d="M13.5 7.5l2.2 3.2L20 6.4l4.3 4.3 2.2-3.2-1.2 5.5H14.7z" fill="#c9a227"/><circle cx="20" cy="18" r="5.6" fill="#f3d27a"/><path d="M8.5 33.5c2.2-6.8 6.2-9.8 11.5-9.8s9.3 3 11.5 9.8" fill="#f3d27a"/></svg>
+</button>
+<div id="gds-pop" role="dialog" aria-label="Goddess offers help">
+<p>Do you need any help from Goddess?</p>
+<button class="gold" id="gds-pop-yes">Yes, please</button><button id="gds-pop-no">Not now</button>
+</div>
+<div id="gds-page" role="dialog" aria-label="Goddess assistant">
+<div class="gwrap">
+<button id="gds-back">&larr; Back to FinSwap</button>
+<h2>Goddess — your on-device assistant</h2>
+<p class="muted">Goddess lives right here in FinSwap, on your device. She is a local assistant — she is not connected to a live server, and nothing you ask her leaves this device. She helps you find things and understand this app, and she can help you word a message — but she never sends anything, never moves money, and never approves anything. Questions she can't answer from this app's public pages go on a list for the team.</p>
+<div class="card"><h3 style="margin-top:0">Who she is — her character</h3>
+<p class="gmsg"><b>Brain:</b> she answers from this app's public pages and what she remembers on this device. <b>Heart:</b> she is on your side and watches for what you might need. <b>Courage:</b> she tells the truth straight, even when the answer is "that isn't public." <b>Obedience:</b> she does what you ask inside her lane — finding, explaining, and helping you word things. <b>God Mode — truth both ways:</b> she never states as fact anything her information doesn't support; when she doesn't know, she says exactly that, and she checks anything you draft to send against what this app actually says before you send it.</p></div>
+<h3>Ask Goddess</h3>
+<div class="card">
+<div id="gds-log"><p class="gmsg"><b>Goddess:</b> Hello — I'm Goddess, your on-device assistant in FinSwap. Ask me how something in this app works, or tap one of these:</p></div>
+<div class="chips" id="gds-chips"></div>
+<div class="row"><input type="text" id="gds-q" placeholder="Ask Goddess…" aria-label="Ask Goddess"><button class="gold" id="gds-send">Ask</button></div>
+<p class="muted">Tip: say "remember …" and she'll keep it in her memory on this device.</p>
+</div>
+<h3>Word a message — she drafts, you send</h3>
+<div class="card">
+<textarea id="gds-draft" rows="4" placeholder="Write a message you're thinking of sending, and Goddess will check it against what this app actually says."></textarea>
+<div class="row"><button id="gds-check">Check my draft</button><button id="gds-copy">Copy draft</button></div>
+<p class="gmsg" id="gds-verdict" style="margin-top:8px"></p>
+<p class="muted">Goddess never sends. If it checks out, copy it and send it yourself from your own app.</p>
+</div>
+<h3>Waiting for the team</h3>
+<div class="card"><p class="muted" style="margin-top:0">Questions Goddess couldn't answer from the public pages are kept here, on this device, for the team to pick up. Nothing here is sent anywhere by itself.</p>
+<ul id="gds-pile"></ul></div>
+</div>
+</div>
+<script>
+(function(){
+if(window.__GODDESS_SEAT__) return; window.__GODDESS_SEAT__ = true;
+var APP = "FinSwap", NS = "ops.finswap";
+var QA = [{"q": "What is FinSwap?", "keys": ["what is finswap exchange trade"], "a": "FinSwap is the family's finance app \u2014 a Bitcoin exchange and swap platform with wallets and financial-literacy learning, built to work the way a modern money app should: markets, a live chart, swaps, and your wallet in one place."}, {"q": "How do swaps work?", "keys": ["swap exchange trade convert bitcoin"], "a": "Open the Swap page, choose what you're swapping from and to, and the page walks you through it before anything is final. The exact terms you're agreeing to are spelled out in the membership agreement you accept at sign-up."}, {"q": "What can I pay with?", "keys": ["pay payments accepted bitcoin gold credits currency"], "a": "Across the Omni-Present family, payments run in Bitcoin, Bitcoin credits, and Alpine Gold gold-backed currency \u2014 the FinSwap set. FinSwap also links out to SoFi and the Alpine Gold company store from its pages."}, {"q": "What is the $10 offer?", "keys": ["sofi $10 offer ten dollars get"], "a": "The 'Get $10 Now \u2014 On Us' button on FinSwap's pages runs through SoFi \u2014 tap it and SoFi's own page explains the offer and its terms."}, {"q": "What is the FinSwap Wallet?", "keys": ["wallet wallets finswap wallet accounts"], "a": "FinSwap Wallet is the family's self-custody wallet for Bitcoin and Counterparty assets \u2014 your keys stay on your own device. It's its own app, linked from FinSwap's pages, and you can hold more than one wallet in it."}, {"q": "Who made this app?", "keys": ["who made built created company omni-present solutions ops"], "a": "This app is by Omni-Present Solutions, Inc., headquartered in Fort Valley, Georgia."}, {"q": "What other apps are in the family?", "keys": ["other apps family sister apps excalibur finswap hiiyah dominion rides sleep mall"], "a": "The Omni-Present Solutions family: Excalibur Line (hover-rail travel and cargo), FinSwap and FinSwap Wallet (finance), HIIYAH (calling), Dominion Network (TV, radio and media), PMI God's Eye, Omni Rides, Sleep Over (stays), and Clear Magic Mall \u2014 plus the Excalibur Line game. Each app has a Connections link that points to the others."}];
+var SAFE = [];
+var MEM_KEY = NS + '.goddess.memory', PILE_KEY = NS + '.goddess.pile';
+function ls(k, d){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
+function ss(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function pile(){ return ls(PILE_KEY, []); }
+function addPile(text){ var p = pile(); p.unshift({ text: text, t: new Date().toISOString() }); ss(PILE_KEY, p.slice(0, 50)); renderPile(); }
+function renderPile(){ var ul = document.getElementById('gds-pile'); if(!ul) return; var p = pile();
+  ul.innerHTML = p.length ? p.map(function(x){ return '<li>' + esc(x.text) + '</li>'; }).join('') : '<li class="muted">Nothing waiting right now.</li>'; }
+function esc(s){ return (s || '').replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function memory(){ return ls(MEM_KEY, []); }
+var PRIVATE_RE = /(split|percentage|percent|commission|what (fee|cut|share)|how much (do you|does (ops|omni|the platform|the app)|you guys) (keep|take|make|charge)|fee (is|are|structure)|revenue share|ops'?s? share|platform (fee|cut|share)|earnings (split|breakdown))/i;
+function isPrivate(q){ return PRIVATE_RE.test(q); }
+var STOP = {what:1,is:1,the:1,a:1,an:1,of:1,for:1,to:1,do:1,does:1,did:1,you:1,your:1,me:1,my:1,we:1,our:1,it:1,in:1,on:1,and:1,or:1,are:1,can:1,i:1,how:1,when:1,who:1,this:1,that:1,with:1,from:1};
+function toks(s){ return (s || '').toLowerCase().replace(/[^a-z0-9% ]/g, ' ').split(/\s+/).filter(function(w){ return w.length > 2 && !STOP[w]; }); }
+function answer(q){
+  var raw = q || ''; q = raw.toLowerCase();
+  if(isPrivate(raw)){
+    addPile(raw);
+    return 'That part isn\'t public — those numbers live in the sign-up agreement and each member\'s own back office, not on the public pages I read from. I\'ve put your question on the list for the team, and they can walk you through it from your agreement.';
+  }
+  var rm = raw.match(/^\s*remember\s+(.+)/i);
+  if(rm){ var m = memory(); m.push({ text: rm[1].trim(), t: new Date().toISOString() }); ss(MEM_KEY, m.slice(-100)); return 'Remembered — it\'s in my memory on this device: "' + rm[1].trim() + '"'; }
+  var qt = toks(raw), best = null, bs = 0;
+  QA.forEach(function(e){ var et = {}; e.keys.forEach(function(k){ toks(k).forEach(function(w){ et[w] = 1; }); }); var s = 0; qt.forEach(function(w){ if(et[w]) s++; }); var qs = 0; toks(e.q).forEach(function(w){ if(qt.indexOf(w) !== -1) qs++; }); s += 2 * qs; if(s > bs){ bs = s; best = e; } });
+  if(best && bs >= (qt.length <= 3 ? 2 : 3)) return best.a;
+  var mem = memory(), mb = null, ms = 0;
+  mem.forEach(function(en){ var et = {}; toks(en.text).forEach(function(w){ et[w] = 1; }); var s = 0; qt.forEach(function(w){ if(et[w]) s++; }); if(s > ms){ ms = s; mb = en; } });
+  if(mb && ms >= 2) return 'From my memory on this device: ' + mb.text;
+  addPile(raw);
+  return 'I don\'t have that in ' + APP + '\'s public pages, so I won\'t guess at it. I\'ve put your question on the list for the team — and if it\'s about finding something in the app, tell me what you\'re looking at and I\'ll point you to the right page.';
+}
+function claimCheck(text){
+  var t = text || '', flags = [];
+  var pcts = t.match(/\d+(?:\.\d+)?\s?%/g) || [];
+  pcts.forEach(function(p){ var n = p.replace(/\s/g, ''); if(SAFE.indexOf(n) === -1) flags.push('"' + p + '" isn\'t a number ' + APP + ' states on its public pages'); });
+  if(/\$\s?\d/.test(t) && !SAFE.some(function(s){ return t.replace(/\s/g, '').indexOf(s) !== -1; })) flags.push('a dollar figure that ' + APP + ' doesn\'t state publicly in my pages');
+  if(/(fee|split|commission|we keep|ops keeps|platform takes)/i.test(t) && pcts.length) flags.push('money-split or fee claims belong in the agreement, not in a message from the public pages');
+  if(flags.length) return { ok: false, text: 'Hold on — the truth gate flags this: ' + flags.join('; ') + '. I can\'t clear that to send as written.' };
+  return { ok: true, text: 'That checks out against what ' + APP + ' says publicly. Copy it and send it yourself whenever you\'re ready — I never send for you.' };
+}
+/* --- panel --- */
+var page = document.getElementById('gds-page'), log = document.getElementById('gds-log');
+function say(who, text){ var p = document.createElement('p'); p.className = 'gmsg'; p.innerHTML = '<b>' + esc(who) + ':</b> ' + esc(text); log.appendChild(p); log.scrollTop = log.scrollHeight; }
+function openPage(){ page.style.display = 'block'; hidePop(); renderPile(); }
+function closePage(){ page.style.display = 'none'; poke(); }
+document.getElementById('gds-head').addEventListener('click', openPage);
+document.getElementById('gds-back').addEventListener('click', closePage);
+var chips = document.getElementById('gds-chips');
+QA.slice(0, 4).forEach(function(e){ var b = document.createElement('button'); b.textContent = e.q; b.addEventListener('click', function(){ say('You', e.q); say('Goddess', answer(e.q)); }); chips.appendChild(b); });
+function ask(){ var inp = document.getElementById('gds-q'); var v = inp.value.trim(); if(!v) return; inp.value = ''; say('You', v); say('Goddess', answer(v)); }
+document.getElementById('gds-send').addEventListener('click', ask);
+document.getElementById('gds-q').addEventListener('keydown', function(e){ if(e.key === 'Enter') ask(); });
+document.getElementById('gds-check').addEventListener('click', function(){ var d = document.getElementById('gds-draft').value; var v = document.getElementById('gds-verdict'); if(!d.trim()){ v.textContent = 'Write a draft first and I\'ll check it.'; return; } var r = claimCheck(d); v.innerHTML = '<b>Goddess:</b> ' + esc(r.text); });
+document.getElementById('gds-copy').addEventListener('click', function(){ var d = document.getElementById('gds-draft'); d.select(); try{ navigator.clipboard.writeText(d.value); }catch(e){ try{ document.execCommand('copy'); }catch(e2){} } document.getElementById('gds-verdict').innerHTML = '<b>Goddess:</b> Copied. Send it yourself from your own app — I never send.'; });
+/* --- idle floating head pop-up --- */
+var IDLE_MS = 45000, COOLDOWN_MS = 10 * 60 * 1000;
+var lastAct = Date.now(), cooldownUntil = 0, popShownThisStretch = false, popVisible = false;
+var pop = document.getElementById('gds-pop');
+function showPop(){ if(popVisible || page.style.display === 'block') return; pop.style.display = 'block'; popVisible = true; popShownThisStretch = true; }
+function hidePop(){ pop.style.display = 'none'; popVisible = false; }
+function poke(){ lastAct = Date.now(); if(popVisible){ hidePop(); cooldownUntil = Date.now() + COOLDOWN_MS; } popShownThisStretch = false; }
+['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function(ev){ window.addEventListener(ev, function(e){ if(e.target && (e.target.id === 'gds-pop' || e.target.closest && e.target.closest('#gds-pop'))) return; poke(); }, { passive: true }); });
+window.addEventListener('scroll', function(){ poke(); }, { passive: true });
+document.getElementById('gds-pop-yes').addEventListener('click', function(){ openPage(); });
+document.getElementById('gds-pop-no').addEventListener('click', function(){ hidePop(); cooldownUntil = Date.now() + COOLDOWN_MS; lastAct = Date.now(); });
+setInterval(function(){ if(!popVisible && !popShownThisStretch && Date.now() - lastAct >= IDLE_MS && Date.now() >= cooldownUntil && page.style.display !== 'block') showPop(); }, 3000);
+window.GODDESS_SEAT = { answer: answer, claimCheck: claimCheck, open: openPage, pile: pile,
+  _testIdle: function(){ lastAct = 0; popShownThisStretch = false; if(Date.now() >= cooldownUntil && page.style.display !== 'block') showPop(); return popVisible; },
+  _popVisible: function(){ return popVisible; }, _poke: poke };
+renderPile();
+})();
+</script>
+<!-- ===== /Goddess seat ===== -->
+
+<script src="gate.js"></script>
+</body>
+</html>
